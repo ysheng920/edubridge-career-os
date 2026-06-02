@@ -36,8 +36,10 @@ export default function Sidebar({ title = 'EduBridge', subtitle = 'Career OS', l
               to={to}
               onClick={onClose} // 点击菜单项后自动关闭移动端抽屉
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-bold transition ${
-                  isActive ? 'bg-violetSoft text-primary shadow-sm' : 'text-ink/75 hover:bg-slate-50 hover:text-primary'
+                `relative flex items-center gap-3 rounded-lg pl-4 pr-3 py-3 text-sm font-bold transition ${
+                  isActive
+                    ? 'bg-violetSoft text-primary shadow-sm before:content-[""] before:absolute before:left-1.5 before:top-1/2 before:-translate-y-1/2 before:w-[3.5px] before:h-5 before:rounded-full before:bg-primary'
+                    : 'text-ink/75 hover:bg-slate-50 hover:text-primary pl-4'
                 }`
               }
             >
