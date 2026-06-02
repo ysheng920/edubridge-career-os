@@ -3,6 +3,7 @@ import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, Responsi
 import Avatar from '../../components/Avatar.jsx';
 import Badge from '../../components/Badge.jsx';
 import Card from '../../components/Card.jsx';
+import Button from '../../components/Button.jsx';
 import ProgressBar from '../../components/ProgressBar.jsx';
 import { skills, student, growthTimelineData } from '../../data/mockStudent.js';
 import { useState, Fragment } from 'react';
