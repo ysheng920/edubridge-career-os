@@ -21,32 +21,51 @@ export default function AdaptiveReadinessProfile() {
       </div>
       <div className="grid grid-cols-1 xl:grid-cols-[1.05fr_1fr] gap-7">
         <div className="space-y-7">
-          <Card>
-            <h2 className="flex items-center gap-3 text-2xl font-black text-ink"><UserRound className="text-primary" /> Candidate Summary</h2>
-            <div className="mt-7 grid grid-cols-1 md:grid-cols-[1fr_320px] gap-7">
-              <div className="flex flex-col items-center text-center sm:flex-row sm:items-start sm:text-left gap-5">
-                <Avatar src={student.avatar} name={student.name} size="xl" className="shrink-0" />
-                <div>
-                  <h3 className="text-2xl font-black">{student.name}</h3>
-                  <p className="mt-1 text-muted">{student.programme}</p>
-                  <p className="text-muted">{student.university}</p>
-                  <div className="mt-6 text-sm font-bold text-muted">Career Direction</div>
-                  <Badge className="mt-2 text-base">AI Application Developer</Badge>
-                  <div className="mt-5 text-sm font-bold text-muted">Employability Signal</div>
-                  <Badge tone="green" className="mt-2 text-base">Growing ↗</Badge>
+          <Card className="p-6">
+            <h2 className="flex items-center gap-2.5 text-lg font-bold text-ink"><UserRound size={20} className="text-primary" /> Candidate Summary</h2>
+            <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1.1fr_1.3fr] gap-8 items-start">
+              {/* Left Column: Candidate Info */}
+              <div>
+                <div className="flex items-center gap-4">
+                  <Avatar src={student.avatar} name={student.name} size="lg" className="shrink-0" />
+                  <div>
+                    <h3 className="text-xl font-bold text-ink leading-tight">{student.name}</h3>
+                    <p className="text-sm text-muted mt-1 leading-tight">{student.programme}</p>
+                    <p className="text-sm text-muted mt-0.5 leading-tight">{student.university}</p>
+                  </div>
+                </div>
+
+                <div className="mt-6 space-y-4">
+                  <div>
+                    <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Career Direction</div>
+                    <Badge className="mt-1.5 text-sm py-1 px-3 rounded-full font-bold">AI Application Developer</Badge>
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Employability Signal</div>
+                    <Badge tone="green" className="mt-1.5 text-sm py-1 px-3 rounded-full font-bold">Growing ↗</Badge>
+                  </div>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-3">
+
+              {/* Right Column: 4 Metrics Cards Grid */}
+              <div className="grid grid-cols-2 gap-4">
                 {[
                   ['Overall Readiness', `${student.readiness}%`, 'Good'],
                   ['Evidence Sources', student.evidenceSources, 'Active'],
                   ['Profile Confidence', student.confidence, `${student.confidenceScore}%`],
                   ['Last Updated', '30 May 2026', '2:30 PM'],
                 ].map(([label, value, helper]) => (
-                  <div key={label} className="rounded-lg border border-slate-200 p-4">
-                    <div className="flex items-center gap-1 text-sm font-bold text-muted">{label}<Info size={13} /></div>
-                    <div className="mt-2 text-2xl font-black">{value}</div>
-                    <div className={`mt-2 text-sm font-bold ${helper === 'Good' ? 'text-orange-500' : 'text-emerald-600'}`}>{helper}</div>
+                  <div key={label} className="rounded-xl border border-slate-100 bg-white p-4 shadow-[0_4px_16px_rgba(21,17,65,0.02)] hover:shadow-[0_6px_20px_rgba(21,17,65,0.05)] transition-all duration-300">
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                      {label}
+                      <Info size={13} className="text-slate-300" />
+                    </div>
+                    <div className="mt-2 text-2xl font-bold text-ink">{value}</div>
+                    <div className={`mt-1.5 text-sm font-semibold ${
+                      helper === 'Good' ? 'text-orange-500' : 
+                      helper === 'Active' ? 'text-emerald-600' :
+                      helper.includes('%') ? 'text-slate-600' : 'text-slate-400'
+                    }`}>{helper}</div>
                   </div>
                 ))}
               </div>
