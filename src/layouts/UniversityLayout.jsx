@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { BarChart3, BookOpenCheck, FileText, GitCompare, GraduationCap, HelpCircle, Home, Settings, ShieldCheck, Target } from 'lucide-react';
+import { BarChart3, BookOpenCheck, FileText, GitCompare, GraduationCap, HelpCircle, Home, LogOut, Settings, ShieldCheck, Target } from 'lucide-react';
 import Sidebar from '../components/Sidebar.jsx';
 import TopHeader from '../components/TopHeader.jsx';
 
@@ -13,6 +13,7 @@ const items = [
   ['Reports', FileText, '/university/reports'],
   ['Settings', Settings, '/university/settings'],
   ['Help & Support', HelpCircle, '/university/help'],
+  ['Log Out', LogOut, '/login'],
 ].map(([label, icon, to]) => ({ label, icon, to }));
 
 export default function UniversityLayout() {
