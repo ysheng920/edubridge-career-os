@@ -38,14 +38,21 @@ export default function Sidebar({ title = 'EduBridge', subtitle = 'Career OS', l
               className={({ isActive }) =>
                 `relative flex items-center gap-3 rounded-lg pl-4 pr-3 py-3 text-sm font-bold transition ${
                   isActive
-                    ? 'bg-violetSoft text-primary shadow-sm before:content-[""] before:absolute before:left-1.5 before:top-1/2 before:-translate-y-1/2 before:w-[3.5px] before:h-5 before:rounded-full before:bg-primary'
-                    : 'text-ink/75 hover:bg-slate-50 hover:text-primary pl-4'
+                    ? 'bg-[#efeaff] text-primary shadow-sm'
+                    : 'text-ink/75 hover:bg-slate-50 hover:text-primary'
                 }`
               }
             >
-              <Icon size={18} />
-              <span className="flex-1">{itemLabel}</span>
-              {badge && <span className="rounded-md bg-primary px-2 py-0.5 text-[10px] text-white">{badge}</span>}
+              {({ isActive }) => (
+                <>
+                  {isActive && (
+                    <div className="absolute left-0 top-0 bottom-0 w-[4px] rounded-l-lg bg-primary" />
+                  )}
+                  <Icon size={18} />
+                  <span className="flex-1">{itemLabel}</span>
+                  {badge && <span className="rounded-md bg-primary px-2 py-0.5 text-[10px] text-white">{badge}</span>}
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
