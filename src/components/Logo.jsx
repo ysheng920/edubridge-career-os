@@ -1,4 +1,4 @@
-import logoImg from './logo.jpg';
+import logoImg from './logo.png';
 
 export default function Logo({ compact = false }) {
   return (
