@@ -70,7 +70,7 @@ export default function AdaptiveReadinessProfile() {
                       </text>
                     )} />
                     <PolarRadiusAxis angle={90} domain={[0, 100]} tick={{ fill: '#7b86a8', fontSize: 10 }} />
-                    <Radar dataKey="value" stroke="#6d54f7" fill="#6d54f7" fillOpacity={0.22} strokeWidth={2} />
+                    <Radar dataKey="value" stroke="#5f33e1" fill="#5f33e1" fillOpacity={0.22} strokeWidth={2} />
                   </RadarChart>
                 </ResponsiveContainer>
               </div>

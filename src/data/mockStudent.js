@@ -321,7 +321,7 @@ export const growthTimelineData = [
     bgClass: 'bg-violetSoft text-primary border-primary/10',
     badge: 'Real-world Challenge',
     badgeTone: 'purple',
-    dotColor: '#5b35f5', // primary
+    dotColor: '#5f33e1', // primary
     evidence: ['Hackathon project', 'Team collaboration', 'Best Practices Award'],
   },
   {
