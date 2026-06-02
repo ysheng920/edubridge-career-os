@@ -1,11 +1,11 @@
-import { ChevronRight, Info, Lightbulb, UserRound } from 'lucide-react';
+import { ChevronRight, ChevronDown, Info, Lightbulb, UserRound, Terminal, Code2, Network, Database, Globe, Cloud, Trophy, Brain, Cpu, Briefcase, Folder } from 'lucide-react';
 import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, ResponsiveContainer } from 'recharts';
 import Avatar from '../../components/Avatar.jsx';
 import Badge from '../../components/Badge.jsx';
 import Card from '../../components/Card.jsx';
 import ProgressBar from '../../components/ProgressBar.jsx';
-import { skills, student } from '../../data/mockStudent.js';
-import { useState } from 'react';
+import { skills, student, growthTimelineData } from '../../data/mockStudent.js';
+import { useState, Fragment } from 'react';
 
 export default function AdaptiveReadinessProfile() {
   const [selectedKey, setSelectedKey] = useState('fullstack');
@@ -136,6 +136,122 @@ export default function AdaptiveReadinessProfile() {
           </div>
         </Card>
       </div>
+
+      {/* Your Growth Timeline 板块 */}
+      <Card className="mt-7 bg-white">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div className="flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-black text-ink">Your Growth Timeline</h2>
+            <Info size={16} className="text-muted cursor-help" />
+          </div>
+          <div className="flex items-center gap-3 self-start sm:self-center shrink-0">
+            {/* View by 下拉选框 */}
+            <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-white shadow-sm px-3 py-1.5 text-xs font-bold gap-2 select-none">
+              <span className="text-muted font-medium">View by:</span>
+              <span className="text-ink">Timeline</span>
+              <ChevronDown size={14} className="text-muted" />
+            </div>
+            {/* All Evidence 按钮 */}
+            <Button variant="outline" className="flex items-center gap-1.5 px-3 py-2 text-xs font-black transition-all hover:bg-slate-50 border-primary/25 text-primary">
+              <Folder size={14} className="fill-violetSoft stroke-primary" />
+              All Evidence (22)
+            </Button>
+          </div>
+        </div>
+
+        {/* 时间线大容器，支持大屏自适应横排及手机端横向滚动 */}
+        <div className="mt-8 overflow-x-auto custom-scroll pb-4">
+          <div className="min-w-[1360px] relative px-4">
+            {/* 水平渐变指示线，穿过所有圆点中心 */}
+            <div className="absolute left-[80px] right-[80px] top-[74px] h-0.5 bg-gradient-to-r from-emerald-400 via-blue-500 via-indigo-400 via-primary via-purple-500 to-rose-400" />
+            {/* 虚线箭头指示未来/进行中 */}
+            <div className="absolute right-[65px] top-[74px] -translate-y-1/2 text-rose-500 font-bold text-xs select-none">→</div>
+
+            <div className="flex items-start justify-between">
+              {growthTimelineData.map((item, index) => {
+                // 根据图标映射动态获取组件
+                const timelineIcons = {
+                  Terminal,
+                  Code2,
+                  Network,
+                  Database,
+                  Globe,
+                  Cloud,
+                  Trophy,
+                  Brain,
+                  Cpu,
+                  Briefcase,
+                };
+                const IconComponent = timelineIcons[item.icon] || Code2;
+                
+                return (
+                  <Fragment key={index}>
+                    <div className="flex-1 min-w-[110px] max-w-[125px] flex flex-col items-center text-center shrink-0">
+                      {/* 1. 年份指示栏 */}
+                      <div className="h-10 flex flex-col justify-end">
+                        {item.yearLabel && <span className="text-[10px] font-bold text-muted uppercase tracking-wider leading-none">{item.yearLabel}</span>}
+                        {item.yearValue && <span className="text-[11px] font-black text-ink mt-0.5 leading-none">{item.yearValue}</span>}
+                      </div>
+
+                      {/* 2. 节点指示圆点 */}
+                      <div className="my-4 h-6 flex items-center justify-center">
+                        <span
+                          className="h-3 w-3 rounded-full border-2 border-white ring-4 transition hover:scale-125 cursor-pointer"
+                          style={{
+                            backgroundColor: item.dotColor,
+                            boxShadow: `0 0 0 4px ${item.dotColor}20`
+                          }}
+                        />
+                      </div>
+
+                      {/* 3. 里程碑徽章图标 */}
+                      <div className={`grid h-12 w-12 place-items-center rounded-full border ${item.bgClass} shadow-sm transition hover:scale-115`}>
+                        <IconComponent size={20} />
+                      </div>
+
+                      {/* 4. 名称标题 */}
+                      <h4 className="mt-3.5 text-xs font-black text-ink leading-snug min-h-[36px] flex items-center justify-center">
+                        {item.title}
+                      </h4>
+
+                      {/* 5. 分类 Badge */}
+                      <Badge tone={item.badgeTone} className="mt-2 text-[9px] px-2 py-0.5 shrink-0 justify-center">
+                        {item.badge}
+                      </Badge>
+
+                      {/* 6. Key Evidence 证据打点 */}
+                      <div className="mt-4 w-full text-left border-t border-slate-100 pt-3">
+                        <span className="text-[10px] font-bold text-muted uppercase tracking-wider block">Key Evidence</span>
+                        <ul className="mt-1.5 space-y-1.5 pr-1">
+                          {item.evidence.map((ev, i) => (
+                            <li key={i} className="text-[10px] leading-relaxed text-ink/75 flex items-start gap-1">
+                              <span className="text-muted font-bold shrink-0">•</span>
+                              <span>{ev}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    {/* 卡片间连结箭头 */}
+                    {index < growthTimelineData.length - 1 && (
+                      <div className="h-[210px] flex items-center justify-center text-slate-300 font-bold shrink-0 self-start mt-2 px-1">
+                        <ChevronRight size={14} className="stroke-[2.5]" />
+                      </div>
+                    )}
+                  </Fragment>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* 底部指示文字 */}
+        <div className="text-center mt-3 text-[10px] sm:text-[11px] font-bold text-muted flex items-center justify-center gap-1 select-none">
+          <span>Tap on any milestone to see details and evidence</span>
+          <Info size={12} className="text-muted inline" />
+        </div>
+      </Card>
     </div>
   );
 }

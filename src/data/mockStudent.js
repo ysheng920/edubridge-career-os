@@ -246,3 +246,118 @@ export const plan306090 = [
   },
 ];
 
+export const growthTimelineData = [
+  {
+    title: 'Python Programming',
+    yearLabel: 'Year 1',
+    yearValue: '2021',
+    icon: 'Terminal',
+    bgClass: 'bg-emerald-50 text-emerald-600 border-emerald-100',
+    badge: 'Fundamentals',
+    badgeTone: 'green',
+    dotColor: '#10b981', // emerald-500
+    evidence: ['Python assignments', 'Basic programs'],
+  },
+  {
+    title: 'C++ Programming',
+    yearLabel: '',
+    yearValue: '',
+    icon: 'Code2',
+    bgClass: 'bg-emerald-50 text-emerald-600 border-emerald-100',
+    badge: 'Fundamentals',
+    badgeTone: 'green',
+    dotColor: '#10b981',
+    evidence: ['OOP assignments', 'Data structures exercises'],
+  },
+  {
+    title: 'Data Structure & Algorithms',
+    yearLabel: 'Year 2',
+    yearValue: '2022',
+    icon: 'Network',
+    bgClass: 'bg-emerald-50 text-emerald-600 border-emerald-100',
+    badge: 'Fundamentals',
+    badgeTone: 'green',
+    dotColor: '#10b981',
+    evidence: ['Algorithm problems', 'Complexity analysis reports'],
+  },
+  {
+    title: 'Database (MySQL)',
+    yearLabel: '',
+    yearValue: '',
+    icon: 'Database',
+    bgClass: 'bg-blue-50 text-blue-600 border-blue-100',
+    badge: 'Backend Basics',
+    badgeTone: 'blue',
+    dotColor: '#3b82f6', // blue-500
+    evidence: ['SQL assignments', 'Database design project'],
+  },
+  {
+    title: 'PHP & MVC',
+    yearLabel: 'Year 3',
+    yearValue: '2023',
+    icon: 'Globe',
+    bgClass: 'bg-blue-50 text-blue-600 border-blue-100',
+    badge: 'Web Development',
+    badgeTone: 'blue',
+    dotColor: '#3b82f6',
+    evidence: ['PHP mini projects', 'MVC architecture implementation'],
+  },
+  {
+    title: 'Cloud (Firebase)',
+    yearLabel: '',
+    yearValue: '',
+    icon: 'Cloud',
+    bgClass: 'bg-violetSoft text-primary border-primary/10',
+    badge: 'Full Stack',
+    badgeTone: 'purple',
+    dotColor: '#6366f1', // indigo-500
+    evidence: ['Firebase integration', 'Real-time dashboard project'],
+  },
+  {
+    title: 'Hackathon (Best Practices)',
+    yearLabel: '2024',
+    yearValue: '',
+    icon: 'Trophy',
+    bgClass: 'bg-violetSoft text-primary border-primary/10',
+    badge: 'Real-world Challenge',
+    badgeTone: 'purple',
+    dotColor: '#5b35f5', // primary
+    evidence: ['Hackathon project', 'Team collaboration', 'Best Practices Award'],
+  },
+  {
+    title: 'LLM & RAG',
+    yearLabel: '',
+    yearValue: '',
+    icon: 'Brain',
+    bgClass: 'bg-violetSoft text-primary border-primary/10',
+    badge: 'AI Exploration',
+    badgeTone: 'purple',
+    dotColor: '#a855f7', // purple-500
+    evidence: ['RAG Assistant (GitHub)', 'LangChain integration', 'Prompt engineering'],
+  },
+  {
+    title: 'Deep Learning Fundamentals',
+    yearLabel: '',
+    yearValue: '',
+    icon: 'Cpu',
+    bgClass: 'bg-rose-50 text-rose-600 border-rose-100',
+    badge: 'AI Foundations',
+    badgeTone: 'red',
+    dotColor: '#f43f5e', // rose-500
+    evidence: ['DL coursework', 'Model training', 'Evaluation metrics'],
+  },
+  {
+    title: 'Internship (MNC - AI Analytics)',
+    yearLabel: 'Now',
+    yearValue: '2026',
+    icon: 'Briefcase',
+    bgClass: 'bg-rose-50 text-rose-600 border-rose-100',
+    badge: 'Industry Exposure',
+    badgeTone: 'red',
+    dotColor: '#ec4899', // pink-500
+    isLast: true,
+    evidence: ['Power BI dashboard', 'Data analytics', 'Business reporting'],
+  },
+];
+
+
