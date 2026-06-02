@@ -3,6 +3,7 @@ import LandingPage from './routes/LandingPage.jsx';
 import LoginPage from './routes/LoginPage.jsx';
 import RoleSelectionPage from './routes/RoleSelectionPage.jsx';
 import AdaptiveReadinessProfile from './routes/student/AdaptiveReadinessProfile.jsx';
+import SkillGapsPlan from './routes/student/SkillGapsPlan.jsx';
 import SmartTalentMatching from './routes/employer/SmartTalentMatching.jsx';
 import CurriculumAlignment from './routes/university/CurriculumAlignment.jsx';
 import StudentLayout from './layouts/StudentLayout.jsx';
@@ -19,6 +20,7 @@ export default function App() {
       <Route path="/student" element={<StudentLayout />}>
         <Route index element={<Navigate to="/student/readiness-profile" replace />} />
         <Route path="readiness-profile" element={<AdaptiveReadinessProfile />} />
+        <Route path="skill-gaps-plan" element={<SkillGapsPlan />} />
         <Route path="*" element={<ComingSoon area="Student Portal" />} />
       </Route>
       <Route path="/employer" element={<EmployerLayout />}>

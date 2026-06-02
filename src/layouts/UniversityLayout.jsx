@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { BarChart3, BookOpenCheck, FileText, GitCompare, GraduationCap, HelpCircle, Home, Settings, ShieldCheck, Target } from 'lucide-react';
 import Sidebar from '../components/Sidebar.jsx';
@@ -15,6 +16,8 @@ const items = [
 ].map(([label, icon, to]) => ({ label, icon, to }));
 
 export default function UniversityLayout() {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
   return (
     <div>
       <Sidebar
@@ -22,14 +25,21 @@ export default function UniversityLayout() {
         subtitle="Career OS"
         label=""
         items={items}
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
         footer={<div className="rounded-xl bg-violetSoft p-4 text-sm"><ShieldCheck className="mb-3 text-primary" /><b>Need help?</b><p className="mt-2 text-muted">Learn how alignment scores are calculated.</p></div>}
       />
-      <main className="ml-64 min-h-screen">
-        <TopHeader user={{ name: 'Dr. Elaine Tan', subtitle: 'Programme Lead', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=240&q=80' }} actionLabel="Export" />
-        <div className="p-8">
+      <main className="lg:ml-64 min-h-screen transition-all duration-300">
+        <TopHeader
+          user={{ name: 'Dr. Elaine Tan', subtitle: 'Programme Lead', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=240&q=80' }}
+          actionLabel="Export"
+          onMenuClick={() => setIsSidebarOpen(true)}
+        />
+        <div className="p-4 sm:p-6 lg:p-8">
           <Outlet />
         </div>
       </main>
     </div>
   );
 }
+
