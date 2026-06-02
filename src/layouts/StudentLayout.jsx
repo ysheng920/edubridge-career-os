@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { BarChart3, BriefcaseBusiness, ClipboardCheck, Gauge, HelpCircle, Home, LogOut, Settings, Target, TrendingUp, UserRound } from 'lucide-react';
 import Sidebar from '../components/Sidebar.jsx';
 import TopHeader from '../components/TopHeader.jsx';
@@ -19,8 +19,54 @@ const items = [
   ['Log Out', LogOut, '/login'],
 ].map(([label, icon, to]) => ({ label, icon, to }));
 
+const routeInfo = {
+  '/student/dashboard': {
+    title: 'Dashboard',
+    subtitle: 'Welcome to your student overview and progress hub.',
+  },
+  '/student/my-profile': {
+    title: 'My Profile',
+    subtitle: 'Manage your student details, degree status, and career interests.',
+  },
+  '/student/evidence-hub': {
+    title: 'Evidence Hub',
+    subtitle: 'Submit and organize academic assignments, certifications, and project proof.',
+  },
+  '/student/readiness-profile': {
+    title: 'Adaptive Readiness Profile',
+    subtitle: 'AI-powered profile built from your real academic and project evidence.',
+  },
+  '/student/growth-trajectory': {
+    title: 'Growth Trajectory',
+    subtitle: 'Visualize your skill evolution, course progression, and milestone gains.',
+  },
+  '/student/skill-gaps-plan': {
+    title: 'Skill Gaps & Improvement Plan',
+    subtitle: 'AI-powered analysis of your skill gaps and a personalized plan to reach your career goals.',
+  },
+  '/student/opportunities': {
+    title: 'Opportunities',
+    subtitle: 'Discover internships, full-time positions, and project briefs matching your profile.',
+  },
+  '/student/applications': {
+    title: 'Applications Tracker',
+    subtitle: 'Monitor your job applications, interview invitations, and employer offers.',
+  },
+  '/student/settings': {
+    title: 'Settings',
+    subtitle: 'Customize your portal notification preferences, credentials, and visibility.',
+  },
+  '/student/help': {
+    title: 'Help & Support',
+    subtitle: 'Browse student tutorials, system guides, or contact user support.',
+  },
+};
+
 export default function StudentLayout() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const location = useLocation();
+  const currentPath = location.pathname;
+  const currentRoute = routeInfo[currentPath] || { title: 'Student Portal', subtitle: 'Career OS' };
 
   return (
     <div>
@@ -35,6 +81,8 @@ export default function StudentLayout() {
           user={student}
           actionLabel="Export Profile"
           onMenuClick={() => setIsSidebarOpen(true)}
+          title={currentRoute.title}
+          subtitle={currentRoute.subtitle}
         />
         <div className="p-4 sm:p-6 lg:p-8">
           <Outlet />

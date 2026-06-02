@@ -15,7 +15,7 @@ export default function AdaptiveReadinessProfile() {
 
   return (
     <div>
-      <div className="mb-7">
+      <div className="mb-7 lg:hidden">
         <h1 className="text-4xl font-black tracking-tight text-ink">Adaptive Readiness Profile</h1>
         <p className="mt-2 text-lg text-muted">AI-powered profile built from your real academic and project evidence.</p>
       </div>

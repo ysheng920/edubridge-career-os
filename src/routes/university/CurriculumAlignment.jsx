@@ -11,11 +11,11 @@ export default function CurriculumAlignment() {
   return (
     <div className="space-y-7">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
+        <div className="lg:hidden">
           <h1 className="text-4xl font-black text-ink">Curriculum vs Market Alignment</h1>
           <p className="mt-2 text-lg text-muted">Compare your current program with market demand and get clear update recommendations.</p>
         </div>
-        <div className="flex flex-wrap sm:flex-nowrap gap-3 shrink-0">
+        <div className="flex flex-wrap sm:flex-nowrap gap-3 shrink-0 lg:ml-auto">
           <SelectBox label="Programme" value="Bachelor of Computer Science" />
           <SelectBox label="Data Source" value="Jobs & Industry Data" />
         </div>

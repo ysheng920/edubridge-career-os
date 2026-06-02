@@ -69,11 +69,11 @@ export default function SkillGapsPlan() {
     <div className="space-y-7">
       {/* 顶部标题栏 */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
+        <div className="lg:hidden">
           <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-ink">Skill Gaps & Improvement Plan</h1>
           <p className="mt-2 text-sm sm:text-lg text-muted">AI-powered analysis of your skill gaps and a personalized plan to reach your career goals.</p>
         </div>
-        <Button variant="outline" className="flex items-center gap-2 self-start sm:self-center px-5 py-2.5 text-sm font-black transition-all hover:bg-slate-50 shrink-0">
+        <Button variant="outline" className="flex items-center gap-2 lg:ml-auto self-start sm:self-center px-5 py-2.5 text-sm font-black transition-all hover:bg-slate-50 shrink-0">
           <Download size={16} />
           Export Plan
         </Button>

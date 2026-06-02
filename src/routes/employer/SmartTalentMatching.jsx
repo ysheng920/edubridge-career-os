@@ -16,7 +16,7 @@ export default function SmartTalentMatching() {
 
   return (
     <div>
-      <div className="mb-7">
+      <div className="mb-7 lg:hidden">
         <h1 className="flex items-center gap-3 text-4xl font-black text-ink"><Sparkles className="text-primary" />Smart Talent Matching</h1>
         <p className="mt-2 text-lg text-muted">AI-powered matches based on your job requirements and candidate evidence.</p>
       </div>
