@@ -203,14 +203,14 @@ export default function AdaptiveReadinessProfile() {
                                   <div className="relative">
                                     <div
                                       onClick={() => setSelectedKey(skill.key)}
-                                      className="cursor-pointer bg-violetSoft border border-primary/40 text-primary px-3 py-2 rounded-xl shadow-[0_6px_18px_rgba(95,51,225,0.1)] min-w-[125px] text-center"
+                                      className="cursor-pointer bg-violetSoft border border-primary/40 text-primary px-4 py-2 rounded-xl shadow-[0_6px_18px_rgba(95,51,225,0.1)] min-w-[135px] text-center"
                                     >
                                       {lines.map((line, idx) => (
-                                        <div key={idx} className="text-[11px] font-semibold tracking-tight leading-tight whitespace-nowrap">
+                                        <div key={idx} className="text-[13px] font-bold tracking-tight leading-snug whitespace-nowrap">
                                           {line}
                                         </div>
                                       ))}
-                                      <div className="text-xs font-black mt-1 leading-none text-primary">
+                                      <div className="text-sm font-black mt-1 leading-none text-primary">
                                         {skill.score}%
                                       </div>
                                     </div>
@@ -220,14 +220,14 @@ export default function AdaptiveReadinessProfile() {
                                 ) : (
                                   <div
                                     onClick={() => setSelectedKey(skill.key)}
-                                    className={`cursor-pointer text-[#080a2f] hover:text-primary transition-colors duration-200 ${textAlignmentClass}`}
+                                    className="cursor-pointer text-[#080a2f] hover:text-primary transition-colors duration-200 text-center group"
                                   >
                                     {lines.map((line, idx) => (
-                                      <div key={idx} className="text-[11px] font-semibold tracking-tight leading-tight whitespace-nowrap">
+                                      <div key={idx} className="text-[13px] font-semibold tracking-tight leading-snug text-slate-600 group-hover:text-primary transition-colors duration-200 whitespace-nowrap">
                                         {line}
                                       </div>
                                     ))}
-                                    <div className="text-xs font-black mt-1 leading-none">
+                                    <div className="text-sm font-black mt-1 leading-none text-ink group-hover:text-primary transition-colors duration-200">
                                       {skill.score}%
                                     </div>
                                   </div>
