@@ -6,10 +6,17 @@ import Card from '../../components/Card.jsx';
 import Button from '../../components/Button.jsx';
 import ProgressBar from '../../components/ProgressBar.jsx';
 import { skills, student, growthTimelineData } from '../../data/mockStudent.js';
-import { useState, Fragment } from 'react';
+import { useState, Fragment, useEffect } from 'react';
 
 export default function AdaptiveReadinessProfile() {
   const [selectedKey, setSelectedKey] = useState('fullstack');
+  const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 768);
+
+  useEffect(() => {
+    const handleResize = () => setIsDesktop(window.innerWidth >= 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
   const selected = skills.find((skill) => skill.key === selectedKey);
   const radarData = skills.map((skill) => {
     const shortNames = {
@@ -89,42 +96,77 @@ export default function AdaptiveReadinessProfile() {
           <Card className="p-6">
             <h2 className="text-xl font-bold text-ink">Ability Radar Chart</h2>
             <p className="mt-1 text-sm text-muted">Click any skill area to view evidence and AI analysis.</p>
-            <div className="mt-6 grid grid-cols-1 md:grid-cols-[220px_1fr_220px] items-center gap-6">
-              {/* Left Column: 3 Skills (Soft Skills, Software Eng, Cloud) */}
-              <div className="hidden md:flex flex-col justify-center gap-6 h-full">
-                {[skills[5], skills[4], skills[3]].map((skill) => (
-                  <SkillButton
-                    key={skill.key}
-                    skill={skill}
-                    active={selectedKey === skill.key}
-                    onClick={() => setSelectedKey(skill.key)}
-                  />
-                ))}
-              </div>
+            
+            {/* Center: Radar Chart with nodes dynamically rendered as interactive SkillButtons */}
+            <div className="mt-6 h-[300px] sm:h-[400px] md:h-[530px] w-full relative">
+              <ResponsiveContainer>
+                <RadarChart data={radarData} outerRadius={isDesktop ? 90 : "72%"}>
+                  <PolarGrid stroke="#e3e6f3" />
+                  <PolarAngleAxis
+                    dataKey="subject"
+                    tick={({ payload, x, y, cx, cy, index, textAnchor }) => {
+                      if (!isDesktop) {
+                        // Mobile: render simple clean text label
+                        return (
+                          <text
+                            x={x}
+                            y={payload.value === 'Cloud' ? y + 10 : y}
+                            textAnchor={textAnchor}
+                            fill="#60709a"
+                            fontSize={10}
+                            fontWeight="bold"
+                          >
+                            {payload.value}
+                          </text>
+                        );
+                      }
 
-              {/* Center: Clean Radar Chart (No overlapping labels) */}
-              <div className="h-[280px] sm:h-[360px] md:h-[430px]">
-                <ResponsiveContainer>
-                  <RadarChart data={radarData} outerRadius="80%">
-                    <PolarGrid stroke="#e3e6f3" />
-                    <PolarAngleAxis dataKey="subject" tick={false} />
-                    <PolarRadiusAxis angle={90} domain={[0, 100]} tick={{ fill: '#7b86a8', fontSize: 10 }} />
-                    <Radar dataKey="value" stroke="#5f33e1" fill="#5f33e1" fillOpacity={0.22} strokeWidth={2} />
-                  </RadarChart>
-                </ResponsiveContainer>
-              </div>
+                      // Desktop: render interactive SkillButton directly on the node
+                      const skill = skills[index];
+                      if (!skill) return null;
 
-              {/* Right Column: 3 Skills (Programming, Full-stack, AI / Data) */}
-              <div className="hidden md:flex flex-col justify-center gap-6 h-full">
-                {[skills[0], skills[1], skills[2]].map((skill) => (
-                  <SkillButton
-                    key={skill.key}
-                    skill={skill}
-                    active={selectedKey === skill.key}
-                    onClick={() => setSelectedKey(skill.key)}
+                      const width = 210;
+                      const height = 66;
+
+                      // Calculate offsets based on vertex index (0-5)
+                      let fx = x;
+                      let fy = y;
+
+                      if (index === 0) { // Top (Programming)
+                        fx = x - width / 2;
+                        fy = y - height - 15;
+                      } else if (index === 1) { // Top-Right (Full-stack)
+                        fx = x + 15;
+                        fy = y - height / 2;
+                      } else if (index === 2) { // Bottom-Right (AI / Data)
+                        fx = x + 15;
+                        fy = y - height / 2;
+                      } else if (index === 3) { // Bottom (Cloud)
+                        fx = x - width / 2;
+                        fy = y + 15;
+                      } else if (index === 4) { // Bottom-Left (Software Eng)
+                        fx = x - width - 15;
+                        fy = y - height / 2;
+                      } else if (index === 5) { // Top-Left (Soft Skills)
+                        fx = x - width - 15;
+                        fy = y - height / 2;
+                      }
+
+                      return (
+                        <foreignObject x={fx} y={fy} width={width} height={height} className="overflow-visible">
+                          <SkillButton
+                            skill={skill}
+                            active={selectedKey === skill.key}
+                            onClick={() => setSelectedKey(skill.key)}
+                          />
+                        </foreignObject>
+                      );
+                    }}
                   />
-                ))}
-              </div>
+                  <PolarRadiusAxis angle={90} domain={[0, 100]} tick={{ fill: '#7b86a8', fontSize: 10 }} />
+                  <Radar dataKey="value" stroke="#5f33e1" fill="#5f33e1" fillOpacity={0.22} strokeWidth={2} />
+                </RadarChart>
+              </ResponsiveContainer>
             </div>
 
             {/* Mobile Skill Selection Grid */}
