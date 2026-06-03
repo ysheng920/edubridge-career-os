@@ -75,20 +75,23 @@ export default function AdaptiveReadinessProfile() {
                   ['Evidence Sources', student.evidenceSources, 'Active'],
                   ['Profile Confidence', student.confidence, `${student.confidenceScore}%`],
                   ['Last Updated', '30 May 2026', '2:30 PM'],
-                ].map(([label, value, helper]) => (
-                  <div key={label} className="rounded-xl border border-slate-100 bg-white p-4 shadow-[0_4px_16px_rgba(21,17,65,0.02)] hover:shadow-[0_6px_20px_rgba(21,17,65,0.05)] transition-all duration-300">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                      {label}
-                      <Info size={13} className="text-slate-300" />
+                ].map(([label, value, helper]) => {
+                  const isLongValue = typeof value === 'string' && value.length > 5;
+                  return (
+                    <div key={label} className="rounded-xl border border-slate-100 bg-white p-4 shadow-[0_4px_16px_rgba(21,17,65,0.02)] hover:shadow-[0_6px_20px_rgba(21,17,65,0.05)] transition-all duration-300">
+                      <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                        {label}
+                        <Info size={13} className="text-slate-300" />
+                      </div>
+                      <div className={`mt-2 font-bold text-ink ${isLongValue ? 'text-lg' : 'text-2xl'}`}>{value}</div>
+                      <div className={`mt-1.5 text-sm font-semibold ${
+                        helper === 'Good' ? 'text-orange-500' : 
+                        helper === 'Active' ? 'text-emerald-600' :
+                        helper.includes('%') ? 'text-slate-600' : 'text-slate-400'
+                      }`}>{helper}</div>
                     </div>
-                    <div className="mt-2 text-2xl font-bold text-ink">{value}</div>
-                    <div className={`mt-1.5 text-sm font-semibold ${
-                      helper === 'Good' ? 'text-orange-500' : 
-                      helper === 'Active' ? 'text-emerald-600' :
-                      helper.includes('%') ? 'text-slate-600' : 'text-slate-400'
-                    }`}>{helper}</div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </Card>
