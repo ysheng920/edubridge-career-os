@@ -60,3 +60,9 @@ select {
   background: #d7d9ef;
   border-radius: 999px;
 }
+
+/* Hide default browser focus rings on Recharts wrappers */
+.recharts-wrapper:focus {
+  outline: none !important;
+}
+
