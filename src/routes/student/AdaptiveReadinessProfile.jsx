@@ -11,7 +11,21 @@ import { useState, Fragment } from 'react';
 export default function AdaptiveReadinessProfile() {
   const [selectedKey, setSelectedKey] = useState('fullstack');
   const selected = skills.find((skill) => skill.key === selectedKey);
-  const radarData = skills.map((skill) => ({ subject: skill.name.replace(' Development', '').replace('Programming ', 'Prog. '), value: skill.score, key: skill.key }));
+  const radarData = skills.map((skill) => {
+    const shortNames = {
+      programming: 'Programming',
+      fullstack: 'Full-stack',
+      aidata: 'AI / Data',
+      cloud: 'Cloud',
+      software: 'Software Eng.',
+      communication: 'Soft Skills',
+    };
+    return {
+      subject: shortNames[skill.key] || skill.name,
+      value: skill.score,
+      key: skill.key
+    };
+  });
 
   return (
     <div>
@@ -72,19 +86,19 @@ export default function AdaptiveReadinessProfile() {
             </div>
           </Card>
 
-          <Card>
-            <h2 className="text-2xl font-black">Ability Radar Chart</h2>
-            <p className="mt-1 text-muted">Click any skill area to view evidence and AI analysis.</p>
-            <div className="mt-4 grid grid-cols-1 md:grid-cols-[180px_1fr_180px] items-center gap-4">
-              <div className="hidden md:block space-y-10">
+          <Card className="p-6">
+            <h2 className="text-xl font-bold text-ink">Ability Radar Chart</h2>
+            <p className="mt-1 text-sm text-muted">Click any skill area to view evidence and AI analysis.</p>
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-[220px_1fr_220px] items-center gap-6">
+              <div className="hidden md:flex flex-col justify-center gap-4 h-full">
                 {skills.slice(4).map((skill) => <SkillButton key={skill.key} skill={skill} active={selectedKey === skill.key} onClick={() => setSelectedKey(skill.key)} />)}
               </div>
               <div className="h-[280px] sm:h-[360px] md:h-[430px]">
                 <ResponsiveContainer>
-                  <RadarChart data={radarData} outerRadius="72%">
+                  <RadarChart data={radarData} outerRadius="65%">
                     <PolarGrid stroke="#e3e6f3" />
                     <PolarAngleAxis dataKey="subject" tick={({ payload, x, y, textAnchor, index }) => (
-                      <text x={x} y={payload.value.includes('Cloud') ? y + 8 : y} textAnchor={textAnchor} fill="#60709a" fontSize={11} fontWeight="bold">
+                      <text x={x} y={payload.value === 'Cloud' ? y + 10 : y} textAnchor={textAnchor} fill="#60709a" fontSize={10} fontWeight="bold">
                         {payload.value}
                       </text>
                     )} />
@@ -93,13 +107,13 @@ export default function AdaptiveReadinessProfile() {
                   </RadarChart>
                 </ResponsiveContainer>
               </div>
-              <div className="hidden md:block space-y-8">
+              <div className="hidden md:flex flex-col justify-center gap-4 h-full">
                 {skills.slice(0, 4).map((skill) => <SkillButton key={skill.key} skill={skill} active={selectedKey === skill.key} onClick={() => setSelectedKey(skill.key)} />)}
               </div>
             </div>
 
             {/* Mobile Skill Selection Grid */}
-            <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5 md:hidden">
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 md:hidden">
               {skills.map((skill) => (
                 <SkillButton
                   key={skill.key}
@@ -277,10 +291,38 @@ export default function AdaptiveReadinessProfile() {
 }
 
 function SkillButton({ skill, active, onClick }) {
+  const skillIcons = {
+    programming: Code2,
+    fullstack: Terminal,
+    aidata: Brain,
+    cloud: Cloud,
+    software: Cpu,
+    communication: UserRound,
+  };
+  const IconComponent = skillIcons[skill.key] || Code2;
+
   return (
-    <button onClick={onClick} className={`w-full rounded-lg border px-3 py-3 text-center font-black transition ${active ? 'border-primary bg-violetSoft text-primary shadow-sm' : 'border-transparent text-ink hover:border-primary/30 hover:bg-white'}`}>
-      <span className="block text-sm">{skill.name}</span>
-      <span className="block text-xl">{skill.score}%</span>
+    <button
+      onClick={onClick}
+      className={`w-full flex items-center gap-3 rounded-xl border p-3 text-left transition-all duration-300 ${
+        active
+          ? 'border-primary bg-[#efeaff] text-primary shadow-sm ring-1 ring-primary/10'
+          : 'border-slate-100 bg-white text-ink hover:border-primary/20 hover:bg-slate-50'
+      }`}
+    >
+      <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border transition ${
+        active ? 'bg-white border-primary/20 text-primary' : 'bg-slate-50 border-slate-100 text-muted'
+      }`}>
+        <IconComponent size={18} />
+      </div>
+      <div className="min-w-0 flex-1">
+        <span className={`block text-[10px] font-bold uppercase tracking-wider truncate ${
+          active ? 'text-primary/75' : 'text-slate-400'
+        }`}>{skill.name.replace(' Fundamentals', '').replace(' Development', '')}</span>
+        <span className={`block text-lg font-black mt-0.5 leading-none ${
+          active ? 'text-primary' : 'text-ink'
+        }`}>{skill.score}%</span>
+      </div>
     </button>
   );
 }
