@@ -121,50 +121,134 @@ export default function AdaptiveReadinessProfile() {
                         );
                       }
 
-                      // Desktop: render interactive SkillButton directly on the node
+                      // Desktop: render interactive Skill Node (Icon Circle + Bubble Card / Label)
                       const skill = skills[index];
                       if (!skill) return null;
 
-                      const width = 210;
-                      const height = 66;
+                      const active = selectedKey === skill.key;
 
-                      // Calculate offsets based on vertex index (0-5)
-                      let fx = x;
-                      let fy = y;
+                      // Map index to name line parts to control wrapping exactly like the sample image
+                      const labelLines = {
+                        programming: ['Programming', 'Fundamentals'],
+                        fullstack: ['Full-stack', 'Development'],
+                        aidata: ['AI / Data'],
+                        cloud: ['Cloud & Deployment'],
+                        software: ['Software', 'Engineering'],
+                        communication: ['Communication &', 'Leadership']
+                      };
+
+                      const lines = labelLines[skill.key] || [skill.name];
+
+                      // Define Lucide icons for the nodes
+                      const skillIcons = {
+                        programming: Code2,
+                        fullstack: Terminal,
+                        aidata: Brain,
+                        cloud: Cloud,
+                        software: Cpu,
+                        communication: UserRound,
+                      };
+                      const IconComponent = skillIcons[skill.key] || Code2;
+
+                      // Determine positioning class for the label relative to the icon center
+                      // 0: Top, 1: Top-Right, 2: Bottom-Right, 3: Bottom, 4: Bottom-Left, 5: Top-Left
+                      let labelPositionClass = '';
+                      let textAlignmentClass = '';
+                      let tailClass = '';
 
                       if (index === 0) { // Top (Programming)
-                        fx = x - width / 2;
-                        fy = y - height - 15;
-                      } else if (index === 1) { // Top-Right (Full-stack)
-                        fx = x + 15;
-                        fy = y - height / 2;
-                      } else if (index === 2) { // Bottom-Right (AI / Data)
-                        fx = x + 15;
-                        fy = y - height / 2;
+                        labelPositionClass = 'absolute bottom-full mb-3 left-1/2 -translate-x-1/2';
+                        textAlignmentClass = 'text-center';
+                        tailClass = 'absolute top-full left-1/2 -translate-x-1/2 -mt-1 w-2 h-2 bg-violetSoft border-r border-b border-primary/40 rotate-45';
+                      } else if (index === 1 || index === 2) { // Right-side (Full-stack, AI / Data)
+                        labelPositionClass = 'absolute left-full ml-3 top-1/2 -translate-y-1/2';
+                        textAlignmentClass = 'text-left';
+                        tailClass = 'absolute right-full top-1/2 -translate-y-1/2 -mr-1 w-2 h-2 bg-violetSoft border-l border-b border-primary/40 rotate-45';
                       } else if (index === 3) { // Bottom (Cloud)
-                        fx = x - width / 2;
-                        fy = y + 15;
-                      } else if (index === 4) { // Bottom-Left (Software Eng)
-                        fx = x - width - 15;
-                        fy = y - height / 2;
-                      } else if (index === 5) { // Top-Left (Soft Skills)
-                        fx = x - width - 15;
-                        fy = y - height / 2;
+                        labelPositionClass = 'absolute top-full mt-3 left-1/2 -translate-x-1/2';
+                        textAlignmentClass = 'text-center';
+                        tailClass = 'absolute bottom-full left-1/2 -translate-x-1/2 -mb-1 w-2 h-2 bg-violetSoft border-l border-t border-primary/40 rotate-45';
+                      } else if (index === 4 || index === 5) { // Left-side (Software Eng, Communication)
+                        labelPositionClass = 'absolute right-full mr-3 top-1/2 -translate-y-1/2';
+                        textAlignmentClass = 'text-right';
+                        tailClass = 'absolute left-full top-1/2 -translate-y-1/2 -ml-1 w-2 h-2 bg-violetSoft border-r border-t border-primary/40 rotate-45';
                       }
 
                       return (
-                        <foreignObject x={fx} y={fy} width={width} height={height} className="overflow-visible">
-                          <SkillButton
-                            skill={skill}
-                            active={selectedKey === skill.key}
-                            onClick={() => setSelectedKey(skill.key)}
-                          />
+                        <foreignObject
+                          x={x - 160}
+                          y={y - 110}
+                          width={320}
+                          height={220}
+                          className="overflow-visible"
+                        >
+                          <div className="w-full h-full relative overflow-visible pointer-events-none">
+                            {/* Central node coordinate anchor */}
+                            <div className="absolute left-[160px] top-[110px] -translate-x-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center pointer-events-auto">
+                              {/* Small Node Icon Circle */}
+                              <button
+                                onClick={() => setSelectedKey(skill.key)}
+                                className={`w-7 h-7 rounded-full border flex items-center justify-center shadow-[0_2px_8px_rgba(21,17,65,0.06)] transition-all duration-300 ${
+                                  active
+                                    ? 'bg-violetSoft border-primary text-primary scale-110 shadow-primary/20'
+                                    : 'bg-white border-slate-200 text-slate-400 hover:border-primary hover:text-primary'
+                                }`}
+                              >
+                                <IconComponent size={13} />
+                              </button>
+
+                              {/* Label / Bubble card wrapper */}
+                              <div className={`${labelPositionClass} pointer-events-auto`}>
+                                {active ? (
+                                  <div className="relative">
+                                    <div
+                                      onClick={() => setSelectedKey(skill.key)}
+                                      className="cursor-pointer bg-violetSoft border border-primary/40 text-primary px-3 py-2 rounded-xl shadow-[0_6px_18px_rgba(95,51,225,0.1)] min-w-[125px] text-center"
+                                    >
+                                      {lines.map((line, idx) => (
+                                        <div key={idx} className="text-[11px] font-semibold tracking-tight leading-tight whitespace-nowrap">
+                                          {line}
+                                        </div>
+                                      ))}
+                                      <div className="text-xs font-black mt-1 leading-none text-primary">
+                                        {skill.score}%
+                                      </div>
+                                    </div>
+                                    {/* Tail pointing to the node circle */}
+                                    <div className={tailClass} />
+                                  </div>
+                                ) : (
+                                  <div
+                                    onClick={() => setSelectedKey(skill.key)}
+                                    className={`cursor-pointer text-[#080a2f] hover:text-primary transition-colors duration-200 ${textAlignmentClass}`}
+                                  >
+                                    {lines.map((line, idx) => (
+                                      <div key={idx} className="text-[11px] font-semibold tracking-tight leading-tight whitespace-nowrap">
+                                        {line}
+                                      </div>
+                                    ))}
+                                    <div className="text-xs font-black mt-1 leading-none">
+                                      {skill.score}%
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          </div>
                         </foreignObject>
                       );
                     }}
                   />
                   <PolarRadiusAxis angle={90} domain={[0, 100]} tick={{ fill: '#7b86a8', fontSize: 10 }} />
-                  <Radar dataKey="value" stroke="#5f33e1" fill="#5f33e1" fillOpacity={0.22} strokeWidth={2} />
+                  <Radar
+                    dataKey="value"
+                    stroke="#5f33e1"
+                    fill="#5f33e1"
+                    fillOpacity={0.22}
+                    strokeWidth={2}
+                    dot={{ r: 4.5, fill: '#5f33e1', stroke: '#fff', strokeWidth: 1.5 }}
+                    activeDot={{ r: 6, fill: '#5f33e1', stroke: '#fff', strokeWidth: 2 }}
+                  />
                 </RadarChart>
               </ResponsiveContainer>
             </div>
