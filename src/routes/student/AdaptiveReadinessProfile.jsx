@@ -314,18 +314,21 @@ export default function AdaptiveReadinessProfile() {
           </Card>
         </div>
 
-        <Card className="border-primary/25 bg-gradient-to-br from-white to-violetSoft/40 h-fit">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-            <div className="flex items-center gap-3">
-              <span className="h-5 w-5 rounded-full bg-primary shadow-lg shadow-primary/30 shrink-0" />
-              <h2 className="text-xl sm:text-2xl font-extrabold text-primary leading-tight">{selected.name}</h2>
-            </div>
-            <div className="sm:ml-auto flex items-center justify-between sm:justify-end gap-3 text-xl sm:text-2xl font-extrabold text-primary">
-              <span>{selected.score}%</span>
-              <Badge className="text-lg py-2 px-4">{selected.badge}</Badge>
+        <Card padded={false} className="h-fit overflow-hidden bg-white">
+          <div className="bg-gradient-to-b from-violetSoft/90 to-white p-6 pb-5">
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="h-5 w-5 rounded-full bg-primary shadow-lg shadow-primary/30 shrink-0" />
+                <h2 className="text-xl sm:text-2xl font-bold text-primary leading-tight">{selected.name}</h2>
+              </div>
+              <div className="flex shrink-0 items-center gap-3 text-xl sm:text-2xl font-bold text-primary">
+                <span>{selected.score}%</span>
+                <Badge className="text-base py-2 px-4 font-semibold">{selected.badge}</Badge>
+              </div>
             </div>
           </div>
-          <div className="mt-8 rounded-lg bg-violetSoft p-4 sm:p-5 leading-7 text-sm sm:text-base"><b>AI Summary:</b> {selected.summary}</div>
+          <div className="bg-white p-6">
+          <div className="rounded-lg bg-violetSoft p-4 sm:p-5 leading-7 text-sm sm:text-base"><b>AI Summary:</b> {selected.summary}</div>
           <div className="mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-base sm:text-lg text-ink font-bold">
             <span>Evidence that supports this skill</span>
             <span className="flex items-center gap-2 text-sm sm:text-base text-emerald-600 font-medium">
@@ -354,6 +357,7 @@ export default function AdaptiveReadinessProfile() {
           <div className="mt-7 rounded-xl border border-amber-200 bg-amber-50 p-4 sm:p-5">
             <h3 className="flex items-center justify-between text-base sm:text-lg font-bold text-ink">What's missing? <Lightbulb className="text-amber-500" /></h3>
             <ul className="mt-3 space-y-2 text-xs sm:text-sm text-muted">{selected.missing.map((item) => <li key={item}>• {item}</li>)}</ul>
+          </div>
           </div>
         </Card>
       </div>
@@ -384,9 +388,9 @@ export default function AdaptiveReadinessProfile() {
         <div className="mt-8 overflow-x-auto custom-scroll pb-4">
           <div className="min-w-[1360px] relative px-4">
             {/* 水平渐变指示线，穿过所有圆点中心 */}
-            <div className="absolute left-[80px] right-[80px] top-[74px] h-0.5 bg-gradient-to-r from-emerald-400 via-blue-500 via-indigo-400 via-primary via-purple-500 to-rose-400" />
+            <div className="absolute left-[80px] right-[80px] top-[68px] h-0.5 bg-gradient-to-r from-emerald-400 via-blue-500 via-indigo-400 via-primary via-purple-500 to-rose-400" />
             {/* 虚线箭头指示未来/进行中 */}
-            <div className="absolute right-[65px] top-[74px] -translate-y-1/2 text-rose-500 font-bold text-xs select-none">→</div>
+            <div className="absolute right-[65px] top-[68px] -translate-y-1/2 text-rose-500 font-bold text-xs select-none">→</div>
 
             <div className="flex items-start justify-between">
               {growthTimelineData.map((item, index) => {
@@ -442,10 +446,10 @@ export default function AdaptiveReadinessProfile() {
 
                       {/* 6. Key Evidence 证据打点 */}
                       <div className="mt-4 w-full text-left border-t border-slate-100 pt-3">
-                        <span className="text-[10px] font-bold text-muted uppercase tracking-wider block">Key Evidence</span>
-                        <ul className="mt-1.5 space-y-1.5 pr-1">
+                        <span className="text-[11px] font-bold text-muted uppercase tracking-wider block">Key Evidence</span>
+                        <ul className="mt-2 space-y-1.5 pr-1">
                           {item.evidence.map((ev, i) => (
-                            <li key={i} className="text-[10px] leading-relaxed text-ink/75 flex items-start gap-1">
+                            <li key={i} className="text-[11px] leading-relaxed text-ink/75 flex items-start gap-1">
                               <span className="text-muted font-bold shrink-0">•</span>
                               <span>{ev}</span>
                             </li>
@@ -468,10 +472,6 @@ export default function AdaptiveReadinessProfile() {
         </div>
 
         {/* 底部指示文字 */}
-        <div className="text-center mt-3 text-[10px] sm:text-[11px] font-bold text-muted flex items-center justify-center gap-1 select-none">
-          <span>Tap on any milestone to see details and evidence</span>
-          <Info size={12} className="text-muted inline" />
-        </div>
       </Card>
     </div>
   );
