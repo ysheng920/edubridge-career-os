@@ -61,8 +61,14 @@ select {
   border-radius: 999px;
 }
 
-/* Hide default browser focus rings on Recharts wrappers */
-.recharts-wrapper:focus {
+/* Hide default browser focus rings on Recharts wrappers, SVGs, and foreignObjects */
+.recharts-wrapper:focus,
+.recharts-wrapper *:focus,
+.recharts-surface:focus,
+.recharts-surface *:focus,
+svg:focus,
+svg *:focus,
+foreignObject:focus,
+foreignObject *:focus {
   outline: none !important;
 }
-
