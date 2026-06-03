@@ -1,4 +1,4 @@
-import { ChevronRight, ChevronDown, Info, Lightbulb, UserRound, Terminal, Code2, Network, Database, Globe, Cloud, Trophy, Brain, Cpu, Briefcase, Folder } from 'lucide-react';
+import { ChevronRight, ChevronDown, Info, Lightbulb, UserRound, Terminal, Code2, Network, Database, Globe, Cloud, Trophy, Brain, Cpu, Briefcase, Folder, Radar as RadarIcon } from 'lucide-react';
 import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, ResponsiveContainer } from 'recharts';
 import Avatar from '../../components/Avatar.jsx';
 import Badge from '../../components/Badge.jsx';
@@ -97,7 +97,10 @@ export default function AdaptiveReadinessProfile() {
           </Card>
 
           <Card className="p-6">
-            <h2 className="text-xl font-bold text-ink">Ability Radar Chart</h2>
+            <div className="flex items-center gap-2">
+              <RadarIcon size={22} className="text-primary" />
+              <h2 className="text-xl font-bold text-ink">Ability Radar Chart</h2>
+            </div>
             <p className="mt-1 text-sm text-muted">Click any skill area to view evidence and AI analysis.</p>
             
             {/* Center: Radar Chart with nodes dynamically rendered as interactive SkillButtons */}
