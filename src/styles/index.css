@@ -72,3 +72,11 @@ foreignObject:focus,
 foreignObject *:focus {
   outline: none !important;
 }
+
+/* Allow Recharts containers to overflow so bubble cards are not clipped */
+.recharts-wrapper,
+.recharts-responsive-container,
+.recharts-wrapper svg {
+  overflow: visible !important;
+}
+

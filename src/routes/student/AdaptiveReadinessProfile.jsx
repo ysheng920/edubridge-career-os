@@ -84,11 +84,10 @@ export default function AdaptiveReadinessProfile() {
                         <Info size={13} className="text-slate-300" />
                       </div>
                       <div className={`mt-2 font-bold text-ink ${isLongValue ? 'text-lg' : 'text-2xl'}`}>{value}</div>
-                      <div className={`mt-1.5 text-sm font-semibold ${
-                        helper === 'Good' ? 'text-orange-500' : 
+                      <div className={`mt-1.5 text-sm font-semibold ${helper === 'Good' ? 'text-orange-500' :
                         helper === 'Active' ? 'text-emerald-600' :
-                        helper.includes('%') ? 'text-slate-600' : 'text-slate-400'
-                      }`}>{helper}</div>
+                          helper.includes('%') ? 'text-slate-600' : 'text-slate-400'
+                        }`}>{helper}</div>
                     </div>
                   );
                 })}
@@ -104,11 +103,16 @@ export default function AdaptiveReadinessProfile() {
                 <p className="mt-1 text-sm text-muted">Click any skill area to view evidence and AI analysis.</p>
               </div>
             </div>
-            
+
             {/* Center: Radar Chart with nodes dynamically rendered as interactive SkillButtons */}
-            <div className="mt-6 h-[300px] sm:h-[400px] md:h-[530px] w-full relative">
+            <div className="mt-6 h-[300px] sm:h-[400px] md:h-[520px] w-full relative">
               <ResponsiveContainer>
-                <RadarChart data={radarData} outerRadius={isDesktop ? 125 : "72%"} style={{ outline: 'none' }}>
+                <RadarChart
+                  data={radarData}
+                  outerRadius={isDesktop ? 148 : "72%"}
+                  className="overflow-visible"
+                  style={{ outline: 'none', overflow: 'visible' }}
+                >
                   <PolarGrid stroke="#e3e6f3" />
                   <PolarAngleAxis
                     dataKey="subject"
@@ -196,11 +200,10 @@ export default function AdaptiveReadinessProfile() {
                               {/* Small Node Icon Circle */}
                               <button
                                 onClick={() => setSelectedKey(skill.key)}
-                                className={`w-7 h-7 rounded-full border flex items-center justify-center shadow-[0_2px_8px_rgba(21,17,65,0.06)] transition-all duration-300 focus:outline-none focus-visible:outline-none ${
-                                  active
-                                    ? 'bg-violetSoft border-primary text-primary scale-110 shadow-primary/20'
-                                    : 'bg-white border-slate-200 text-slate-400 hover:border-primary hover:text-primary'
-                                }`}
+                                className={`w-7 h-7 rounded-full border flex items-center justify-center shadow-[0_2px_8px_rgba(21,17,65,0.06)] transition-all duration-300 focus:outline-none focus-visible:outline-none ${active
+                                  ? 'bg-violetSoft border-primary text-primary scale-110 shadow-primary/20'
+                                  : 'bg-white border-slate-200 text-slate-400 hover:border-primary hover:text-primary'
+                                  }`}
                               >
                                 <IconComponent size={13} />
                               </button>
@@ -211,14 +214,14 @@ export default function AdaptiveReadinessProfile() {
                                   <div className="relative">
                                     <div
                                       onClick={() => setSelectedKey(skill.key)}
-                                      className="cursor-pointer bg-violetSoft border border-primary/40 text-primary px-4 py-2 rounded-xl shadow-[0_6px_18px_rgba(95,51,225,0.1)] min-w-[135px] text-center"
+                                      className="cursor-pointer bg-violetSoft border border-primary/40 text-primary px-4 py-2 rounded-xl shadow-[0_6px_18px_rgba(95,51,225,0.1)] min-w-[140px] text-center"
                                     >
                                       {lines.map((line, idx) => (
-                                        <div key={idx} className="text-[13px] font-bold tracking-tight leading-snug whitespace-nowrap">
+                                        <div key={idx} className="text-sm font-bold tracking-tight leading-snug whitespace-nowrap">
                                           {line}
                                         </div>
                                       ))}
-                                      <div className="text-sm font-black mt-1 leading-none text-primary">
+                                      <div className="text-base font-black mt-1 leading-none text-primary">
                                         {skill.score}%
                                       </div>
                                     </div>
@@ -231,11 +234,11 @@ export default function AdaptiveReadinessProfile() {
                                     className="cursor-pointer text-[#080a2f] hover:text-primary transition-colors duration-200 text-center group"
                                   >
                                     {lines.map((line, idx) => (
-                                      <div key={idx} className="text-[13px] font-semibold tracking-tight leading-snug text-slate-600 group-hover:text-primary transition-colors duration-200 whitespace-nowrap">
+                                      <div key={idx} className="text-sm font-semibold tracking-tight leading-snug text-slate-600 group-hover:text-primary transition-colors duration-200 whitespace-nowrap">
                                         {line}
                                       </div>
                                     ))}
-                                    <div className="text-sm font-black mt-1 leading-none text-ink group-hover:text-primary transition-colors duration-200">
+                                    <div className="text-base font-black mt-1 leading-none text-ink group-hover:text-primary transition-colors duration-200">
                                       {skill.score}%
                                     </div>
                                   </div>
@@ -247,7 +250,24 @@ export default function AdaptiveReadinessProfile() {
                       );
                     }}
                   />
-                  <PolarRadiusAxis angle={90} domain={[0, 100]} tick={{ fill: '#7b86a8', fontSize: 10 }} />
+                  <PolarRadiusAxis
+                    angle={90}
+                    domain={[0, 100]}
+                    tick={({ payload, x, y }) => {
+                      if (payload.value === 100) return null;
+                      return (
+                        <text
+                          x={x}
+                          y={y + 3}
+                          fill="#7b86a8"
+                          fontSize={10}
+                          textAnchor="middle"
+                        >
+                          {payload.value}
+                        </text>
+                      );
+                    }}
+                  />
                   <Radar
                     dataKey="value"
                     stroke="#5f33e1"
@@ -273,8 +293,23 @@ export default function AdaptiveReadinessProfile() {
               ))}
             </div>
 
-            <div className="mt-5 flex flex-wrap justify-center gap-3 rounded-lg border border-slate-200 p-3 text-[11px] sm:text-xs font-bold text-muted">
-              <span>● Strong (75-100%)</span><span>● Moderate (50-74%)</span><span>● Developing (25-49%)</span><span>● Needs Focus (0-24%)</span>
+            <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-3 rounded-xl border border-slate-200/60 bg-[#f8fafc]/50 p-4 text-xs sm:text-[13px] font-semibold text-muted">
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full border-2 border-[#5f33e1] bg-[#efeaff] shrink-0" />
+                <span>Strong (75-100%)</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full border-2 border-[#64748b] bg-[#eef1f6] shrink-0" />
+                <span>Moderate (50-74%)</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full border-2 border-[#eab308] bg-[#fef08a]/40 shrink-0" />
+                <span>Developing (25-49%)</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full border-2 border-[#ec4899] bg-[#fbcfe8]/40 shrink-0" />
+                <span>Needs Focus (0-24%)</span>
+              </div>
             </div>
           </Card>
         </div>
@@ -366,7 +401,7 @@ export default function AdaptiveReadinessProfile() {
                   Briefcase,
                 };
                 const IconComponent = timelineIcons[item.icon] || Code2;
-                
+
                 return (
                   <Fragment key={index}>
                     <div className="flex-1 min-w-[110px] max-w-[125px] flex flex-col items-center text-center shrink-0">
@@ -453,24 +488,20 @@ function SkillButton({ skill, active, onClick }) {
   return (
     <button
       onClick={onClick}
-      className={`w-full flex items-center gap-3 rounded-xl border p-3 text-left transition-all duration-300 ${
-        active
-          ? 'border-primary bg-[#efeaff] text-primary shadow-sm ring-1 ring-primary/10'
-          : 'border-slate-100 bg-white text-ink hover:border-primary/20 hover:bg-slate-50'
-      }`}
+      className={`w-full flex items-center gap-3 rounded-xl border p-3 text-left transition-all duration-300 ${active
+        ? 'border-primary bg-[#efeaff] text-primary shadow-sm ring-1 ring-primary/10'
+        : 'border-slate-100 bg-white text-ink hover:border-primary/20 hover:bg-slate-50'
+        }`}
     >
-      <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border transition ${
-        active ? 'bg-white border-primary/20 text-primary' : 'bg-slate-50 border-slate-100 text-muted'
-      }`}>
+      <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border transition ${active ? 'bg-white border-primary/20 text-primary' : 'bg-slate-50 border-slate-100 text-muted'
+        }`}>
         <IconComponent size={18} />
       </div>
       <div className="min-w-0 flex-1">
-        <span className={`block text-[10px] font-bold uppercase tracking-wider truncate ${
-          active ? 'text-primary/75' : 'text-slate-400'
-        }`}>{skill.name.replace(' Fundamentals', '').replace(' Development', '')}</span>
-        <span className={`block text-lg font-black mt-0.5 leading-none ${
-          active ? 'text-primary' : 'text-ink'
-        }`}>{skill.score}%</span>
+        <span className={`block text-[10px] font-bold uppercase tracking-wider truncate ${active ? 'text-primary/75' : 'text-slate-400'
+          }`}>{skill.name.replace(' Fundamentals', '').replace(' Development', '')}</span>
+        <span className={`block text-lg font-black mt-0.5 leading-none ${active ? 'text-primary' : 'text-ink'
+          }`}>{skill.score}%</span>
       </div>
     </button>
   );
