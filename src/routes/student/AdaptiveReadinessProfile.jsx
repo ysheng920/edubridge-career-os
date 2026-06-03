@@ -100,7 +100,7 @@ export default function AdaptiveReadinessProfile() {
             {/* Center: Radar Chart with nodes dynamically rendered as interactive SkillButtons */}
             <div className="mt-6 h-[300px] sm:h-[400px] md:h-[530px] w-full relative">
               <ResponsiveContainer>
-                <RadarChart data={radarData} outerRadius={isDesktop ? 90 : "72%"}>
+                <RadarChart data={radarData} outerRadius={isDesktop ? 125 : "72%"}>
                   <PolarGrid stroke="#e3e6f3" />
                   <PolarAngleAxis
                     dataKey="subject"
