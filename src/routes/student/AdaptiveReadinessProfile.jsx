@@ -100,7 +100,7 @@ export default function AdaptiveReadinessProfile() {
             {/* Center: Radar Chart with nodes dynamically rendered as interactive SkillButtons */}
             <div className="mt-6 h-[300px] sm:h-[400px] md:h-[530px] w-full relative">
               <ResponsiveContainer>
-                <RadarChart data={radarData} outerRadius={isDesktop ? 125 : "72%"}>
+                <RadarChart data={radarData} outerRadius={isDesktop ? 125 : "72%"} style={{ outline: 'none' }}>
                   <PolarGrid stroke="#e3e6f3" />
                   <PolarAngleAxis
                     dataKey="subject"
@@ -188,7 +188,7 @@ export default function AdaptiveReadinessProfile() {
                               {/* Small Node Icon Circle */}
                               <button
                                 onClick={() => setSelectedKey(skill.key)}
-                                className={`w-7 h-7 rounded-full border flex items-center justify-center shadow-[0_2px_8px_rgba(21,17,65,0.06)] transition-all duration-300 ${
+                                className={`w-7 h-7 rounded-full border flex items-center justify-center shadow-[0_2px_8px_rgba(21,17,65,0.06)] transition-all duration-300 focus:outline-none focus-visible:outline-none ${
                                   active
                                     ? 'bg-violetSoft border-primary text-primary scale-110 shadow-primary/20'
                                     : 'bg-white border-slate-200 text-slate-400 hover:border-primary hover:text-primary'
