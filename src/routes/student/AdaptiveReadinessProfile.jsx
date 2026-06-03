@@ -97,11 +97,13 @@ export default function AdaptiveReadinessProfile() {
           </Card>
 
           <Card className="p-6">
-            <div className="flex items-center gap-2">
-              <RadarIcon size={22} className="text-primary" />
-              <h2 className="text-xl font-bold text-ink">Ability Radar Chart</h2>
+            <div className="flex items-start gap-2">
+              <RadarIcon size={22} className="text-primary shrink-0 mt-0.5" />
+              <div>
+                <h2 className="text-xl font-bold text-ink leading-tight">Ability Radar Chart</h2>
+                <p className="mt-1 text-sm text-muted">Click any skill area to view evidence and AI analysis.</p>
+              </div>
             </div>
-            <p className="mt-1 text-sm text-muted">Click any skill area to view evidence and AI analysis.</p>
             
             {/* Center: Radar Chart with nodes dynamically rendered as interactive SkillButtons */}
             <div className="mt-6 h-[300px] sm:h-[400px] md:h-[530px] w-full relative">
