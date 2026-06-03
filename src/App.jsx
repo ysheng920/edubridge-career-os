@@ -3,7 +3,16 @@ import LandingPage from './routes/LandingPage.jsx';
 import LoginPage from './routes/LoginPage.jsx';
 import RoleSelectionPage from './routes/RoleSelectionPage.jsx';
 import AdaptiveReadinessProfile from './routes/student/AdaptiveReadinessProfile.jsx';
+import Analytics from './routes/employer/Analytics.jsx';
+import Applicants from './routes/employer/Applicants.jsx';
+import Dashboard from './routes/employer/Dashboard.jsx';
+import Hired from './routes/employer/Hired.jsx';
+import Interviews from './routes/employer/Interviews.jsx';
+import JobsManagement from './routes/employer/JobsManagement.jsx';
+import SmartTalentCandidateDetail from './routes/employer/SmartTalentCandidateDetail.jsx';
+import Shortlisted from './routes/employer/Shortlisted.jsx';
 import SmartTalentMatching from './routes/employer/SmartTalentMatching.jsx';
+import TalentSearch from './routes/employer/TalentSearch.jsx';
 import CurriculumAlignment from './routes/university/CurriculumAlignment.jsx';
 import StudentLayout from './layouts/StudentLayout.jsx';
 import EmployerLayout from './layouts/EmployerLayout.jsx';
@@ -22,8 +31,17 @@ export default function App() {
         <Route path="*" element={<ComingSoon area="Student Portal" />} />
       </Route>
       <Route path="/employer" element={<EmployerLayout />}>
-        <Route index element={<Navigate to="/employer/smart-matching" replace />} />
+        <Route index element={<Navigate to="/employer/dashboard" replace />} />
+        <Route path="dashboard" element={<Dashboard />} />
+        <Route path="jobs" element={<JobsManagement />} />
+        <Route path="talent-search" element={<TalentSearch />} />
         <Route path="smart-matching" element={<SmartTalentMatching />} />
+        <Route path="smart-matching/candidate/:candidateId" element={<SmartTalentCandidateDetail />} />
+        <Route path="applicants" element={<Applicants />} />
+        <Route path="shortlisted" element={<Shortlisted />} />
+        <Route path="interviews" element={<Interviews />} />
+        <Route path="hired" element={<Hired />} />
+        <Route path="analytics" element={<Analytics />} />
         <Route path="*" element={<ComingSoon area="Employer Portal" />} />
       </Route>
       <Route path="/university" element={<UniversityLayout />}>
