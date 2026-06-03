@@ -8,5 +8,14 @@ const tones = {
 };
 
 export default function Badge({ children, tone = 'purple', className = '' }) {
-  return <span className={`inline-flex items-center rounded-md px-2.5 py-1 text-xs font-bold ${tones[tone]} ${className}`}>{children}</span>;
+  const hasCustomSize = className.includes('text-');
+  const hasCustomPadding = className.includes('px-') || className.includes('py-') || className.includes('p-');
+  const defaultSizeClass = hasCustomSize ? '' : 'text-xs';
+  const defaultPaddingClass = hasCustomPadding ? '' : 'px-2.5 py-1';
+
+  return (
+    <span className={`inline-flex items-center rounded-md font-bold ${defaultPaddingClass} ${defaultSizeClass} ${tones[tone]} ${className}`}>
+      {children}
+    </span>
+  );
 }

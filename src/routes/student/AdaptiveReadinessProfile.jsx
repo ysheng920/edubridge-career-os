@@ -43,7 +43,7 @@ export default function AdaptiveReadinessProfile() {
       <div className="grid grid-cols-1 xl:grid-cols-[1.05fr_1fr] gap-7">
         <div className="space-y-7">
           <Card className="p-6">
-            <h2 className="flex items-center gap-2.5 text-lg font-bold text-ink"><UserRound size={20} className="text-primary" /> Candidate Summary</h2>
+            <h2 className="flex items-center gap-2.5 text-xl font-bold text-ink leading-tight"><UserRound size={22} className="text-primary shrink-0" /> Candidate Summary</h2>
             <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1.1fr_1.3fr] gap-8 items-start">
               {/* Left Column: Candidate Info */}
               <div>
@@ -318,38 +318,41 @@ export default function AdaptiveReadinessProfile() {
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
             <div className="flex items-center gap-3">
               <span className="h-5 w-5 rounded-full bg-primary shadow-lg shadow-primary/30 shrink-0" />
-              <h2 className="text-2xl sm:text-3xl font-black text-primary leading-tight">{selected.name}</h2>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-primary leading-tight">{selected.name}</h2>
             </div>
-            <div className="sm:ml-auto flex items-center justify-between sm:justify-end gap-3 text-xl sm:text-2xl font-black text-primary">
+            <div className="sm:ml-auto flex items-center justify-between sm:justify-end gap-3 text-xl sm:text-2xl font-extrabold text-primary">
               <span>{selected.score}%</span>
-              <Badge>{selected.badge}</Badge>
+              <Badge className="text-lg py-2 px-4">{selected.badge}</Badge>
             </div>
           </div>
           <div className="mt-8 rounded-lg bg-violetSoft p-4 sm:p-5 leading-7 text-sm sm:text-base"><b>AI Summary:</b> {selected.summary}</div>
-          <div className="mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-base sm:text-lg font-black">
+          <div className="mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-base sm:text-lg text-ink font-bold">
             <span>Evidence that supports this skill</span>
-            <span className="text-xs sm:text-sm text-emerald-600 font-bold">• Confidence: High</span>
+            <span className="flex items-center gap-2 text-sm sm:text-base text-emerald-600 font-medium">
+              <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />
+              <span>Confidence: High</span>
+            </span>
           </div>
           <div className="mt-5 space-y-4">
             {selected.evidence.map((item, index) => (
-              <div key={item.title} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <div key={item.title} className="relative flex flex-col sm:flex-row items-stretch sm:items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
                 <div className="hidden sm:block h-28 w-36 shrink-0 rounded-lg bg-gradient-to-br from-slate-900 to-slate-700 p-3 text-[10px] text-cyan-200">
                   <div className="mb-3 h-2 w-20 rounded bg-cyan-400" />{Array.from({ length: 5 }).map((_, i) => <div key={i} className="mt-2 h-1.5 rounded bg-white/20" />)}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-base sm:text-lg font-black leading-snug">{item.title}</h3>
-                    <Badge tone={item.impact === 'High' ? 'green' : 'orange'} className="shrink-0">{item.impact}</Badge>
+                    <h3 className="text-base sm:text-lg font-bold text-ink leading-snug pr-16">{item.title}</h3>
                   </div>
-                  <p className="mt-2 leading-6 text-xs sm:text-sm text-muted">{item.description}</p>
+                  <p className="mt-2 leading-6 text-xs sm:text-sm text-muted pr-16">{item.description}</p>
                   <div className="mt-3 flex flex-wrap gap-1.5">{item.tags.map((tag) => <Badge key={tag} tone="gray" className="text-[10px]">{tag}</Badge>)}</div>
                 </div>
+                <Badge tone={item.impact === 'High' ? 'green' : 'orange'} className="absolute top-4 right-4 text-sm py-1 px-3 shrink-0">{item.impact}</Badge>
                 <ChevronRight className="hidden sm:block text-muted shrink-0" />
               </div>
             ))}
           </div>
           <div className="mt-7 rounded-xl border border-amber-200 bg-amber-50 p-4 sm:p-5">
-            <h3 className="flex items-center justify-between text-base sm:text-lg font-black">What's missing? <Lightbulb className="text-amber-500" /></h3>
+            <h3 className="flex items-center justify-between text-base sm:text-lg font-bold text-ink">What's missing? <Lightbulb className="text-amber-500" /></h3>
             <ul className="mt-3 space-y-2 text-xs sm:text-sm text-muted">{selected.missing.map((item) => <li key={item}>• {item}</li>)}</ul>
           </div>
         </Card>
