@@ -90,25 +90,40 @@ export default function AdaptiveReadinessProfile() {
             <h2 className="text-xl font-bold text-ink">Ability Radar Chart</h2>
             <p className="mt-1 text-sm text-muted">Click any skill area to view evidence and AI analysis.</p>
             <div className="mt-6 grid grid-cols-1 md:grid-cols-[220px_1fr_220px] items-center gap-6">
-              <div className="hidden md:flex flex-col justify-center gap-4 h-full">
-                {skills.slice(4).map((skill) => <SkillButton key={skill.key} skill={skill} active={selectedKey === skill.key} onClick={() => setSelectedKey(skill.key)} />)}
+              {/* Left Column: 3 Skills (Soft Skills, Software Eng, Cloud) */}
+              <div className="hidden md:flex flex-col justify-center gap-6 h-full">
+                {[skills[5], skills[4], skills[3]].map((skill) => (
+                  <SkillButton
+                    key={skill.key}
+                    skill={skill}
+                    active={selectedKey === skill.key}
+                    onClick={() => setSelectedKey(skill.key)}
+                  />
+                ))}
               </div>
+
+              {/* Center: Clean Radar Chart (No overlapping labels) */}
               <div className="h-[280px] sm:h-[360px] md:h-[430px]">
                 <ResponsiveContainer>
-                  <RadarChart data={radarData} outerRadius="65%">
+                  <RadarChart data={radarData} outerRadius="80%">
                     <PolarGrid stroke="#e3e6f3" />
-                    <PolarAngleAxis dataKey="subject" tick={({ payload, x, y, textAnchor, index }) => (
-                      <text x={x} y={payload.value === 'Cloud' ? y + 10 : y} textAnchor={textAnchor} fill="#60709a" fontSize={10} fontWeight="bold">
-                        {payload.value}
-                      </text>
-                    )} />
+                    <PolarAngleAxis dataKey="subject" tick={false} />
                     <PolarRadiusAxis angle={90} domain={[0, 100]} tick={{ fill: '#7b86a8', fontSize: 10 }} />
                     <Radar dataKey="value" stroke="#5f33e1" fill="#5f33e1" fillOpacity={0.22} strokeWidth={2} />
                   </RadarChart>
                 </ResponsiveContainer>
               </div>
-              <div className="hidden md:flex flex-col justify-center gap-4 h-full">
-                {skills.slice(0, 4).map((skill) => <SkillButton key={skill.key} skill={skill} active={selectedKey === skill.key} onClick={() => setSelectedKey(skill.key)} />)}
+
+              {/* Right Column: 3 Skills (Programming, Full-stack, AI / Data) */}
+              <div className="hidden md:flex flex-col justify-center gap-6 h-full">
+                {[skills[0], skills[1], skills[2]].map((skill) => (
+                  <SkillButton
+                    key={skill.key}
+                    skill={skill}
+                    active={selectedKey === skill.key}
+                    onClick={() => setSelectedKey(skill.key)}
+                  />
+                ))}
               </div>
             </div>
 
