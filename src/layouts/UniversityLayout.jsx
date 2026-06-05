@@ -1,45 +1,25 @@
 import { useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { BarChart3, BookOpenCheck, FileText, GitCompare, GraduationCap, HelpCircle, Home, LogOut, Settings, ShieldCheck, Target } from 'lucide-react';
+import { BookOpenCheck, HelpCircle, LogOut, Settings, ShieldCheck, Users } from 'lucide-react';
 import Sidebar from '../components/Sidebar.jsx';
 import TopHeader from '../components/TopHeader.jsx';
 
 const items = [
-  ['Overview', Home, '/university/overview'],
-  ['Alignment Overview', GraduationCap, '/university/alignment-overview'],
-  ['Syllabus Review', BookOpenCheck, '/university/syllabus-review'],
-  ['Course Compare', GitCompare, '/university/course-compare'],
-  ['Skill Gaps', Target, '/university/skill-gaps'],
-  ['Reports', FileText, '/university/reports'],
+  ['Student Cohort Analytics', Users, '/university/cohort-analytics'],
+  ['Future-State Curriculum', BookOpenCheck, '/university/future-state-curriculum'],
   ['Settings', Settings, '/university/settings'],
   ['Help & Support', HelpCircle, '/university/help'],
   ['Log Out', LogOut, '/login'],
 ].map(([label, icon, to]) => ({ label, icon, to }));
 
 const routeInfo = {
-  '/university/overview': {
-    title: 'Overview Dashboard',
-    subtitle: 'Manage degree programs, department alignment, and curriculum review stats.',
+  '/university/cohort-analytics': {
+    title: 'Student Cohort Analytics',
+    subtitle: 'Analyze student capabilities, alignment ratings, and hiring signals.',
   },
-  '/university/alignment-overview': {
-    title: 'Curriculum vs Market Alignment',
-    subtitle: 'Compare your current program with market demand and get clear update recommendations.',
-  },
-  '/university/syllabus-review': {
-    title: 'Syllabus Review',
-    subtitle: 'Deconstruct course outline modules, syllabus texts, and match covered capabilities.',
-  },
-  '/university/course-compare': {
-    title: 'Course Compare',
-    subtitle: 'Benchmark programs against other institutions, certifications, and industry criteria.',
-  },
-  '/university/skill-gaps': {
-    title: 'Syllabus Skill Gaps',
-    subtitle: 'Identify key market skills omitted in your syllabus to update module guidelines.',
-  },
-  '/university/reports': {
-    title: 'Alignment Reports',
-    subtitle: 'Generate accreditation charts, syllabus coverage audits, and improvement drafts.',
+  '/university/future-state-curriculum': {
+    title: 'Future-State Curriculum Dashboard',
+    subtitle: 'Align your curriculum with real-time market demand and design future-ready programs.',
   },
   '/university/settings': {
     title: 'Settings',
@@ -62,7 +42,7 @@ export default function UniversityLayout() {
       <Sidebar
         title="Sunway University"
         subtitle="Career OS"
-        label=""
+        label="University Portal"
         items={items}
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
