@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { ArrowUpRight, BarChart3, Briefcase, BriefcaseBusiness, Eye, Home, LogOut, Megaphone, Search, Settings, ShieldCheck, Sparkles, UserRoundCheck, Users, UsersRound } from 'lucide-react';
+import { ArrowRight, BarChart3, Briefcase, BriefcaseBusiness, Home, LogOut, Megaphone, Search, Settings, ShieldCheck, Sparkles, UserRoundCheck, Users, UsersRound, X } from 'lucide-react';
 import Button from '../components/Button.jsx';
 import Sidebar from '../components/Sidebar.jsx';
 import TopHeader from '../components/TopHeader.jsx';
@@ -10,15 +10,15 @@ const sections = [
     label: 'Employer Portal',
     items: [
       ['Dashboard', Home, '/employer/dashboard'],
-      ['Jobs', Briefcase, '/employer/jobs'],
-      ['Talent Search', Search, '/employer/talent-search'],
+      ['Create Role', Sparkles, '/employer/jobs'],
+      ['My Job Roles', Briefcase, '/employer/talent-search'],
       ['Smart Matching', Sparkles, '/employer/smart-matching'],
       ['Talent Lock-In', UserRoundCheck, '/employer/talent-lock-in', 'New'],
-      ['Applicants', UsersRound, '/employer/applicants'],
+      ['Talent Pool', UsersRound, '/employer/applicants'],
       ['Shortlisted', ShieldCheck, '/employer/shortlisted'],
       ['Interviews', Users, '/employer/interviews'],
       ['Hired', BriefcaseBusiness, '/employer/hired'],
-      ['Analytics', BarChart3, '/employer/analytics'],
+      ['Analytics & Reports', BarChart3, '/employer/analytics'],
     ].map(([label, icon, to, badge]) => ({ label, icon, to, badge })),
   },
   {
@@ -45,8 +45,8 @@ const routeInfo = {
     subtitle: 'Overview of recruiting activities, candidate searches, and matching jobs.',
   },
   '/employer/jobs': {
-    title: 'Job Management',
-    subtitle: 'Create and edit job postings, track applicant pipelines, and requirement tags.',
+    title: 'Create Role & Trajectory Targeter',
+    subtitle: 'Define what the role needs today and where the talent should grow next.',
   },
   '/employer/talent-search': {
     title: 'Talent Search',
@@ -97,18 +97,16 @@ export default function EmployerLayout() {
 
   const actions = isJobsPage ? (
     <div className="flex items-center gap-3">
-      <Button variant="outline" className="rounded-xl px-4 py-2.5" onClick={() => headerConfig?.onSaveDraft?.()}>
-        <Briefcase size={16} />
+      <Button variant="outline" className="rounded-xl px-5 py-2.5" onClick={() => headerConfig?.onSaveDraft?.()}>
         Save Draft
       </Button>
-      <Button variant="outline" className="rounded-xl px-4 py-2.5" onClick={() => headerConfig?.onPreview?.()}>
-        <Eye size={16} />
-        Preview JD
+      <Button className="rounded-xl px-6 py-2.5" onClick={() => headerConfig?.onPublish?.()}>
+        Next: Set Trajectory Target
+        <ArrowRight size={16} />
       </Button>
-      <Button className="rounded-xl px-5 py-2.5" onClick={() => headerConfig?.onPublish?.()}>
-        <ArrowUpRight size={16} />
-        Publish Job
-      </Button>
+      <button className="grid h-10 w-10 place-items-center rounded-lg text-ink hover:bg-slate-50" aria-label="Close">
+        <X size={22} />
+      </button>
     </div>
   ) : headerConfig?.actions || null;
 
@@ -132,8 +130,8 @@ export default function EmployerLayout() {
       <main className="min-h-screen transition-all duration-300 lg:ml-64">
         <TopHeader
           user={{ name: 'TechNova Solutions', subtitle: 'Employer' }}
-          title={currentRoute.title}
-          subtitle={currentRoute.subtitle}
+          title={isJobsPage ? null : currentRoute.title}
+          subtitle={isJobsPage ? null : currentRoute.subtitle}
           onMenuClick={() => setIsSidebarOpen(true)}
           actionLabel={isJobsPage || isSmartMatchingPage || headerConfig?.actions ? undefined : 'Export Results'}
           actions={actions}
