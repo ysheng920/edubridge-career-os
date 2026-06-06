@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { BarChart3, BriefcaseBusiness, ClipboardCheck, Download, Eye, Gauge, HelpCircle, LogOut, Settings, Target, TrendingUp } from 'lucide-react';
+import { BarChart3, BriefcaseBusiness, ClipboardCheck, Download, Eye, Gauge, HelpCircle, LogOut, Plus, PlayCircle, Settings, Target, TrendingUp } from 'lucide-react';
 import Button from '../components/Button.jsx';
 import Sidebar from '../components/Sidebar.jsx';
 import TopHeader from '../components/TopHeader.jsx';
@@ -21,7 +21,7 @@ const items = [
 const routeInfo = {
   '/student/evidence-hub': {
     title: 'Evidence Hub',
-    subtitle: 'Submit and organize academic assignments, certifications, and project proof.',
+    subtitle: 'Connect your accounts and upload your academic & project evidence.',
   },
   '/student/readiness-profile': {
     title: 'Career Profile',
@@ -82,10 +82,24 @@ export default function StudentLayout() {
       </Button>
     </>
   );
+  const evidenceHubActions = (
+    <>
+      <Button variant="outline" className="hidden items-center gap-2 border-primary/30 bg-white px-5 py-3 text-sm font-black text-primary shadow-sm sm:inline-flex">
+        <PlayCircle size={16} />
+        How it works
+      </Button>
+      <Button className="hidden items-center gap-2 px-5 py-3 text-sm font-black sm:inline-flex">
+        <Plus size={16} />
+        Add Evidence
+      </Button>
+    </>
+  );
   const routeActions = currentPath === '/student/skill-gaps-plan'
     ? skillGapsActions
     : currentPath === '/student/readiness-profile'
       ? careerProfileActions
+      : currentPath === '/student/evidence-hub'
+        ? evidenceHubActions
       : undefined;
 
   return (
