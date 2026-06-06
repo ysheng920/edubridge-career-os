@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { BarChart3, BriefcaseBusiness, ClipboardCheck, Gauge, HelpCircle, Home, LogOut, Settings, Target, TrendingUp, UserRound } from 'lucide-react';
+import { BarChart3, BriefcaseBusiness, ClipboardCheck, Download, Gauge, HelpCircle, Home, LogOut, Settings, Target, TrendingUp, UserRound } from 'lucide-react';
+import Button from '../components/Button.jsx';
 import Sidebar from '../components/Sidebar.jsx';
 import TopHeader from '../components/TopHeader.jsx';
 import { student } from '../data/mockStudent.js';
@@ -67,6 +68,18 @@ export default function StudentLayout() {
   const location = useLocation();
   const currentPath = location.pathname;
   const currentRoute = routeInfo[currentPath] || { title: 'Student Portal', subtitle: 'Career OS' };
+  const skillGapsActions = (
+    <>
+      <Button variant="outline" className="hidden items-center gap-2 border-primary/30 bg-white px-5 py-3 text-sm font-black text-primary shadow-sm sm:inline-flex">
+        <Download size={16} />
+        Download Plan
+      </Button>
+      <div className="hidden h-14 min-w-[210px] rounded-lg border border-slate-200 bg-white px-5 py-2 shadow-sm md:block">
+        <div className="text-xs font-bold text-muted">Target Role</div>
+        <div className="mt-1 text-sm font-black text-ink">AI Application Developer</div>
+      </div>
+    </>
+  );
 
   return (
     <div>
@@ -79,7 +92,8 @@ export default function StudentLayout() {
       <main className="lg:ml-64 min-h-screen transition-all duration-300">
         <TopHeader
           user={student}
-          actionLabel="Export Profile"
+          actionLabel={currentPath === '/student/skill-gaps-plan' ? null : 'Export Profile'}
+          actions={currentPath === '/student/skill-gaps-plan' ? skillGapsActions : undefined}
           onMenuClick={() => setIsSidebarOpen(true)}
           title={currentRoute.title}
           subtitle={currentRoute.subtitle}
