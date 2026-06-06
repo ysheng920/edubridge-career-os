@@ -1,16 +1,14 @@
 import { useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { BarChart3, BriefcaseBusiness, ClipboardCheck, Download, Gauge, HelpCircle, Home, LogOut, Settings, Target, TrendingUp, UserRound } from 'lucide-react';
+import { BarChart3, BriefcaseBusiness, ClipboardCheck, Download, Eye, Gauge, HelpCircle, LogOut, Settings, Target, TrendingUp } from 'lucide-react';
 import Button from '../components/Button.jsx';
 import Sidebar from '../components/Sidebar.jsx';
 import TopHeader from '../components/TopHeader.jsx';
 import { student } from '../data/mockStudent.js';
 
 const items = [
-  ['Dashboard', Home, '/student/dashboard'],
-  ['My Profile', UserRound, '/student/my-profile'],
+  ['Career Profile', Gauge, '/student/readiness-profile'],
   ['Evidence Hub', ClipboardCheck, '/student/evidence-hub'],
-  ['Readiness Profile', Gauge, '/student/readiness-profile'],
   ['Growth Trajectory', TrendingUp, '/student/growth-trajectory'],
   ['Skill Gaps & Plan', Target, '/student/skill-gaps-plan'],
   ['Opportunities', BriefcaseBusiness, '/student/opportunities'],
@@ -21,21 +19,13 @@ const items = [
 ].map(([label, icon, to]) => ({ label, icon, to }));
 
 const routeInfo = {
-  '/student/dashboard': {
-    title: 'Dashboard',
-    subtitle: 'Welcome to your student overview and progress hub.',
-  },
-  '/student/my-profile': {
-    title: 'My Profile',
-    subtitle: 'Manage your student details, degree status, and career interests.',
-  },
   '/student/evidence-hub': {
     title: 'Evidence Hub',
     subtitle: 'Submit and organize academic assignments, certifications, and project proof.',
   },
   '/student/readiness-profile': {
-    title: 'Adaptive Readiness Profile',
-    subtitle: 'AI-powered profile built from your real academic and project evidence.',
+    title: 'Career Profile',
+    subtitle: 'Your evidence-backed readiness profile built from your academic, project, and career activity.',
   },
   '/student/growth-trajectory': {
     title: 'Growth Trajectory',
@@ -80,6 +70,23 @@ export default function StudentLayout() {
       </div>
     </>
   );
+  const careerProfileActions = (
+    <>
+      <Button variant="outline" className="hidden items-center gap-2 border-primary/30 bg-white px-5 py-3 text-sm font-black text-primary shadow-sm sm:inline-flex">
+        <Eye size={16} />
+        View as Employer
+      </Button>
+      <Button className="hidden items-center gap-2 px-5 py-3 text-sm font-black sm:inline-flex">
+        <Download size={16} />
+        Export Profile
+      </Button>
+    </>
+  );
+  const routeActions = currentPath === '/student/skill-gaps-plan'
+    ? skillGapsActions
+    : currentPath === '/student/readiness-profile'
+      ? careerProfileActions
+      : undefined;
 
   return (
     <div>
@@ -92,8 +99,8 @@ export default function StudentLayout() {
       <main className="lg:ml-64 min-h-screen transition-all duration-300">
         <TopHeader
           user={student}
-          actionLabel={currentPath === '/student/skill-gaps-plan' ? null : 'Export Profile'}
-          actions={currentPath === '/student/skill-gaps-plan' ? skillGapsActions : undefined}
+          actionLabel={routeActions ? null : 'Export Profile'}
+          actions={routeActions}
           onMenuClick={() => setIsSidebarOpen(true)}
           title={currentRoute.title}
           subtitle={currentRoute.subtitle}

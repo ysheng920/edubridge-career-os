@@ -1,12 +1,73 @@
-import { ChevronRight, ChevronDown, Info, Lightbulb, UserRound, Terminal, Code2, Network, Database, Globe, Cloud, Trophy, Brain, Cpu, Briefcase, Folder, Radar as RadarIcon } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import {
+  ChevronDown,
+  ChevronRight,
+  Cloud,
+  Code2,
+  Cpu,
+  Database,
+  FileCode2,
+  Globe,
+  GraduationCap,
+  Info,
+  Lightbulb,
+  MapPin,
+  Brain,
+  Radar as RadarIcon,
+  ShieldCheck,
+  Target,
+  Terminal,
+  Trophy,
+  UserRound,
+  UsersRound,
+} from 'lucide-react';
 import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, ResponsiveContainer } from 'recharts';
 import Avatar from '../../components/Avatar.jsx';
 import Badge from '../../components/Badge.jsx';
-import Card from '../../components/Card.jsx';
 import Button from '../../components/Button.jsx';
+import Card from '../../components/Card.jsx';
 import ProgressBar from '../../components/ProgressBar.jsx';
-import { skills, student, growthTimelineData } from '../../data/mockStudent.js';
-import { useState, Fragment, useEffect } from 'react';
+import { skills, student } from '../../data/mockStudent.js';
+
+const profileStats = [
+  ['4', 'Projects'],
+  ['1', 'Internship'],
+  ['3', 'Certifications'],
+  ['6', 'Skills Tracked'],
+];
+
+const strengths = [
+  {
+    icon: Code2,
+    title: 'Strong Full-stack Development',
+    score: 85,
+    label: 'Strong',
+    text: 'You have solid experience in building full-stack applications with modern frameworks.',
+    tone: 'purple',
+  },
+  {
+    icon: UsersRound,
+    title: 'AI Project Experience',
+    score: 78,
+    label: 'Strong',
+    text: 'Your RAG Assistant project shows strong understanding of LLMs and real-world AI applications.',
+    tone: 'orange',
+  },
+  {
+    icon: UsersRound,
+    title: 'Real-world Internship Exposure',
+    score: 75,
+    label: 'Strong',
+    text: 'Internship at Jabil Malaysia gives you industry experience in dashboard development and analytics.',
+    tone: 'green',
+  },
+];
+
+const evidenceThumbs = [
+  'bg-[linear-gradient(135deg,#082f49,#1d4ed8_55%,#111827)]',
+  'bg-[linear-gradient(135deg,#111827,#1e1b4b_50%,#075985)]',
+  'bg-[linear-gradient(135deg,#450a0a,#1e1b4b_50%,#111827)]',
+];
 
 export default function AdaptiveReadinessProfile() {
   const [selectedKey, setSelectedKey] = useState('fullstack');
@@ -17,6 +78,7 @@ export default function AdaptiveReadinessProfile() {
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
   const selected = skills.find((skill) => skill.key === selectedKey);
   const radarData = skills.map((skill) => {
     const shortNames = {
@@ -30,450 +92,345 @@ export default function AdaptiveReadinessProfile() {
     return {
       subject: shortNames[skill.key] || skill.name,
       value: skill.score,
-      key: skill.key
+      key: skill.key,
     };
   });
 
   return (
-    <div>
-      <div className="mb-7 lg:hidden">
-        <h1 className="text-4xl font-black tracking-tight text-ink">Adaptive Readiness Profile</h1>
-        <p className="mt-2 text-lg text-muted">AI-powered profile built from your real academic and project evidence.</p>
+    <div className="space-y-7">
+      <div className="grid grid-cols-1 xl:grid-cols-[1fr_1.08fr] gap-7">
+        <CandidateSummary />
+        <ProfileView />
       </div>
-      <div className="grid grid-cols-1 xl:grid-cols-[1.05fr_1fr] gap-7">
-        <div className="space-y-7">
-          <Card className="p-6">
-            <h2 className="flex items-center gap-2.5 text-xl font-bold text-ink leading-tight"><UserRound size={22} className="text-primary shrink-0" /> Candidate Summary</h2>
-            <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1.1fr_1.3fr] gap-8 items-start">
-              {/* Left Column: Candidate Info */}
-              <div>
-                <div className="flex items-center gap-4">
-                  <Avatar src={student.avatar} name={student.name} size="lg" className="shrink-0" />
-                  <div>
-                    <h3 className="text-xl font-bold text-ink leading-tight">{student.name}</h3>
-                    <p className="text-sm text-muted mt-1 leading-tight">{student.programme}</p>
-                    <p className="text-sm text-muted mt-0.5 leading-tight">{student.university}</p>
-                  </div>
-                </div>
 
-                <div className="mt-6 space-y-4">
-                  <div>
-                    <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Career Direction</div>
-                    <Badge className="mt-1.5 text-sm py-1 px-3 rounded-full font-bold">AI Application Developer</Badge>
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Employability Signal</div>
-                    <Badge tone="green" className="mt-1.5 text-sm py-1 px-3 rounded-full font-bold">Growing ↗</Badge>
-                  </div>
-                </div>
-              </div>
+      <div className="grid grid-cols-1 xl:grid-cols-[1fr_1.08fr] gap-7 items-start">
+        <RadarPanel radarData={radarData} selectedKey={selectedKey} setSelectedKey={setSelectedKey} isDesktop={isDesktop} />
+        <EvidencePanel selected={selected} />
+      </div>
+    </div>
+  );
+}
 
-              {/* Right Column: 4 Metrics Cards Grid */}
-              <div className="grid grid-cols-2 gap-4">
-                {[
-                  ['Overall Readiness', `${student.readiness}%`, 'Good'],
-                  ['Evidence Sources', student.evidenceSources, 'Active'],
-                  ['Profile Confidence', student.confidence, `${student.confidenceScore}%`],
-                  ['Last Updated', '30 May 2026', '2:30 PM'],
-                ].map(([label, value, helper]) => {
-                  const isLongValue = typeof value === 'string' && value.length > 5;
-                  return (
-                    <div key={label} className="rounded-xl border border-slate-100 bg-white p-4 shadow-[0_4px_16px_rgba(21,17,65,0.02)] hover:shadow-[0_6px_20px_rgba(21,17,65,0.05)] transition-all duration-300">
-                      <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                        {label}
-                        <Info size={13} className="text-slate-300" />
-                      </div>
-                      <div className={`mt-2 font-bold text-ink ${isLongValue ? 'text-lg' : 'text-2xl'}`}>{value}</div>
-                      <div className={`mt-1.5 text-sm font-semibold ${helper === 'Good' ? 'text-orange-500' :
-                        helper === 'Active' ? 'text-emerald-600' :
-                          helper.includes('%') ? 'text-slate-600' : 'text-slate-400'
-                        }`}>{helper}</div>
-                    </div>
-                  );
-                })}
-              </div>
+function CandidateSummary() {
+  return (
+    <Card className="min-h-[330px]">
+      <div className="flex items-start justify-between gap-4">
+        <h2 className="flex items-center gap-2 text-xl font-black text-ink">
+          <UsersRound size={20} className="text-primary" />
+          Candidate Summary
+        </h2>
+        <span className="text-sm font-semibold text-[#24366f]">Last updated: 30 May 2026, 2:30 PM</span>
+      </div>
+
+      <div className="mt-7 grid grid-cols-1 lg:grid-cols-[1fr_1.28fr] gap-7">
+        <div>
+          <div className="flex items-center gap-5">
+            <Avatar src={student.avatar} name={student.name} size="xl" />
+            <div>
+              <h3 className="text-2xl font-black text-ink">{student.name}</h3>
+              <p className="mt-1 text-base font-medium text-[#24366f]">Final Year, Computer Science</p>
+              <p className="mt-1 text-base font-medium text-[#24366f]">{student.university}</p>
             </div>
-          </Card>
+          </div>
 
-          <Card className="p-6">
-            <div className="flex items-center gap-3">
-              <RadarIcon size={22} className="text-primary shrink-0" />
-              <div>
-                <h2 className="text-xl font-bold text-ink leading-tight">Ability Radar Chart</h2>
-                <p className="mt-1 text-sm text-muted">Click any skill area to view evidence and AI analysis.</p>
-              </div>
-            </div>
+          <div className="mt-6 flex items-center gap-2 text-base font-semibold text-[#24366f]">
+            <MapPin size={18} className="text-primary" />
+            Kampar, Perak, Malaysia
+          </div>
 
-            {/* Center: Radar Chart with nodes dynamically rendered as interactive SkillButtons */}
-            <div className="mt-6 h-[300px] sm:h-[400px] md:h-[520px] w-full relative">
-              <ResponsiveContainer>
-                <RadarChart
-                  data={radarData}
-                  outerRadius={isDesktop ? 148 : "72%"}
-                  className="overflow-visible"
-                  style={{ outline: 'none', overflow: 'visible' }}
-                >
-                  <PolarGrid stroke="#e3e6f3" />
-                  <PolarAngleAxis
-                    dataKey="subject"
-                    tick={({ payload, x, y, cx, cy, index, textAnchor }) => {
-                      if (!isDesktop) {
-                        // Mobile: render simple clean text label
-                        return (
-                          <text
-                            x={x}
-                            y={payload.value === 'Cloud' ? y + 10 : y}
-                            textAnchor={textAnchor}
-                            fill="#60709a"
-                            fontSize={10}
-                            fontWeight="bold"
-                          >
-                            {payload.value}
-                          </text>
-                        );
-                      }
-
-                      // Desktop: render interactive Skill Node (Icon Circle + Bubble Card / Label)
-                      const skill = skills[index];
-                      if (!skill) return null;
-
-                      const active = selectedKey === skill.key;
-
-                      // Map index to name line parts to control wrapping exactly like the sample image
-                      const labelLines = {
-                        programming: ['Programming', 'Fundamentals'],
-                        fullstack: ['Full-stack', 'Development'],
-                        aidata: ['AI / Data'],
-                        cloud: ['Cloud & Deployment'],
-                        software: ['Software', 'Engineering'],
-                        communication: ['Communication &', 'Leadership']
-                      };
-
-                      const lines = labelLines[skill.key] || [skill.name];
-
-                      // Define Lucide icons for the nodes
-                      const skillIcons = {
-                        programming: Code2,
-                        fullstack: Terminal,
-                        aidata: Brain,
-                        cloud: Cloud,
-                        software: Cpu,
-                        communication: UserRound,
-                      };
-                      const IconComponent = skillIcons[skill.key] || Code2;
-
-                      // Determine positioning class for the label relative to the icon center
-                      // 0: Top, 1: Top-Right, 2: Bottom-Right, 3: Bottom, 4: Bottom-Left, 5: Top-Left
-                      let labelPositionClass = '';
-                      let textAlignmentClass = '';
-                      let tailClass = '';
-
-                      if (index === 0) { // Top (Programming)
-                        labelPositionClass = 'absolute bottom-full mb-3 left-1/2 -translate-x-1/2';
-                        textAlignmentClass = 'text-center';
-                        tailClass = 'absolute top-full left-1/2 -translate-x-1/2 -mt-1 w-2 h-2 bg-violetSoft border-r border-b border-primary/40 rotate-45';
-                      } else if (index === 1 || index === 2) { // Right-side (Full-stack, AI / Data)
-                        labelPositionClass = 'absolute left-full ml-3 top-1/2 -translate-y-1/2';
-                        textAlignmentClass = 'text-left';
-                        tailClass = 'absolute right-full top-1/2 -translate-y-1/2 -mr-1 w-2 h-2 bg-violetSoft border-l border-b border-primary/40 rotate-45';
-                      } else if (index === 3) { // Bottom (Cloud)
-                        labelPositionClass = 'absolute top-full mt-3 left-1/2 -translate-x-1/2';
-                        textAlignmentClass = 'text-center';
-                        tailClass = 'absolute bottom-full left-1/2 -translate-x-1/2 -mb-1 w-2 h-2 bg-violetSoft border-l border-t border-primary/40 rotate-45';
-                      } else if (index === 4 || index === 5) { // Left-side (Software Eng, Communication)
-                        labelPositionClass = 'absolute right-full mr-3 top-1/2 -translate-y-1/2';
-                        textAlignmentClass = 'text-right';
-                        tailClass = 'absolute left-full top-1/2 -translate-y-1/2 -ml-1 w-2 h-2 bg-violetSoft border-r border-t border-primary/40 rotate-45';
-                      }
-
-                      return (
-                        <foreignObject
-                          x={x - 160}
-                          y={y - 110}
-                          width={320}
-                          height={220}
-                          className="overflow-visible"
-                        >
-                          <div className="w-full h-full relative overflow-visible pointer-events-none">
-                            {/* Central node coordinate anchor */}
-                            <div className="absolute left-[160px] top-[110px] -translate-x-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center pointer-events-auto">
-                              {/* Small Node Icon Circle */}
-                              <button
-                                onClick={() => setSelectedKey(skill.key)}
-                                className={`w-7 h-7 rounded-full border flex items-center justify-center shadow-[0_2px_8px_rgba(21,17,65,0.06)] transition-all duration-300 focus:outline-none focus-visible:outline-none ${active
-                                  ? 'bg-violetSoft border-primary text-primary scale-110 shadow-primary/20'
-                                  : 'bg-white border-slate-200 text-slate-400 hover:border-primary hover:text-primary'
-                                  }`}
-                              >
-                                <IconComponent size={13} />
-                              </button>
-
-                              {/* Label / Bubble card wrapper */}
-                              <div className={`${labelPositionClass} pointer-events-auto`}>
-                                {active ? (
-                                  <div className="relative">
-                                    <div
-                                      onClick={() => setSelectedKey(skill.key)}
-                                      className="cursor-pointer bg-violetSoft border border-primary/40 text-primary px-4 py-2 rounded-xl shadow-[0_6px_18px_rgba(95,51,225,0.1)] min-w-[140px] text-center"
-                                    >
-                                      {lines.map((line, idx) => (
-                                        <div key={idx} className="text-sm font-bold tracking-tight leading-snug whitespace-nowrap">
-                                          {line}
-                                        </div>
-                                      ))}
-                                      <div className="text-base font-black mt-1 leading-none text-primary">
-                                        {skill.score}%
-                                      </div>
-                                    </div>
-                                    {/* Tail pointing to the node circle */}
-                                    <div className={tailClass} />
-                                  </div>
-                                ) : (
-                                  <div
-                                    onClick={() => setSelectedKey(skill.key)}
-                                    className="cursor-pointer text-[#080a2f] hover:text-primary transition-colors duration-200 text-center group"
-                                  >
-                                    {lines.map((line, idx) => (
-                                      <div key={idx} className="text-sm font-semibold tracking-tight leading-snug text-slate-600 group-hover:text-primary transition-colors duration-200 whitespace-nowrap">
-                                        {line}
-                                      </div>
-                                    ))}
-                                    <div className="text-base font-black mt-1 leading-none text-ink group-hover:text-primary transition-colors duration-200">
-                                      {skill.score}%
-                                    </div>
-                                  </div>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                        </foreignObject>
-                      );
-                    }}
-                  />
-                  <PolarRadiusAxis
-                    angle={90}
-                    domain={[0, 100]}
-                    tick={({ payload, x, y }) => {
-                      if (payload.value === 100) return null;
-                      return (
-                        <text
-                          x={x}
-                          y={y + 3}
-                          fill="#7b86a8"
-                          fontSize={10}
-                          textAnchor="middle"
-                        >
-                          {payload.value}
-                        </text>
-                      );
-                    }}
-                  />
-                  <Radar
-                    dataKey="value"
-                    stroke="#5f33e1"
-                    fill="#5f33e1"
-                    fillOpacity={0.22}
-                    strokeWidth={2}
-                    dot={{ r: 4.5, fill: '#5f33e1', stroke: '#fff', strokeWidth: 1.5 }}
-                    activeDot={{ r: 6, fill: '#5f33e1', stroke: '#fff', strokeWidth: 2 }}
-                  />
-                </RadarChart>
-              </ResponsiveContainer>
-            </div>
-
-            {/* Mobile Skill Selection Grid */}
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 md:hidden">
-              {skills.map((skill) => (
-                <SkillButton
-                  key={skill.key}
-                  skill={skill}
-                  active={selectedKey === skill.key}
-                  onClick={() => setSelectedKey(skill.key)}
-                />
-              ))}
-            </div>
-
-            <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-3 rounded-xl border border-slate-200/60 bg-[#f8fafc]/50 p-4 text-xs sm:text-[13px] font-semibold text-muted">
-              <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full border-2 border-[#5f33e1] bg-[#efeaff] shrink-0" />
-                <span>Strong (75-100%)</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full border-2 border-[#64748b] bg-[#eef1f6] shrink-0" />
-                <span>Moderate (50-74%)</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full border-2 border-[#eab308] bg-[#fef08a]/40 shrink-0" />
-                <span>Developing (25-49%)</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full border-2 border-[#ec4899] bg-[#fbcfe8]/40 shrink-0" />
-                <span>Needs Focus (0-24%)</span>
-              </div>
-            </div>
-          </Card>
+          <div className="mt-6 flex flex-wrap gap-6 text-base font-black text-primary">
+            <span className="flex items-center gap-2"><Code2 size={18} />GitHub</span>
+            <span className="flex items-center gap-2"><Globe size={18} />LinkedIn</span>
+            <span className="flex items-center gap-2"><FileCode2 size={18} />Portfolio</span>
+          </div>
         </div>
 
-        <Card padded={false} className="h-fit overflow-hidden bg-white">
-          <div className="bg-gradient-to-b from-violetSoft/90 to-white p-6 pb-5">
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex min-w-0 items-center gap-3">
-                <span className="h-5 w-5 rounded-full bg-primary shadow-lg shadow-primary/30 shrink-0" />
-                <h2 className="text-xl sm:text-2xl font-bold text-primary leading-tight">{selected.name}</h2>
-              </div>
-              <div className="flex shrink-0 items-center gap-3 text-xl sm:text-2xl font-bold text-primary">
-                <span>{selected.score}%</span>
-                <Badge className="text-base py-2 px-4 font-semibold">{selected.badge}</Badge>
-              </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <ReadinessMiniCard />
+          <MiniMetric icon={<ShieldCheck size={24} />} label="Profile Confidence" value="Medium-High" helper="85%" />
+          <MiniMetric icon={<Database size={24} />} label="Evidence Sources" value="5" helper="Active" />
+        </div>
+      </div>
+
+      <div className="mt-7 rounded-xl bg-violetSoft/70 p-4">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-4 items-center">
+          <div className="flex gap-3">
+            <Info size={18} className="mt-0.5 text-primary" />
+            <div>
+              <div className="font-black text-ink">About This Profile</div>
+              <p className="mt-1 text-sm leading-6 text-[#24366f]">This profile is built from academic records, 4 projects, 1 internship, and continuous activity.</p>
             </div>
           </div>
-          <div className="bg-white p-6">
-          <div className="rounded-lg bg-violetSoft p-4 sm:p-5 leading-7 text-sm sm:text-base"><b>AI Summary:</b> {selected.summary}</div>
-          <div className="mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-base sm:text-lg text-ink font-bold">
-            <span>Evidence that supports this skill</span>
-            <span className="flex items-center gap-2 text-sm sm:text-base text-emerald-600 font-medium">
-              <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />
-              <span>Confidence: High</span>
-            </span>
-          </div>
-          <div className="mt-5 space-y-4">
-            {selected.evidence.map((item, index) => (
-              <div key={item.title} className="relative flex flex-col sm:flex-row items-stretch sm:items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-                <div className="hidden sm:block h-28 w-36 shrink-0 rounded-lg bg-gradient-to-br from-slate-900 to-slate-700 p-3 text-[10px] text-cyan-200">
-                  <div className="mb-3 h-2 w-20 rounded bg-cyan-400" />{Array.from({ length: 5 }).map((_, i) => <div key={i} className="mt-2 h-1.5 rounded bg-white/20" />)}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-base sm:text-lg font-bold text-ink leading-snug pr-16">{item.title}</h3>
-                  </div>
-                  <p className="mt-2 leading-6 text-xs sm:text-sm text-muted pr-16">{item.description}</p>
-                  <div className="mt-3 flex flex-wrap gap-1.5">{item.tags.map((tag) => <Badge key={tag} tone="gray" className="text-[10px]">{tag}</Badge>)}</div>
-                </div>
-                <Badge tone={item.impact === 'High' ? 'green' : 'orange'} className="absolute top-4 right-4 text-sm py-1 px-3 shrink-0">{item.impact}</Badge>
-                <ChevronRight className="hidden sm:block text-muted shrink-0" />
+          <div className="grid grid-cols-4 gap-3">
+            {profileStats.map(([value, label]) => (
+              <div key={label} className="rounded-lg bg-white/70 px-3 py-3 text-center">
+                <div className="text-xl font-black text-primary">{value}</div>
+                <div className="mt-1 text-xs font-bold text-ink">{label}</div>
               </div>
             ))}
           </div>
-          <div className="mt-7 rounded-xl border border-amber-200 bg-amber-50 p-4 sm:p-5">
-            <h3 className="flex items-center justify-between text-base sm:text-lg font-bold text-ink">What's missing? <Lightbulb className="text-amber-500" /></h3>
-            <ul className="mt-3 space-y-2 text-xs sm:text-sm text-muted">{selected.missing.map((item) => <li key={item}>• {item}</li>)}</ul>
-          </div>
-          </div>
-        </Card>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+function ReadinessMiniCard() {
+  return (
+    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-[conic-gradient(#5f33e1_0_72%,#eee8ff_72%_100%)]">
+        <div className="grid h-16 w-16 place-items-center rounded-full bg-white text-center">
+          <span className="text-2xl font-black text-ink">72%</span>
+        </div>
+      </div>
+      <div className="mt-3 text-center text-sm font-black text-ink">Overall Readiness</div>
+      <div className="mt-2 text-center text-sm font-black text-emerald-600">Good</div>
+    </div>
+  );
+}
+
+function MiniMetric({ icon, label, value, helper }) {
+  return (
+    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="text-primary">{icon}</div>
+      <div className="mt-5 text-sm font-black text-ink">{value}</div>
+      <div className="mt-2 text-xs font-bold text-[#405082]">{label}</div>
+      <div className="mt-4 text-lg font-black text-emerald-600">{helper}</div>
+    </div>
+  );
+}
+
+function ProfileView() {
+  return (
+    <Card className="min-h-[330px]">
+      <h2 className="text-xl font-black text-ink">Profile View</h2>
+      <div className="mt-5 grid grid-cols-3 gap-4">
+        <ProfileTab active icon={<GraduationCap size={17} />} label="Programme-Specific" />
+        <ProfileTab icon={<Globe size={17} />} label="Universal Readiness" />
+        <ProfileTab icon={<Target size={17} />} label="Target Role Fit" />
       </div>
 
-      {/* Your Growth Timeline 板块 */}
-      <Card className="mt-7 bg-white">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
-          <div className="flex items-center gap-2">
-            <h2 className="text-xl sm:text-2xl font-black text-ink">Your Growth Timeline</h2>
-            <Info size={16} className="text-muted cursor-help" />
-          </div>
-          <div className="flex items-center gap-3 self-start sm:self-center shrink-0">
-            {/* View by 下拉选框 */}
-            <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-white shadow-sm px-3 py-1.5 text-xs font-bold gap-2 select-none">
-              <span className="text-muted font-medium">View by:</span>
-              <span className="text-ink">Timeline</span>
-              <ChevronDown size={14} className="text-muted" />
-            </div>
-            {/* All Evidence 按钮 */}
-            <Button variant="outline" className="flex items-center gap-1.5 px-3 py-2 text-xs font-black transition-all hover:bg-slate-50 border-primary/25 text-primary">
-              <Folder size={14} className="fill-violetSoft stroke-primary" />
-              All Evidence (22)
-            </Button>
-          </div>
+      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5">
+        <h3 className="flex items-center gap-2 text-xl font-black text-ink">
+          <Trophy size={20} className="text-primary" />
+          Top Strengths
+        </h3>
+        <p className="mt-2 text-base font-medium text-[#24366f]">Leverage your strengths to stand out in your career journey.</p>
+
+        <div className="mt-7 grid grid-cols-1 md:grid-cols-3 gap-5">
+          {strengths.map((item) => {
+            const Icon = item.icon;
+            const tone = {
+              purple: 'bg-violetSoft text-primary',
+              orange: 'bg-orange-50 text-orange-500',
+              green: 'bg-emerald-50 text-emerald-600',
+            }[item.tone];
+
+            return (
+              <div key={item.title} className="flex gap-4">
+                <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-lg ${tone}`}>
+                  <Icon size={28} />
+                </span>
+                <div>
+                  <div className="grid grid-cols-[1fr_auto] items-start gap-3">
+                    <h4 className="font-black leading-snug text-ink">{item.title}</h4>
+                    <div className="text-right">
+                      <div className="text-lg font-black text-emerald-600">{item.score}%</div>
+                      <div className="text-xs font-black text-emerald-700">{item.label}</div>
+                    </div>
+                  </div>
+                  <p className="mt-3 text-sm leading-6 text-[#24366f]">{item.text}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
+      </div>
+    </Card>
+  );
+}
 
-        {/* 时间线大容器，支持大屏自适应横排及手机端横向滚动 */}
-        <div className="mt-8 overflow-x-auto custom-scroll pb-4">
-          <div className="min-w-[1360px] relative px-4">
-            {/* 水平渐变指示线，穿过所有圆点中心 */}
-            <div className="absolute left-[80px] right-[80px] top-[68px] h-0.5 bg-gradient-to-r from-emerald-400 via-blue-500 via-indigo-400 via-primary via-purple-500 to-rose-400" />
-            {/* 虚线箭头指示未来/进行中 */}
-            <div className="absolute right-[65px] top-[68px] -translate-y-1/2 text-rose-500 font-bold text-xs select-none">→</div>
+function ProfileTab({ active = false, icon, label }) {
+  return (
+    <button className={`flex h-14 items-center justify-center gap-2 rounded-lg border text-sm font-black transition ${active ? 'border-primary/20 bg-violetSoft text-primary shadow-sm' : 'border-slate-200 bg-white text-ink hover:border-primary/25 hover:text-primary'}`}>
+      {icon}
+      {label}
+    </button>
+  );
+}
 
-            <div className="flex items-start justify-between">
-              {growthTimelineData.map((item, index) => {
-                // 根据图标映射动态获取组件
-                const timelineIcons = {
-                  Terminal,
-                  Code2,
-                  Network,
-                  Database,
-                  Globe,
-                  Cloud,
-                  Trophy,
-                  Brain,
-                  Cpu,
-                  Briefcase,
+function RadarPanel({ radarData, selectedKey, setSelectedKey, isDesktop }) {
+  return (
+    <Card className="min-h-[690px]">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h2 className="flex items-center gap-2 text-2xl font-black text-ink">
+            <RadarIcon size={22} className="text-primary" />
+            Ability Radar Chart
+          </h2>
+          <p className="mt-2 text-sm font-medium text-[#24366f]">Click any skill area to see evidence and AI analysis.</p>
+        </div>
+        <button className="flex h-11 items-center gap-3 rounded-lg bg-violetSoft px-4 text-sm font-black text-primary">
+          Computer Science
+          <ChevronDown size={16} />
+        </button>
+      </div>
+
+      <div className="mt-6 h-[300px] sm:h-[400px] md:h-[520px] w-full relative">
+        <ResponsiveContainer>
+          <RadarChart
+            data={radarData}
+            outerRadius={isDesktop ? 148 : '72%'}
+            className="overflow-visible"
+            style={{ outline: 'none', overflow: 'visible' }}
+          >
+            <PolarGrid stroke="#e3e6f3" />
+            <PolarAngleAxis
+              dataKey="subject"
+              tick={({ payload, x, y, index, textAnchor }) => {
+                if (!isDesktop) {
+                  return (
+                    <text
+                      x={x}
+                      y={payload.value === 'Cloud' ? y + 10 : y}
+                      textAnchor={textAnchor}
+                      fill="#60709a"
+                      fontSize={10}
+                      fontWeight="bold"
+                    >
+                      {payload.value}
+                    </text>
+                  );
+                }
+
+                const skill = skills[index];
+                if (!skill) return null;
+
+                const active = selectedKey === skill.key;
+                const labelLines = {
+                  programming: ['Programming', 'Fundamentals'],
+                  fullstack: ['Full-stack', 'Development'],
+                  aidata: ['AI / Data'],
+                  cloud: ['Cloud & Deployment'],
+                  software: ['Software', 'Engineering'],
+                  communication: ['Communication &', 'Leadership'],
                 };
-                const IconComponent = timelineIcons[item.icon] || Code2;
+                const lines = labelLines[skill.key] || [skill.name];
+                const skillIcons = {
+                  programming: Code2,
+                  fullstack: Terminal,
+                  aidata: Brain,
+                  cloud: Cloud,
+                  software: Cpu,
+                  communication: UserRound,
+                };
+                const IconComponent = skillIcons[skill.key] || Code2;
+
+                let labelPositionClass = '';
+                let tailClass = '';
+                if (index === 0) {
+                  labelPositionClass = 'absolute bottom-full mb-3 left-1/2 -translate-x-1/2';
+                  tailClass = 'absolute top-full left-1/2 -translate-x-1/2 -mt-1 w-2 h-2 bg-violetSoft border-r border-b border-primary/40 rotate-45';
+                } else if (index === 1 || index === 2) {
+                  labelPositionClass = 'absolute left-full ml-3 top-1/2 -translate-y-1/2';
+                  tailClass = 'absolute right-full top-1/2 -translate-y-1/2 -mr-1 w-2 h-2 bg-violetSoft border-l border-b border-primary/40 rotate-45';
+                } else if (index === 3) {
+                  labelPositionClass = 'absolute top-full mt-3 left-1/2 -translate-x-1/2';
+                  tailClass = 'absolute bottom-full left-1/2 -translate-x-1/2 -mb-1 w-2 h-2 bg-violetSoft border-l border-t border-primary/40 rotate-45';
+                } else if (index === 4 || index === 5) {
+                  labelPositionClass = 'absolute right-full mr-3 top-1/2 -translate-y-1/2';
+                  tailClass = 'absolute left-full top-1/2 -translate-y-1/2 -ml-1 w-2 h-2 bg-violetSoft border-r border-t border-primary/40 rotate-45';
+                }
 
                 return (
-                  <Fragment key={index}>
-                    <div className="flex-1 min-w-[110px] max-w-[125px] flex flex-col items-center text-center shrink-0">
-                      {/* 1. 年份指示栏 */}
-                      <div className="h-10 flex flex-col justify-end">
-                        {item.yearLabel && <span className="text-[10px] font-bold text-muted uppercase tracking-wider leading-none">{item.yearLabel}</span>}
-                        {item.yearValue && <span className="text-[11px] font-black text-ink mt-0.5 leading-none">{item.yearValue}</span>}
-                      </div>
+                  <foreignObject x={x - 160} y={y - 110} width={320} height={220} className="overflow-visible">
+                    <div className="w-full h-full relative overflow-visible pointer-events-none">
+                      <div className="absolute left-[160px] top-[110px] -translate-x-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center pointer-events-auto">
+                        <button
+                          onClick={() => setSelectedKey(skill.key)}
+                          className={`w-7 h-7 rounded-full border flex items-center justify-center shadow-[0_2px_8px_rgba(21,17,65,0.06)] transition-all duration-300 focus:outline-none focus-visible:outline-none ${
+                            active
+                              ? 'bg-violetSoft border-primary text-primary scale-110 shadow-primary/20'
+                              : 'bg-white border-slate-200 text-slate-400 hover:border-primary hover:text-primary'
+                          }`}
+                        >
+                          <IconComponent size={13} />
+                        </button>
 
-                      {/* 2. 节点指示圆点 */}
-                      <div className="my-4 h-6 flex items-center justify-center">
-                        <span
-                          className="h-3 w-3 rounded-full border-2 border-white ring-4 transition hover:scale-125 cursor-pointer"
-                          style={{
-                            backgroundColor: item.dotColor,
-                            boxShadow: `0 0 0 4px ${item.dotColor}20`
-                          }}
-                        />
-                      </div>
-
-                      {/* 3. 里程碑徽章图标 */}
-                      <div className={`grid h-12 w-12 place-items-center rounded-full border ${item.bgClass} shadow-sm transition hover:scale-115`}>
-                        <IconComponent size={20} />
-                      </div>
-
-                      {/* 4. 名称标题 */}
-                      <h4 className="mt-3.5 text-xs font-black text-ink leading-snug min-h-[36px] flex items-center justify-center">
-                        {item.title}
-                      </h4>
-
-                      {/* 5. 分类 Badge */}
-                      <Badge tone={item.badgeTone} className="mt-2 text-[9px] px-2 py-0.5 shrink-0 justify-center">
-                        {item.badge}
-                      </Badge>
-
-                      {/* 6. Key Evidence 证据打点 */}
-                      <div className="mt-4 w-full text-left border-t border-slate-100 pt-3">
-                        <span className="text-[11px] font-bold text-muted uppercase tracking-wider block">Key Evidence</span>
-                        <ul className="mt-2 space-y-1.5 pr-1">
-                          {item.evidence.map((ev, i) => (
-                            <li key={i} className="text-[11px] leading-relaxed text-ink/75 flex items-start gap-1">
-                              <span className="text-muted font-bold shrink-0">•</span>
-                              <span>{ev}</span>
-                            </li>
-                          ))}
-                        </ul>
+                        <div className={`${labelPositionClass} pointer-events-auto`}>
+                          {active ? (
+                            <div className="relative">
+                              <div
+                                onClick={() => setSelectedKey(skill.key)}
+                                className="cursor-pointer bg-violetSoft border border-primary/40 text-primary px-4 py-2 rounded-xl shadow-[0_6px_18px_rgba(95,51,225,0.1)] min-w-[140px] text-center"
+                              >
+                                {lines.map((line) => (
+                                  <div key={line} className="text-sm font-bold tracking-tight leading-snug whitespace-nowrap">
+                                    {line}
+                                  </div>
+                                ))}
+                                <div className="text-base font-black mt-1 leading-none text-primary">{skill.score}%</div>
+                              </div>
+                              <div className={tailClass} />
+                            </div>
+                          ) : (
+                            <div
+                              onClick={() => setSelectedKey(skill.key)}
+                              className="cursor-pointer text-[#080a2f] hover:text-primary transition-colors duration-200 text-center group"
+                            >
+                              {lines.map((line) => (
+                                <div key={line} className="text-sm font-semibold tracking-tight leading-snug text-slate-600 group-hover:text-primary transition-colors duration-200 whitespace-nowrap">
+                                  {line}
+                                </div>
+                              ))}
+                              <div className="text-base font-black mt-1 leading-none text-ink group-hover:text-primary transition-colors duration-200">{skill.score}%</div>
+                            </div>
+                          )}
+                        </div>
                       </div>
                     </div>
-
-                    {/* 卡片间连结箭头 */}
-                    {index < growthTimelineData.length - 1 && (
-                      <div className="h-[210px] flex items-center justify-center text-slate-300 font-bold shrink-0 self-start mt-2 px-1">
-                        <ChevronRight size={14} className="stroke-[2.5]" />
-                      </div>
-                    )}
-                  </Fragment>
+                  </foreignObject>
                 );
-              })}
-            </div>
-          </div>
-        </div>
+              }}
+            />
+            <PolarRadiusAxis
+              angle={90}
+              domain={[0, 100]}
+              tick={({ payload, x, y }) => {
+                if (payload.value === 100) return null;
+                return (
+                  <text x={x} y={y + 3} fill="#7b86a8" fontSize={10} textAnchor="middle">
+                    {payload.value}
+                  </text>
+                );
+              }}
+            />
+            <Radar
+              dataKey="value"
+              stroke="#5f33e1"
+              fill="#5f33e1"
+              fillOpacity={0.22}
+              strokeWidth={2}
+              dot={{ r: 4.5, fill: '#5f33e1', stroke: '#fff', strokeWidth: 1.5 }}
+              activeDot={{ r: 6, fill: '#5f33e1', stroke: '#fff', strokeWidth: 2 }}
+            />
+          </RadarChart>
+        </ResponsiveContainer>
+      </div>
 
-        {/* 底部指示文字 */}
-      </Card>
-    </div>
+      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 md:hidden">
+        {skills.map((skill) => (
+          <SkillButton key={skill.key} skill={skill} active={selectedKey === skill.key} onClick={() => setSelectedKey(skill.key)} />
+        ))}
+      </div>
+
+      <div className="mt-4 flex flex-wrap justify-center gap-x-8 gap-y-3 rounded-xl border border-slate-200 bg-white p-4 text-sm font-semibold text-[#405082]">
+        <LegendDot color="#5f33e1" label="Strong (75-100%)" />
+        <LegendDot color="#2563eb" label="Moderate (50-74%)" ring />
+        <LegendDot color="#f97316" label="Developing (25-49%)" ring />
+        <LegendDot color="#e11d48" label="Needs Focus (0-24%)" ring />
+      </div>
+    </Card>
   );
 }
 
@@ -491,21 +448,87 @@ function SkillButton({ skill, active, onClick }) {
   return (
     <button
       onClick={onClick}
-      className={`w-full flex items-center gap-3 rounded-xl border p-3 text-left transition-all duration-300 ${active
-        ? 'border-primary bg-[#efeaff] text-primary shadow-sm ring-1 ring-primary/10'
-        : 'border-slate-100 bg-white text-ink hover:border-primary/20 hover:bg-slate-50'
-        }`}
+      className={`w-full flex items-center gap-3 rounded-xl border p-3 text-left transition-all duration-300 ${
+        active
+          ? 'border-primary bg-[#efeaff] text-primary shadow-sm ring-1 ring-primary/10'
+          : 'border-slate-100 bg-white text-ink hover:border-primary/20 hover:bg-slate-50'
+      }`}
     >
-      <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border transition ${active ? 'bg-white border-primary/20 text-primary' : 'bg-slate-50 border-slate-100 text-muted'
-        }`}>
+      <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border transition ${active ? 'bg-white border-primary/20 text-primary' : 'bg-slate-50 border-slate-100 text-muted'}`}>
         <IconComponent size={18} />
       </div>
       <div className="min-w-0 flex-1">
-        <span className={`block text-[10px] font-bold uppercase tracking-wider truncate ${active ? 'text-primary/75' : 'text-slate-400'
-          }`}>{skill.name.replace(' Fundamentals', '').replace(' Development', '')}</span>
-        <span className={`block text-lg font-black mt-0.5 leading-none ${active ? 'text-primary' : 'text-ink'
-          }`}>{skill.score}%</span>
+        <span className={`block text-[10px] font-bold uppercase tracking-wider truncate ${active ? 'text-primary/75' : 'text-slate-400'}`}>{skill.name.replace(' Fundamentals', '').replace(' Development', '')}</span>
+        <span className={`block text-lg font-black mt-0.5 leading-none ${active ? 'text-primary' : 'text-ink'}`}>{skill.score}%</span>
       </div>
     </button>
+  );
+}
+
+function LegendDot({ color, label, ring = false }) {
+  return (
+    <span className="flex items-center gap-2">
+      <span className={`h-3 w-3 rounded-full ${ring ? 'border-2 bg-white' : ''}`} style={{ backgroundColor: ring ? '#fff' : color, borderColor: color }} />
+      {label}
+    </span>
+  );
+}
+
+function EvidencePanel({ selected }) {
+  return (
+    <Card className="min-h-[690px]">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h2 className="flex items-center gap-3 text-2xl font-black text-ink">
+          <span className="h-5 w-5 rounded-full bg-violet-300" />
+          Skill Evidence: <span className="text-primary">{selected.name}</span>
+        </h2>
+        <div className="flex items-center gap-3 text-2xl font-black text-primary">
+          <span>{selected.score}%</span>
+          <span className="text-base font-black">{selected.badge}</span>
+        </div>
+      </div>
+
+      <div className="mt-6 rounded-lg bg-violetSoft p-5 text-base leading-7 text-[#14245a]">
+        <b>AI Summary:</b> {selected.summary}
+      </div>
+
+      <div className="mt-6 flex items-center justify-between gap-4">
+        <h3 className="text-lg font-black text-ink">Evidence that supports this skill</h3>
+        <span className="flex items-center gap-2 text-sm font-black text-emerald-600">
+          <span className="h-2 w-2 rounded-full bg-emerald-600" />
+          Confidence: High
+        </span>
+      </div>
+
+      <div className="mt-5 space-y-4">
+        {selected.evidence.map((item, index) => (
+          <div key={item.title} className="flex items-center gap-5 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div className={`hidden h-24 w-36 shrink-0 rounded-lg p-3 sm:block ${evidenceThumbs[index % evidenceThumbs.length]}`}>
+              <div className="mb-3 h-2 w-20 rounded bg-cyan-400" />
+              {Array.from({ length: 5 }).map((_, line) => <div key={line} className="mt-2 h-1.5 rounded bg-white/20" />)}
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-start justify-between gap-4">
+                <h4 className="text-lg font-black text-ink">{item.title}</h4>
+                <Badge tone={item.impact === 'High' ? 'green' : 'orange'} className="shrink-0 text-sm px-3 py-1.5">{item.impact}</Badge>
+              </div>
+              <p className="mt-2 text-sm leading-6 text-[#405082]">{item.description}</p>
+              <div className="mt-3 flex flex-wrap gap-2">{item.tags.map((tag) => <Badge key={tag} tone="gray" className="text-xs">{tag}</Badge>)}</div>
+            </div>
+            <ChevronRight className="text-primary" />
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-5">
+        <h3 className="flex items-center justify-between text-lg font-black text-ink">
+          What's missing?
+          <Lightbulb className="text-amber-500" />
+        </h3>
+        <ul className="mt-3 space-y-2 text-sm font-medium text-[#405082]">
+          {selected.missing.map((item) => <li key={item}>- {item}</li>)}
+        </ul>
+      </div>
+    </Card>
   );
 }
