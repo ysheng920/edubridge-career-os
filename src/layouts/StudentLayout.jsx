@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { BarChart3, BriefcaseBusiness, ClipboardCheck, Download, Eye, Gauge, HelpCircle, LogOut, Plus, PlayCircle, Settings, Star, Target, TrendingUp } from 'lucide-react';
+import { BarChart3, BriefcaseBusiness, CalendarDays, ClipboardCheck, Download, Eye, Gauge, HelpCircle, LogOut, Plus, PlayCircle, RefreshCw, Settings, Star, Target, TrendingUp } from 'lucide-react';
 import Button from '../components/Button.jsx';
 import Sidebar from '../components/Sidebar.jsx';
 import TopHeader from '../components/TopHeader.jsx';
@@ -12,7 +12,7 @@ const items = [
   ['Growth Trajectory', TrendingUp, '/student/growth-trajectory'],
   ['Skill Gaps & Plan', Target, '/student/skill-gaps-plan'],
   ['Opportunities', BriefcaseBusiness, '/student/opportunities'],
-  ['Applications', BarChart3, '/student/applications'],
+  ['Applications & Invitations', BarChart3, '/student/applications'],
   ['Settings', Settings, '/student/settings'],
   ['Help & Support', HelpCircle, '/student/help'],
   ['Log Out', LogOut, '/login'],
@@ -40,8 +40,8 @@ const routeInfo = {
     subtitle: 'AI-powered matches based on your skills, evidence and growth trajectory.',
   },
   '/student/applications': {
-    title: 'Applications Tracker',
-    subtitle: 'Monitor your job applications, interview invitations, and employer offers.',
+    title: 'Applications & Invitations',
+    subtitle: 'Track your applications, inbound matches, and next steps in your career journey.',
   },
   '/student/settings': {
     title: 'Settings',
@@ -100,6 +100,18 @@ export default function StudentLayout() {
       Save Search
     </Button>
   );
+  const growthActions = (
+    <>
+      <Button variant="outline" className="hidden items-center gap-2 border-primary/30 bg-white px-5 py-3 text-sm font-black text-primary shadow-sm sm:inline-flex">
+        <CalendarDays size={16} />
+        Last updated: 30 May 2026
+      </Button>
+      <Button variant="outline" className="hidden h-11 w-11 items-center justify-center border-primary/30 bg-white p-0 text-primary shadow-sm sm:inline-flex">
+        <RefreshCw size={16} />
+      </Button>
+    </>
+  );
+  const applicationsActions = <></>;
   const routeActions = currentPath === '/student/skill-gaps-plan'
     ? skillGapsActions
     : currentPath === '/student/readiness-profile'
@@ -108,6 +120,10 @@ export default function StudentLayout() {
         ? evidenceHubActions
         : currentPath === '/student/opportunities'
           ? opportunitiesActions
+          : currentPath === '/student/growth-trajectory'
+            ? growthActions
+            : currentPath === '/student/applications'
+              ? applicationsActions
       : undefined;
 
   return (
