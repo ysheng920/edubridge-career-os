@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { BarChart3, BriefcaseBusiness, ClipboardCheck, Download, Eye, Gauge, HelpCircle, LogOut, Plus, PlayCircle, Settings, Target, TrendingUp } from 'lucide-react';
+import { BarChart3, BriefcaseBusiness, ClipboardCheck, Download, Eye, Gauge, HelpCircle, LogOut, Plus, PlayCircle, Settings, Star, Target, TrendingUp } from 'lucide-react';
 import Button from '../components/Button.jsx';
 import Sidebar from '../components/Sidebar.jsx';
 import TopHeader from '../components/TopHeader.jsx';
@@ -36,8 +36,8 @@ const routeInfo = {
     subtitle: 'AI-powered analysis of your skill gaps and a personalized plan to reach your career goals.',
   },
   '/student/opportunities': {
-    title: 'Opportunities',
-    subtitle: 'Discover internships, full-time positions, and project briefs matching your profile.',
+    title: 'Opportunity Recommendations',
+    subtitle: 'AI-powered matches based on your skills, evidence and growth trajectory.',
   },
   '/student/applications': {
     title: 'Applications Tracker',
@@ -94,12 +94,20 @@ export default function StudentLayout() {
       </Button>
     </>
   );
+  const opportunitiesActions = (
+    <Button variant="outline" className="hidden items-center gap-2 border-primary/30 bg-white px-5 py-3 text-sm font-black text-primary shadow-sm sm:inline-flex">
+      <Star size={16} />
+      Save Search
+    </Button>
+  );
   const routeActions = currentPath === '/student/skill-gaps-plan'
     ? skillGapsActions
     : currentPath === '/student/readiness-profile'
       ? careerProfileActions
       : currentPath === '/student/evidence-hub'
         ? evidenceHubActions
+        : currentPath === '/student/opportunities'
+          ? opportunitiesActions
       : undefined;
 
   return (

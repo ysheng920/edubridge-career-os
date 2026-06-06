@@ -1,0 +1,337 @@
+import { useState } from 'react';
+import {
+  Bookmark,
+  BriefcaseBusiness,
+  CalendarDays,
+  ChevronDown,
+  CheckCircle2,
+  Filter,
+  MapPin,
+  MoreHorizontal,
+  Star,
+  X,
+} from 'lucide-react';
+import Badge from '../../components/Badge.jsx';
+import Button from '../../components/Button.jsx';
+import Card from '../../components/Card.jsx';
+import ProgressBar from '../../components/ProgressBar.jsx';
+
+const opportunities = [
+  {
+    id: 1,
+    title: 'Junior AI Engineer Intern',
+    company: 'Microsoft Malaysia',
+    logo: 'microsoft',
+    verified: true,
+    location: 'Kuala Lumpur',
+    type: 'Internship',
+    mode: 'On-site/Hybrid',
+    date: 'Aug 2026',
+    score: 86,
+    match: 'High Match',
+    tags: ['Python', 'LLM', 'RAG', 'API Integration', 'Azure', '+2 more'],
+    top: true,
+  },
+  {
+    id: 2,
+    title: 'AI Application Developer Intern',
+    company: 'Grab Malaysia',
+    logo: 'Grab',
+    verified: true,
+    location: 'Petaling Jaya',
+    type: 'Internship',
+    mode: 'Hybrid',
+    date: 'Jul 2026',
+    score: 79,
+    match: 'Good Match',
+    tags: ['Python', 'LLM', 'Backend', 'Cloud', 'Microservices', '+2 more'],
+  },
+  {
+    id: 3,
+    title: 'Cloud & AI Solutions Intern',
+    company: 'Amazon Web Services (AWS)',
+    logo: 'aws',
+    location: 'Kuala Lumpur',
+    type: 'Internship',
+    mode: 'Hybrid',
+    date: 'Jun 2026',
+    score: 75,
+    match: 'Good Match',
+    tags: ['AWS', 'Python', 'Serverless', 'LLM', 'SQL', '+3 more'],
+  },
+  {
+    id: 4,
+    title: 'Data Analyst Intern',
+    company: 'Malayan Banking Berhad (Maybank)',
+    logo: 'maybank',
+    verified: true,
+    location: 'Kuala Lumpur',
+    type: 'Internship',
+    mode: 'Hybrid',
+    date: 'Jun 2026',
+    score: 72,
+    match: 'Good Match',
+    tags: ['SQL', 'Data Analysis', 'Power BI', 'Python', 'Statistics', '+1 more'],
+  },
+  {
+    id: 5,
+    title: 'Business Intelligence Intern',
+    company: 'AirAsia Digital',
+    logo: 'airasia',
+    verified: true,
+    location: 'Sepang',
+    type: 'Internship',
+    mode: 'Hybrid',
+    date: 'Jul 2026',
+    score: 68,
+    match: 'Good Match',
+    tags: ['Dashboard', 'SQL', 'Analytics', 'Reporting'],
+  },
+];
+
+const matchReasons = [
+  ['Strong LLM & RAG experience', 'Your RAG Assistant project shows hands-on experience with LLM integration and retrieval pipelines.'],
+  ['Full-stack & Cloud Exposure', 'FYP dashboard using Firebase and cloud services matches the role requirements.'],
+  ['Good Programming Foundation', 'Strong in Python and data structures, which are essential for this role.'],
+  ['Growth Trajectory Alignment', 'You are progressing towards AI Engineering, which fits the team career path.'],
+];
+
+const skillGaps = [
+  ['Azure Services', 'Basic', 'Learn Azure Functions / Azure OpenAI'],
+  ['Testing & Documentation', 'Basic', 'Add unit tests and improve documentation'],
+  ['Model Evaluation', 'Basic', 'Practice evaluation metrics for LLM apps'],
+];
+
+const relevantEvidence = [
+  ['RAG Assistant (GitHub Project)', 'LLM, RAG, API', 'High Impact'],
+  ['Smart Agriculture Dashboard (FYP)', 'Firebase, Cloud', 'High Impact'],
+  ['Jabil Internship Dashboard', 'Data Analysis, Power BI', 'Medium Impact'],
+];
+
+export default function Opportunities() {
+  const [selectedId, setSelectedId] = useState(1);
+  const selected = opportunities.find((item) => item.id === selectedId);
+
+  return (
+    <div className="grid grid-cols-1 gap-7 xl:grid-cols-[1fr_560px]">
+      <div className="space-y-6">
+        <Card>
+          <div className="flex flex-wrap gap-3">
+            {['Recommended for You', 'Saved (5)', 'Applied (2)', 'All Opportunities'].map((tab, index) => (
+              <button key={tab} className={`rounded-lg border px-5 py-3 text-sm font-black ${index === 0 ? 'border-primary/20 bg-violetSoft text-primary' : 'border-slate-200 bg-white text-[#405082]'}`}>{tab}</button>
+            ))}
+          </div>
+          <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-[repeat(5,1fr)_150px]">
+            {[
+              ['Role Type', 'All'],
+              ['Location', 'All'],
+              ['Employment Type', 'Internship'],
+              ['Experience Level', 'All'],
+              ['Industry', 'All'],
+            ].map(([label, value]) => <FilterSelect key={label} label={label} value={value} />)}
+            <Button variant="outline" className="h-14 self-end py-0"><Filter size={16} />More Filters</Button>
+          </div>
+        </Card>
+
+        <div className="flex items-center justify-between gap-4 text-sm font-medium text-[#405082]">
+          <span>Showing 8 recommended opportunities sorted by best match</span>
+          <div className="flex items-center gap-2">
+            <span>Sort by:</span>
+            <FilterSelect label="" value="Best Match" compact />
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          {opportunities.map((opportunity) => (
+            <OpportunityCard
+              key={opportunity.id}
+              opportunity={opportunity}
+              active={selectedId === opportunity.id}
+              onClick={() => setSelectedId(opportunity.id)}
+            />
+          ))}
+        </div>
+      </div>
+
+      <OpportunityDetail opportunity={selected} />
+    </div>
+  );
+}
+
+function FilterSelect({ label, value, compact = false }) {
+  return (
+    <div className={`rounded-lg border border-slate-200 bg-white px-4 shadow-sm ${compact ? 'h-10 min-w-36 py-2' : 'h-16 py-2.5'}`}>
+      {label ? <div className="text-xs font-bold text-muted">{label}</div> : null}
+      <div className="flex items-center justify-between gap-4">
+        <span className="text-sm font-black text-ink">{value}</span>
+        <ChevronDown size={16} className="text-[#405082]" />
+      </div>
+    </div>
+  );
+}
+
+function OpportunityCard({ opportunity, active, onClick }) {
+  return (
+    <button
+      onClick={onClick}
+      className={`block w-full rounded-xl border bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 ${active ? 'border-primary/55 ring-1 ring-primary/20' : 'border-slate-200'}`}
+    >
+      <div className="grid grid-cols-[82px_1fr_125px] gap-5">
+        <LogoBox logo={opportunity.logo} />
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-xl font-black text-ink">{opportunity.title}</h3>
+            {opportunity.top ? <Badge>Top Match</Badge> : null}
+          </div>
+          <div className="mt-2 flex items-center gap-2 text-base font-black text-ink">
+            {opportunity.company}
+            {opportunity.verified ? <CheckCircle2 size={16} className="text-primary" /> : null}
+          </div>
+          <MetaRow opportunity={opportunity} />
+          <div className="mt-4 flex flex-wrap gap-2">
+            {opportunity.tags.map((tag) => <Badge key={tag} tone="gray" className="text-sm px-3 py-1.5">{tag}</Badge>)}
+          </div>
+        </div>
+        <div className="text-right">
+          <div className="text-sm font-medium text-[#405082]">Match Score</div>
+          <div className="mt-1 text-3xl font-black text-primary">{opportunity.score}%</div>
+          <Badge tone={opportunity.score >= 80 ? 'green' : 'green'} className="mt-2">{opportunity.match}</Badge>
+          <div className="mt-5 flex items-center justify-end gap-2 text-sm font-black text-primary">
+            Why matched?
+            <ChevronDown size={16} />
+          </div>
+        </div>
+      </div>
+    </button>
+  );
+}
+
+function OpportunityDetail({ opportunity }) {
+  return (
+    <Card className="sticky top-28 h-fit border-primary/35">
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <LogoBox logo={opportunity.logo} small />
+          <div>
+            <h2 className="text-2xl font-black text-ink">{opportunity.title}</h2>
+            <div className="mt-2 flex items-center gap-2 text-base font-black text-[#405082]">
+              {opportunity.company}
+              <CheckCircle2 size={16} className="text-primary" />
+            </div>
+          </div>
+        </div>
+        <X size={22} className="text-primary" />
+      </div>
+
+      <MetaRow opportunity={opportunity} pills />
+
+      <div className="mt-7 grid grid-cols-[120px_1fr] gap-5">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 text-center">
+          <div className="text-sm font-medium text-[#405082]">Match Score</div>
+          <div className="mt-2 text-5xl font-black text-primary">{opportunity.score}%</div>
+          <Badge tone="green" className="mt-3">High Match</Badge>
+        </div>
+        <div className="rounded-xl border border-emerald-100 bg-emerald-50/30 p-5">
+          <h3 className="font-black text-emerald-700">Overall Fit</h3>
+          <p className="mt-3 text-sm font-medium leading-6 text-ink">Excellent fit! Your skills and growth trajectory align very well with this role.</p>
+          <ProgressBar value={86} className="mt-5 h-2" />
+        </div>
+      </div>
+
+      <div className="mt-7">
+        <div className="flex items-center justify-between">
+          <h3 className="text-lg font-black text-ink">Why this is a good match</h3>
+          <button className="text-sm font-black text-primary">View details</button>
+        </div>
+        <div className="mt-5 space-y-5">
+          {matchReasons.map(([title, text]) => (
+            <div key={title} className="flex gap-4">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-emerald-50 text-emerald-600"><CheckCircle2 size={18} /></span>
+              <div>
+                <h4 className="font-black text-ink">{title}</h4>
+                <p className="mt-1 text-sm leading-6 text-[#405082]">{text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-7">
+        <h3 className="text-lg font-black text-ink">Skills Gap</h3>
+        <div className="mt-4 space-y-4">
+          {skillGaps.map(([skill, level, suggestion]) => (
+            <div key={skill} className="grid grid-cols-[150px_70px_1fr_90px] items-center gap-3 text-sm">
+              <div className="font-black text-ink">{skill}</div>
+              <Badge tone="gray">{level}</Badge>
+              <div className="font-medium text-[#405082]">{suggestion}</div>
+              <Badge tone="green">Suggested</Badge>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-7">
+        <div className="flex items-center justify-between">
+          <h3 className="text-lg font-black text-ink">Your Relevant Evidence</h3>
+          <button className="text-sm font-black text-primary">View all (5)</button>
+        </div>
+        <div className="mt-4 grid grid-cols-4 gap-3">
+          {relevantEvidence.map(([title, sub, impact]) => (
+            <div key={title} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+              <BriefcaseBusiness size={22} className="text-ink" />
+              <h4 className="mt-3 text-xs font-black leading-snug text-ink">{title}</h4>
+              <p className="mt-2 text-xs text-[#405082]">{sub}</p>
+              <Badge tone={impact === 'High Impact' ? 'green' : 'orange'} className="mt-3 text-[10px]">{impact}</Badge>
+            </div>
+          ))}
+          <div className="grid place-items-center rounded-xl border border-slate-200 bg-white p-3 text-center text-primary shadow-sm">
+            <div className="text-xl font-black">+2</div>
+            <div className="text-xs font-black">View all</div>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-7 grid grid-cols-2 gap-4">
+        <Button variant="outline" className="py-4"><Bookmark size={17} />Save Opportunity</Button>
+        <Button className="py-4">View & Apply <ChevronDown className="-rotate-90" size={18} /></Button>
+      </div>
+    </Card>
+  );
+}
+
+function MetaRow({ opportunity, pills = false }) {
+  const cls = pills
+    ? 'mt-5 flex flex-wrap gap-3 text-sm font-semibold text-[#405082]'
+    : 'mt-4 flex flex-wrap gap-5 text-sm font-semibold text-[#405082]';
+  const itemCls = pills ? 'rounded-lg bg-slate-100 px-3 py-2' : '';
+  return (
+    <div className={cls}>
+      <span className={`flex items-center gap-1.5 ${itemCls}`}><MapPin size={14} />{opportunity.location}</span>
+      <span className={`flex items-center gap-1.5 ${itemCls}`}><BriefcaseBusiness size={14} />{opportunity.type}</span>
+      <span className={`flex items-center gap-1.5 ${itemCls}`}><MapPin size={14} />{opportunity.mode}</span>
+      <span className={`flex items-center gap-1.5 ${itemCls}`}><CalendarDays size={14} />{opportunity.date}</span>
+    </div>
+  );
+}
+
+function LogoBox({ logo, small = false }) {
+  const size = small ? 'h-16 w-16' : 'h-20 w-20';
+  if (logo === 'microsoft') {
+    return (
+      <div className={`${size} grid grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-white p-4 shadow-sm`}>
+        <span className="bg-orange-500" /><span className="bg-green-500" /><span className="bg-blue-500" /><span className="bg-yellow-400" />
+      </div>
+    );
+  }
+  const styles = {
+    Grab: 'text-emerald-600',
+    aws: 'text-ink',
+    maybank: 'bg-yellow-400 text-ink',
+    airasia: 'bg-red-600 text-white',
+  };
+  return (
+    <div className={`${size} grid place-items-center rounded-xl border border-slate-200 bg-white text-2xl font-black shadow-sm ${styles[logo] || ''}`}>
+      {logo === 'aws' ? 'aws' : logo === 'maybank' ? '虎' : logo === 'airasia' ? 'AirAsia' : logo}
+    </div>
+  );
+}
