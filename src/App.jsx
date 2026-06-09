@@ -11,12 +11,12 @@ import SkillGapsPlan from './routes/student/SkillGapsPlan.jsx';
 import Analytics from './routes/employer/Analytics.jsx';
 import Applicants from './routes/employer/Applicants.jsx';
 import Dashboard from './routes/employer/Dashboard.jsx';
-import Hired from './routes/employer/Hired.jsx';
-import Interviews from './routes/employer/Interviews.jsx';
+import HiringPipeline from './routes/employer/HiringPipeline.jsx';
 import JobsManagement from './routes/employer/JobsManagement.jsx';
 import SmartTalentCandidateDetail from './routes/employer/SmartTalentCandidateDetail.jsx';
-import Shortlisted from './routes/employer/Shortlisted.jsx';
 import SmartTalentMatching from './routes/employer/SmartTalentMatching.jsx';
+import TalentLockIn from './routes/employer/TalentLockIn.jsx';
+import TalentPool from './routes/employer/TalentPool.jsx';
 import TalentSearch from './routes/employer/TalentSearch.jsx';
 import CurriculumAlignment from './routes/university/CurriculumAlignment.jsx';
 import FutureStateCurriculum from './routes/university/FutureStateCurriculum.jsx';
@@ -49,10 +49,13 @@ export default function App() {
         <Route path="talent-search" element={<TalentSearch />} />
         <Route path="smart-matching" element={<SmartTalentMatching />} />
         <Route path="smart-matching/candidate/:candidateId" element={<SmartTalentCandidateDetail />} />
+        <Route path="talent-pool" element={<TalentPool />} />
+        <Route path="early-engagement" element={<TalentLockIn />} />
         <Route path="applicants" element={<Applicants />} />
-        <Route path="shortlisted" element={<Shortlisted />} />
-        <Route path="interviews" element={<Interviews />} />
-        <Route path="hired" element={<Hired />} />
+        <Route path="hiring-pipeline" element={<HiringPipeline />} />
+        <Route path="shortlisted" element={<Navigate to="/employer/hiring-pipeline" replace />} />
+        <Route path="interviews" element={<Navigate to="/employer/hiring-pipeline" replace />} />
+        <Route path="hired" element={<Navigate to="/employer/hiring-pipeline" replace />} />
         <Route path="analytics" element={<Analytics />} />
         <Route path="*" element={<ComingSoon area="Employer Portal" />} />
       </Route>

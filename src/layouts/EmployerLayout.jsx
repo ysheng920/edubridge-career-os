@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { ArrowRight, BarChart3, Briefcase, BriefcaseBusiness, Home, LogOut, Megaphone, Search, Settings, ShieldCheck, Sparkles, UserRoundCheck, Users, UsersRound, X } from 'lucide-react';
+import { ArrowRight, Briefcase, BriefcaseBusiness, Home, LogOut, Search, Settings, Sparkles, Users, X } from 'lucide-react';
 import Button from '../components/Button.jsx';
 import Sidebar from '../components/Sidebar.jsx';
 import TopHeader from '../components/TopHeader.jsx';
@@ -13,20 +13,15 @@ const sections = [
       ['Create Role', Sparkles, '/employer/jobs'],
       ['My Job Roles', Briefcase, '/employer/talent-search'],
       ['Smart Matching', Sparkles, '/employer/smart-matching'],
-      ['Talent Lock-In', UserRoundCheck, '/employer/talent-lock-in', 'New'],
-      ['Talent Pool', UsersRound, '/employer/applicants'],
-      ['Shortlisted', ShieldCheck, '/employer/shortlisted'],
-      ['Interviews', Users, '/employer/interviews'],
-      ['Hired', BriefcaseBusiness, '/employer/hired'],
-      ['Analytics & Reports', BarChart3, '/employer/analytics'],
+      ['Talent Pool', Users, '/employer/talent-pool'],
+      ['Hiring Pipeline', BriefcaseBusiness, '/employer/hiring-pipeline'],
     ].map(([label, icon, to, badge]) => ({ label, icon, to, badge })),
   },
   {
     label: 'Engagement',
     items: [
-      ['Campaigns', Megaphone, '/employer/campaigns'],
-      ['Early Engagement', Sparkles, '/employer/early-engagement'],
-    ].map(([label, icon, to]) => ({ label, icon, to })),
+      ['Talent Lock-In', LockIcon, '/employer/early-engagement', 'New'],
+    ].map(([label, icon, to, badge]) => ({ label, icon, to, badge })),
   },
   {
     label: 'Account',
@@ -56,21 +51,21 @@ const routeInfo = {
     title: 'Smart Talent Matching',
     subtitle: 'AI-powered matches based on your job requirements and candidate evidence.',
   },
+  '/employer/talent-pool': {
+    title: 'Talent Pool',
+    subtitle: 'Build and manage your pipeline of potential talent for current and future hiring needs.',
+  },
   '/employer/applicants': {
     title: 'Applicants',
     subtitle: 'Review incoming active candidate applications and resumes.',
   },
-  '/employer/shortlisted': {
-    title: 'Shortlisted Talent',
-    subtitle: 'Manage candidate pools and tag favorites for team review.',
+  '/employer/hiring-pipeline': {
+    title: 'Hiring Pipeline',
+    subtitle: 'Manage candidates across all stages of your hiring workflow.',
   },
-  '/employer/interviews': {
-    title: 'Interviews & Schedules',
-    subtitle: 'Manage upcoming candidate evaluations, bookings, and panel feedback.',
-  },
-  '/employer/hired': {
-    title: 'Hired Candidates',
-    subtitle: 'Track hiring results, program offers, and accepted candidate sign-offs.',
+  '/employer/early-engagement': {
+    title: 'Talent Lock-In / Early Engagement',
+    subtitle: 'Engage promising talent early, build relationships and stay top-of-mind.',
   },
   '/employer/analytics': {
     title: 'Talent Analytics',
@@ -116,16 +111,7 @@ export default function EmployerLayout() {
         sections={sections}
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
-        footer={(
-          <div className="rounded-2xl border border-primary/10 bg-gradient-to-br from-violetSoft via-white to-violetSoft p-4 shadow-card">
-            <div className="mb-3 grid h-8 w-8 place-items-center rounded-full bg-amber-100 text-amber-500">
-              <Sparkles size={16} />
-            </div>
-            <div className="text-sm font-black text-ink">Upgrade to Pro</div>
-            <p className="mt-2 text-xs leading-5 text-muted">Unlock advanced matching, automation and insights.</p>
-            <Button className="mt-4 w-full justify-center rounded-xl px-4 py-2.5 text-xs">Upgrade Now</Button>
-          </div>
-        )}
+        showDefaultFooter={false}
       />
       <main className="min-h-screen transition-all duration-300 lg:ml-64">
         <TopHeader
@@ -148,4 +134,8 @@ export default function EmployerLayout() {
       </main>
     </div>
   );
+}
+
+function LockIcon(props) {
+  return <Sparkles {...props} />;
 }

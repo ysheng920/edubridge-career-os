@@ -31,7 +31,7 @@ function SidebarNav({ items, onClose }) {
   );
 }
 
-export default function Sidebar({ title = 'EduBridge', subtitle = 'Career OS', label, items, sections, footer, isOpen = false, onClose = () => {} }) {
+export default function Sidebar({ title = 'EduBridge', subtitle = 'Career OS', label, items, sections, footer, showDefaultFooter = true, isOpen = false, onClose = () => {} }) {
   const navContent = sections ? (
     <div className="mt-9 flex-1 overflow-y-auto custom-scroll pr-1">
       {sections.map((section) => (
@@ -48,14 +48,14 @@ export default function Sidebar({ title = 'EduBridge', subtitle = 'Career OS', l
     </>
   );
 
-  const footerContent = footer || (
+  const footerContent = footer || (showDefaultFooter ? (
     <div className="rounded-xl border border-primary/25 bg-gradient-to-br from-white to-violetSoft p-4">
       <div className="text-sm font-black text-ink">Profile Completeness</div>
       <div className="mt-2 text-3xl font-black text-primary">80%</div>
       <ProgressBar value={80} className="mt-3" />
       <p className="mt-4 text-xs leading-5 text-muted">Keep adding evidence to improve accuracy.</p>
     </div>
-  );
+  ) : null);
 
   return (
     <>
@@ -70,7 +70,7 @@ export default function Sidebar({ title = 'EduBridge', subtitle = 'Career OS', l
         </button>
         <Logo title={title} subtitle={subtitle} />
         {navContent}
-        <div className="mt-4">{footerContent}</div>
+        {footerContent ? <div className="mt-4">{footerContent}</div> : null}
       </aside>
     </>
   );
