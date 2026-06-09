@@ -5,7 +5,7 @@ export default {
       colors: {
         ink: '#080a2f',
         muted: '#60709a',
-        primary: '#5f33e1',
+        primary: '#400094',
         violetSoft: '#f3efff',
       },
       boxShadow: {

@@ -38,6 +38,60 @@ const sources = [
   },
 ];
 
+const processingSources = [
+  {
+    name: 'GitHub',
+    handle: 'ys-developer',
+    meta: '12 Repos • 247 Commits • 8 Projects',
+    synced: 'Last synced: 30 May 2026, 10:30 AM',
+    icon: GitHubIcon,
+    action: 'Sync Now',
+    actionIcon: RefreshCw,
+    activeStep: 5,
+    detailsTitle: 'GitHub Processing Details',
+    details: [
+      ['Data Collection', 'Connected sources scanned and new data fetched', 'Completed', '30 May, 10:25 AM'],
+      ['Content Extraction', 'Code, README, commits, issues, and docs extracted', 'Completed', '30 May, 10:26 AM'],
+      ['RAG & Embedding', 'Content chunked and stored in vector database', 'Completed', '30 May, 10:27 AM'],
+      ['AI Analysis & Skill Extraction', 'Gemini AI extracted skills and updated the evidence profile', 'Completed', '30 May, 10:30 AM'],
+    ],
+  },
+  {
+    name: 'LinkedIn',
+    handle: 'viannechong',
+    meta: '18 Posts • 3 Articles • 7 Achievements',
+    synced: 'Last synced: 30 May 2026, 10:25 AM',
+    icon: LinkedInIcon,
+    action: 'Sync Now',
+    actionIcon: RefreshCw,
+    activeStep: 4,
+    detailsTitle: 'LinkedIn Processing Details',
+    details: [
+      ['Data Collection', 'Public profile posts and achievements collected', 'Completed', '30 May, 10:24 AM'],
+      ['Content Extraction', 'Posts, articles, and achievement text extracted', 'Completed', '30 May, 10:25 AM'],
+      ['RAG & Embedding', 'Career content embedded for evidence matching', 'Completed', '30 May, 10:27 AM'],
+      ['AI Analysis & Skill Extraction', 'AI is mapping profile evidence to skills...', 'Processing...', '30 May, 10:30 AM'],
+    ],
+  },
+  {
+    name: 'Uploaded Projects',
+    handle: 'Manual upload',
+    meta: '3 items uploaded',
+    synced: 'Reports, certificates, slides and project files',
+    icon: UploadSourceIcon,
+    action: 'Upload New Files',
+    actionIcon: Upload,
+    activeStep: 3,
+    detailsTitle: 'Upload Processing Details',
+    details: [
+      ['Data Collection', 'Uploaded project files received securely', 'Completed', '30 May, 10:20 AM'],
+      ['Content Extraction', 'Text extracted from PDFs, slides, and reports', 'Completed', '30 May, 10:23 AM'],
+      ['RAG & Embedding', 'Uploaded files chunked into evidence memory', 'Completed', '30 May, 10:27 AM'],
+      ['AI Analysis & Skill Extraction', 'AI analysis will continue after next upload sync', 'Queued', 'Pending'],
+    ],
+  },
+];
+
 const pipeline = [
   ['Data Collection', 'Connected sources scanned and new content fetched', 'Completed', '30 May, 10:25 AM'],
   ['Content Extraction', 'Text extracted from README, posts, documents, etc.', 'Completed', '30 May, 10:26 AM'],
@@ -66,72 +120,21 @@ const extractedSkills = [
 
 export default function EvidenceHub() {
   return (
-    <div className="-m-4 min-h-[calc(100vh-6rem)] space-y-7 bg-[#eeedf7] p-4 sm:-m-6 sm:p-6 lg:-m-8 lg:p-8">
-      <div className="grid grid-cols-1 xl:grid-cols-[1.25fr_1fr] gap-7">
-        <Card className="rounded-[22px]">
-          <div>
-            <h2 className="text-2xl font-black tracking-[-0.02em] text-[#080a2f]">Connect External Sources</h2>
-            <p className="mt-2 text-sm font-medium text-[#405082]">Link your accounts to automatically sync projects, posts and achievements.</p>
-          </div>
-          <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {sources.map((source) => <SourceCard key={source.name} source={source} />)}
-            <UploadSourceCard />
-          </div>
-          <div className="mt-7 flex flex-col gap-3 border-t border-slate-200 pt-5 text-sm font-medium text-[#405082] sm:flex-row sm:items-center sm:justify-between">
-            <span className="flex items-center gap-2"><ShieldCheck size={16} className="text-muted" />We only read public content and your uploaded files. You can disconnect anytime.</span>
-            <button className="flex items-center gap-2 text-sm font-black text-primary">Manage Connections <Settings size={15} /></button>
-          </div>
-        </Card>
-
-        <Card>
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h2 className="text-2xl font-black tracking-[-0.02em] text-[#080a2f]">AI Processing Pipeline</h2>
-              <p className="mt-2 text-sm font-medium text-[#405082]">Our AI system reads, understands and extracts skills from your evidence.</p>
-            </div>
-            <button className="text-sm font-black text-primary">Learn more</button>
-          </div>
-          <div className="mt-6 space-y-4">
-            {pipeline.map(([title, desc, status, time], index) => (
-              <div key={title} className={`relative rounded-xl border p-4 ${index === 3 ? 'border-primary/30 bg-violetSoft/30' : 'border-slate-200 bg-white'}`}>
-                <div className="grid grid-cols-[28px_1fr_auto] items-start gap-3">
-                  <span className={`mt-1 grid h-5 w-5 place-items-center rounded-full ${index === 3 ? 'bg-violetSoft text-primary' : 'bg-emerald-50 text-emerald-600'}`}>
-                    {index === 3 ? <Sparkles size={13} /> : <CheckCircle2 size={13} />}
-                  </span>
-                  <div>
-                    <div className="flex items-center gap-3">
-                      <Badge tone="gray">Step {index + 1}</Badge>
-                      <h3 className="font-black text-ink">{title}</h3>
-                    </div>
-                    <p className="mt-2 text-sm font-medium text-[#405082]">{desc}</p>
-                  </div>
-                  <div className="text-right">
-                    <div className={`text-sm font-black ${index === 3 ? 'text-primary' : 'text-emerald-600'}`}>{status}</div>
-                    <div className="mt-2 text-xs font-semibold text-muted">{time}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-5 flex items-center gap-2 text-sm font-medium text-[#405082]">
-            <Info size={15} className="text-muted" />
-            Processing may take a few minutes depending on content volume.
-          </div>
-        </Card>
-      </div>
+    <div className="-m-4 min-h-[calc(100vh-6rem)] space-y-7 bg-[#dbdaef] p-4 sm:-m-6 sm:p-6 lg:-m-8 lg:p-8">
+      <ProcessingOverview />
 
       <div className="grid grid-cols-1 xl:grid-cols-[1.5fr_0.85fr] gap-7">
         <Card>
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h2 className="text-2xl font-black tracking-[-0.02em] text-[#080a2f]">All Evidence Items (28)</h2>
-              <div className="mt-4 flex flex-wrap gap-2">
+              <h2 className="text-2xl font-black tracking-[-0.02em] text-[#400094]">All Evidence Items (28)</h2>
+              <div className="mt-4 flex max-w-full gap-2 overflow-x-auto pb-2 custom-scroll">
                 {['All', 'Projects', 'Assignments', 'Posts', 'Achievements', 'Certificates', 'Internships'].map((tab, index) => (
-                  <button key={tab} className={`rounded-lg px-4 py-2 text-sm font-bold ${index === 0 ? 'bg-violetSoft text-primary' : 'bg-slate-100 text-[#405082]'}`}>{tab}</button>
+                  <button key={tab} className={`shrink-0 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-bold ${index === 0 ? 'bg-violetSoft text-primary' : 'bg-slate-100 text-[#405082]'}`}>{tab}</button>
                 ))}
               </div>
             </div>
-            <div className="flex gap-3">
+            <div className="flex gap-3 lg:self-end lg:pb-2">
               <label className="flex h-11 w-72 items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 text-muted shadow-sm">
                 <Search size={17} />
                 <input className="w-full bg-transparent text-sm outline-none" placeholder="Search evidence..." />
@@ -163,21 +166,25 @@ export default function EvidenceHub() {
         <Card>
           <div className="flex items-start justify-between">
             <div>
-              <h2 className="text-2xl font-black tracking-[-0.02em] text-[#080a2f]">AI Extracted Skills (Preview)</h2>
+              <h2 className="text-2xl font-black tracking-[-0.02em] text-[#400094]">AI Extracted Skills (Preview)</h2>
               <p className="mt-2 text-sm font-medium text-[#405082]">Skills extracted from your evidence so far.</p>
             </div>
             <button className="text-sm font-black text-primary">View all skills</button>
           </div>
           <div className="mt-6 space-y-5">
+            <div className="grid grid-cols-[minmax(170px,1fr)_minmax(150px,180px)_66px] items-center gap-3 text-xs font-black uppercase tracking-wide text-muted">
+              <div>Skill</div>
+              <div>Readiness</div>
+              <div className="text-center">Evidence</div>
+            </div>
             {extractedSkills.map(([skill, value, level, impact, evidence]) => (
-              <div key={skill} className="grid grid-cols-[1fr_160px_60px_36px] items-center gap-4 text-sm">
+              <div key={skill} className="grid grid-cols-[minmax(170px,1fr)_minmax(150px,180px)_66px] items-center gap-3 text-sm">
                 <div className="font-black text-ink">{skill}</div>
                 <div>
                   <div className="mb-1 text-xs font-semibold text-[#405082]">{level} ({value}%)</div>
                   <ProgressBar value={value} className="h-2" />
                 </div>
-                <div className="text-center font-semibold text-ink">{impact}</div>
-                <div className="text-center font-semibold text-ink">{evidence}</div>
+                <div className="text-center font-semibold text-ink">{evidence} <span className="text-xs font-medium text-muted">items</span></div>
               </div>
             ))}
           </div>
@@ -232,6 +239,145 @@ function SourceCard({ source }) {
   );
 }
 
+function ProcessingOverview() {
+  return (
+    <Card className="rounded-[22px]">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h2 className="text-2xl font-black tracking-[-0.02em] text-[#400094]">Connected Sources & Processing Overview</h2>
+          <p className="mt-2 text-sm font-medium text-[#405082]">We securely collect data from your sources and process it with AI to extract skills.</p>
+        </div>
+        <button className="flex items-center gap-2 text-sm font-black text-primary">
+          <Settings size={15} />
+          Manage Connections
+        </button>
+      </div>
+
+      <div className="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white">
+        {processingSources.map((source, index) => (
+          <ProcessingSourceRow key={source.name} source={source} isLast={index === processingSources.length - 1} />
+        ))}
+      </div>
+
+      <div className="mt-5 flex items-center gap-2 text-sm font-medium text-[#405082]">
+        <ShieldCheck size={16} className="text-muted" />
+        We only read public content and your uploaded files. You can disconnect anytime.
+      </div>
+    </Card>
+  );
+}
+
+function ProcessingSourceRow({ source, isLast }) {
+  const Icon = source.icon;
+  const ActionIcon = source.actionIcon;
+
+  return (
+    <div className={`grid items-center gap-5 px-5 py-4 xl:grid-cols-[430px_220px_minmax(0,1fr)] 2xl:grid-cols-[470px_240px_minmax(0,1fr)] ${isLast ? '' : 'border-b border-slate-100'}`}>
+      <div className="grid min-w-0 items-center grid-cols-[145px_minmax(0,1fr)] gap-5 border-r border-slate-200 pr-6 2xl:grid-cols-[155px_minmax(0,1fr)]">
+        <div className="grid items-center grid-cols-[48px_1fr] gap-4">
+          <Icon className="h-10 w-10" />
+          <div className="flex min-h-[64px] flex-col justify-center">
+            <h3 className="font-black leading-tight text-ink">{source.name}</h3>
+            <Badge tone="green" className="mt-2 w-fit">Connected</Badge>
+          </div>
+        </div>
+        <div>
+          <p className="text-sm font-black text-ink">{source.handle}</p>
+          <p className="mt-1 text-xs font-medium text-muted">{source.synced}</p>
+          <p className="mt-2 text-xs font-black leading-5 text-[#405082]">{source.meta}</p>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-end">
+        <button
+          type="button"
+          className="focus-ring inline-flex h-11 w-[185px] items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#7b45ea] to-[#9a74f4] px-4 text-sm font-black text-white shadow-lg shadow-[#400094]/15 transition hover:-translate-y-0.5 hover:from-[#7039df] hover:to-[#8f66ee]"
+        >
+          <ActionIcon size={16} />
+          {source.action}
+        </button>
+      </div>
+
+      <div className="group relative flex min-w-0 items-center overflow-hidden px-1 py-3">
+        <div className="w-full">
+          <div className="relative mx-2 grid grid-cols-4 items-start gap-0">
+            <div className="absolute left-[12.5%] right-[12.5%] top-[17px] h-1 rounded-full bg-slate-200" />
+            <div
+              className="absolute left-[12.5%] top-[17px] h-1 rounded-full bg-emerald-500"
+              style={{ width: source.activeStep >= 4 ? '75%' : '50%' }}
+            />
+            {pipeline.map(([title], index) => {
+              const completed = index + 1 < source.activeStep;
+              const active = index + 1 === source.activeStep;
+              return (
+                <div key={title} className="relative flex flex-col items-center text-center">
+                  <span className={`z-10 grid h-7 w-7 place-items-center rounded-full border-2 border-white shadow-sm ${
+                    completed
+                      ? 'bg-emerald-500 text-white'
+                      : active
+                        ? 'bg-white text-primary ring-2 ring-primary/30'
+                        : 'bg-slate-200 text-slate-400'
+                  }`}>
+                    {completed ? <CheckCircle2 size={15} /> : active ? <RefreshCw size={15} className="animate-spin" /> : <Clock size={14} />}
+                  </span>
+                  <span className={`mt-3 text-[11px] font-black leading-tight ${active ? 'text-primary' : completed ? 'text-[#405082]' : 'text-muted'}`}>
+                    {title}
+                  </span>
+                  {active ? <span className="mt-1 text-[10px] font-bold text-primary">{source.activeStep === 4 ? 'Processing...' : 'Queued'}</span> : null}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <ProcessingPopover source={source} />
+      </div>
+    </div>
+  );
+}
+
+function ProcessingPopover({ source }) {
+  const allCompleted = source.activeStep > source.details.length;
+
+  return (
+    <div className="pointer-events-none absolute right-0 top-12 z-30 hidden w-[430px] rounded-xl border border-slate-200 bg-white p-5 opacity-0 shadow-soft transition group-hover:block group-hover:opacity-100">
+      <h3 className="font-black text-ink">{source.detailsTitle}</h3>
+      <div className="mt-4 space-y-4">
+        {source.details.map(([title, desc, status, time], index) => {
+          const stepNumber = index + 1;
+          const displayStatus = allCompleted
+            ? 'Completed'
+            : stepNumber < source.activeStep
+              ? 'Completed'
+              : stepNumber === source.activeStep
+                ? (source.activeStep === 4 ? 'Processing...' : 'Queued')
+                : 'Pending';
+          const displayTime = displayStatus === 'Pending' ? '-' : time;
+          const processing = displayStatus !== 'Completed';
+          return (
+            <div key={title} className="grid grid-cols-[22px_1fr_auto] gap-3">
+              <span className={`mt-0.5 grid h-5 w-5 place-items-center rounded-full ${processing ? 'bg-violetSoft text-primary' : 'bg-emerald-50 text-emerald-600'}`}>
+                {processing ? <Sparkles size={12} /> : <CheckCircle2 size={12} />}
+              </span>
+              <div>
+                <p className="text-sm font-black text-ink">{title}</p>
+                <p className="mt-1 text-xs font-medium leading-5 text-[#405082]">{desc}</p>
+              </div>
+              <div className="text-right">
+                <p className={`text-xs font-black ${processing ? 'text-primary' : 'text-emerald-600'}`}>{displayStatus}</p>
+                <p className="mt-2 text-[10px] font-medium text-muted">{displayTime}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div className="mt-4 flex items-center gap-2 border-t border-slate-100 pt-3 text-xs font-medium text-[#405082]">
+        <Info size={13} className="text-muted" />
+        Processing may take a few minutes depending on content volume.
+      </div>
+    </div>
+  );
+}
+
 function UploadSourceCard() {
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -241,6 +387,14 @@ function UploadSourceCard() {
       <p className="mt-7 min-h-14 text-sm font-medium leading-6 text-[#405082]">Upload assignments, reports, certificates, slides, etc.</p>
       <Button variant="subtle" className="mt-7 w-full rounded-lg py-3"><Upload size={16} />Upload New Files</Button>
     </div>
+  );
+}
+
+function UploadSourceIcon({ className = '' }) {
+  return (
+    <span className={`grid place-items-center rounded-full bg-violetSoft text-primary ${className}`}>
+      <Upload size={24} />
+    </span>
   );
 }
 

@@ -140,7 +140,7 @@ export default function Applications() {
   const selected = applications.find((application) => application.id === selectedId);
 
   return (
-    <div className="grid grid-cols-1 gap-7 2xl:grid-cols-[1fr_620px]">
+    <div className="grid grid-cols-1 gap-7 xl:grid-cols-[1fr_560px]">
       <div className="space-y-6">
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
           {stats.map(([label, value, meta, icon, tone]) => (
@@ -148,24 +148,22 @@ export default function Applications() {
           ))}
         </div>
 
-        <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
-          <div className="flex flex-wrap gap-2">
-            <button className="flex h-14 items-center gap-3 rounded-t-xl border border-primary/30 bg-violetSoft px-6 text-base font-black text-primary shadow-sm">
-              <BriefcaseBusiness size={18} />
-              My Applications (6)
-            </button>
-            <button className="relative flex h-14 items-center gap-3 rounded-t-xl border border-slate-200 bg-white px-6 text-base font-black text-[#405082] shadow-sm">
-              <BellRing size={18} />
-              Inbound Matches / Invitations (3)
-              <span className="absolute right-3 top-3 h-2 w-2 rounded-full bg-rose-500" />
-            </button>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <FilterButton label="All Status" />
-            <label className="flex h-12 w-72 items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 text-muted shadow-sm">
-              <Search size={17} />
-              <input className="w-full bg-transparent text-sm font-medium outline-none" placeholder="Search company or role..." />
-            </label>
+        <div className="grid gap-3 xl:grid-cols-[360px_150px_minmax(280px,320px)] xl:items-start">
+          <button className="flex h-14 w-full items-center gap-3 rounded-t-xl border border-primary/30 bg-violetSoft px-6 text-base font-black text-primary shadow-sm">
+            <BriefcaseBusiness size={18} />
+            My Applications (6)
+          </button>
+          <FilterButton label="All Status" />
+          <label className="flex h-12 w-full items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 text-muted shadow-sm">
+            <Search size={17} />
+            <input className="w-full bg-transparent text-sm font-medium outline-none" placeholder="Search company or role..." />
+          </label>
+          <button className="relative flex h-14 w-full items-center gap-3 rounded-lg border border-slate-200 bg-white px-6 text-base font-black text-[#405082] shadow-sm">
+            <BellRing size={18} />
+            Inbound Matches / Invitations (3)
+            <span className="absolute right-3 top-3 h-2 w-2 rounded-full bg-rose-500" />
+          </button>
+          <div className="xl:col-span-2">
             <FilterButton label="Sort: Latest Update" wide />
           </div>
         </div>
@@ -192,6 +190,7 @@ export default function Applications() {
         </div>
       </div>
 
+      <div className="hidden xl:block" aria-hidden="true" />
       <ApplicationDetail application={selected} />
     </div>
   );
@@ -243,7 +242,7 @@ function ApplicationCard({ application, active, onClick }) {
       className={`relative block w-full rounded-xl border bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 ${active ? 'border-primary ring-1 ring-primary/25' : 'border-slate-200'}`}
     >
       {active ? <span className="absolute -left-1 top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-primary" /> : null}
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[72px_1fr_120px_220px_120px_24px] xl:items-center">
+      <div className="grid grid-cols-1 gap-5 2xl:grid-cols-[72px_1fr_120px_220px_120px_24px] 2xl:items-center">
         <LogoBox logo={application.logo} />
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-3">
@@ -278,7 +277,7 @@ function ApplicationCard({ application, active, onClick }) {
 
 function ApplicationDetail({ application }) {
   return (
-    <Card className="overflow-hidden p-0">
+    <Card className="overflow-hidden p-0 xl:fixed xl:right-8 xl:top-28 xl:z-20 xl:max-h-[calc(100vh-8.5rem)] xl:w-[560px] xl:overflow-y-auto border-primary/35">
       <div className="p-6">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-5">
