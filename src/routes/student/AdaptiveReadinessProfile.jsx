@@ -98,9 +98,8 @@ export default function AdaptiveReadinessProfile() {
 
   return (
     <div className="space-y-7">
-      <div className="grid grid-cols-1 xl:grid-cols-[1fr_1.08fr] gap-7">
+      <div>
         <CandidateSummary />
-        <ProfileView />
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_1.08fr] gap-7 items-start">
@@ -152,25 +151,8 @@ function CandidateSummary() {
         </div>
       </div>
 
-      <div className="mt-7 rounded-xl bg-violetSoft/70 p-4">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-4 items-center">
-          <div className="flex gap-3">
-            <Info size={18} className="mt-0.5 text-primary" />
-            <div>
-              <div className="font-black text-ink">About This Profile</div>
-              <p className="mt-1 text-sm leading-6 text-[#24366f]">This profile is built from academic records, 4 projects, 1 internship, and continuous activity.</p>
-            </div>
-          </div>
-          <div className="grid grid-cols-4 gap-3">
-            {profileStats.map(([value, label]) => (
-              <div key={label} className="rounded-lg bg-white/70 px-3 py-3 text-center">
-                <div className="text-xl font-black text-primary">{value}</div>
-                <div className="mt-1 text-xs font-bold text-ink">{label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <TopStrengths />
+      <AboutProfile />
     </Card>
   );
 }
@@ -200,53 +182,78 @@ function MiniMetric({ icon, label, value, helper }) {
   );
 }
 
-function ProfileView() {
+function AboutProfile() {
   return (
-    <Card className="min-h-[330px]">
-      <h2 className="text-xl font-black text-ink">Profile View</h2>
-      <div className="mt-5 grid grid-cols-3 gap-4">
-        <ProfileTab active icon={<GraduationCap size={17} />} label="Programme-Specific" />
-        <ProfileTab icon={<Globe size={17} />} label="Universal Readiness" />
-        <ProfileTab icon={<Target size={17} />} label="Target Role Fit" />
-      </div>
-
-      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5">
-        <h3 className="flex items-center gap-2 text-xl font-black text-ink">
-          <Trophy size={20} className="text-primary" />
-          Top Strengths
-        </h3>
-        <p className="mt-2 text-base font-medium text-[#24366f]">Leverage your strengths to stand out in your career journey.</p>
-
-        <div className="mt-7 grid grid-cols-1 md:grid-cols-3 gap-5">
-          {strengths.map((item) => {
-            const Icon = item.icon;
-            const tone = {
-              purple: 'bg-violetSoft text-primary',
-              orange: 'bg-orange-50 text-orange-500',
-              green: 'bg-emerald-50 text-emerald-600',
-            }[item.tone];
-
-            return (
-              <div key={item.title} className="flex gap-4">
-                <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-lg ${tone}`}>
-                  <Icon size={28} />
-                </span>
-                <div>
-                  <div className="grid grid-cols-[1fr_auto] items-start gap-3">
-                    <h4 className="font-black leading-snug text-ink">{item.title}</h4>
-                    <div className="text-right">
-                      <div className="text-lg font-black text-emerald-600">{item.score}%</div>
-                      <div className="text-xs font-black text-emerald-700">{item.label}</div>
-                    </div>
-                  </div>
-                  <p className="mt-3 text-sm leading-6 text-[#24366f]">{item.text}</p>
-                </div>
-              </div>
-            );
-          })}
+    <div className="mt-6 rounded-xl bg-violetSoft/70 p-4">
+      <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-[1fr_1.4fr]">
+        <div className="flex gap-3">
+          <Info size={18} className="mt-0.5 text-primary" />
+          <div>
+            <div className="font-black text-ink">About This Profile</div>
+            <p className="mt-1 text-sm leading-6 text-[#24366f]">This profile is built from academic records, 4 projects, 1 internship, and continuous activity.</p>
+          </div>
+        </div>
+        <div className="grid grid-cols-4 gap-3">
+          {profileStats.map(([value, label]) => (
+            <div key={label} className="rounded-lg bg-white/70 px-3 py-3 text-center">
+              <div className="text-xl font-black text-primary">{value}</div>
+              <div className="mt-1 text-xs font-bold text-ink">{label}</div>
+            </div>
+          ))}
         </div>
       </div>
-    </Card>
+    </div>
+  );
+}
+
+function ProfileViewTabs() {
+  return (
+    <div className="grid grid-cols-3 gap-4">
+      <ProfileTab active icon={<GraduationCap size={17} />} label="Programme-Specific" />
+      <ProfileTab icon={<Globe size={17} />} label="Universal Readiness" />
+      <ProfileTab icon={<Target size={17} />} label="Target Role Fit" />
+    </div>
+  );
+}
+
+function TopStrengths() {
+  return (
+    <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5">
+      <h3 className="flex items-center gap-2 text-xl font-black text-ink">
+        <Trophy size={20} className="text-primary" />
+        Top Strengths
+      </h3>
+      <p className="mt-2 text-base font-medium text-[#24366f]">Leverage your strengths to stand out in your career journey.</p>
+
+      <div className="mt-7 grid grid-cols-1 gap-5 lg:grid-cols-3">
+        {strengths.map((item) => {
+          const Icon = item.icon;
+          const tone = {
+            purple: 'bg-violetSoft text-primary',
+            orange: 'bg-orange-50 text-orange-500',
+            green: 'bg-emerald-50 text-emerald-600',
+          }[item.tone];
+
+          return (
+            <div key={item.title} className="flex gap-4">
+              <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-lg ${tone}`}>
+                <Icon size={28} />
+              </span>
+              <div>
+                <div className="grid grid-cols-[1fr_auto] items-start gap-3">
+                  <h4 className="font-black leading-snug text-ink">{item.title}</h4>
+                  <div className="text-right">
+                    <div className="text-lg font-black text-emerald-600">{item.score}%</div>
+                    <div className="text-xs font-black text-emerald-700">{item.label}</div>
+                  </div>
+                </div>
+                <p className="mt-3 text-sm leading-6 text-[#24366f]">{item.text}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
@@ -276,7 +283,11 @@ function RadarPanel({ radarData, selectedKey, setSelectedKey, isDesktop }) {
         </button>
       </div>
 
-      <div className="mt-6 h-[300px] sm:h-[400px] md:h-[520px] w-full relative">
+      <div className="mt-5">
+        <ProfileViewTabs />
+      </div>
+
+      <div className="mt-8 h-[300px] sm:h-[400px] md:h-[520px] w-full relative">
         <ResponsiveContainer>
           <RadarChart
             data={radarData}
