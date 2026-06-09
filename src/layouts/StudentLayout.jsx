@@ -143,7 +143,7 @@ export default function StudentLayout() {
           title={currentRoute.title}
           subtitle={currentRoute.subtitle}
         />
-        <div className="px-4 py-4 sm:px-6 sm:py-6 lg:px-14 lg:py-8 2xl:px-20">
+        <div className="px-4 py-4 sm:px-6 sm:py-6 lg:px-24 lg:py-8 2xl:px-40">
           <Outlet />
         </div>
       </main>

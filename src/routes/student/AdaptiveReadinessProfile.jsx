@@ -513,7 +513,10 @@ function EvidencePanel({ selected }) {
 
       <div className="mt-5 space-y-4">
         {selected.evidence.map((item, index) => (
-          <div key={item.title} className="flex items-center gap-5 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div
+            key={item.title}
+            className="relative flex items-center gap-5 rounded-xl border border-slate-200 bg-white p-4 shadow-sm before:absolute before:-left-[14px] before:top-1/2 before:-translate-y-1/2 before:border-y-[10px] before:border-r-[14px] before:border-y-transparent before:border-r-slate-200 after:absolute after:-left-[12px] after:top-1/2 after:-translate-y-1/2 after:border-y-[9px] after:border-r-[13px] after:border-y-transparent after:border-r-white"
+          >
             <div className={`hidden h-24 w-36 shrink-0 rounded-lg p-3 sm:block ${evidenceThumbs[index % evidenceThumbs.length]}`}>
               <div className="mb-3 h-2 w-20 rounded bg-cyan-400" />
               {Array.from({ length: 5 }).map((_, line) => <div key={line} className="mt-2 h-1.5 rounded bg-white/20" />)}
