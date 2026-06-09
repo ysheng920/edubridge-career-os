@@ -5,8 +5,6 @@ import {
   Database,
   FileText,
   Filter,
-  FolderGit2,
-  Globe,
   Info,
   MoreHorizontal,
   RefreshCw,
@@ -25,7 +23,7 @@ const sources = [
   {
     name: 'GitHub',
     handle: 'ys-developer',
-    icon: FolderGit2,
+    icon: GitHubIcon,
     connected: true,
     synced: '30 May 2026, 10:30 AM',
     stats: [['Repositories', 12], ['Commits', 247], ['Projects', 8]],
@@ -33,7 +31,7 @@ const sources = [
   {
     name: 'LinkedIn',
     handle: 'linkedin.com/in/viannechong',
-    icon: Globe,
+    icon: LinkedInIcon,
     connected: true,
     synced: '30 May 2026, 10:25 AM',
     stats: [['Posts', 18], ['Articles', 3], ['Achievements', 7]],
@@ -68,18 +66,18 @@ const extractedSkills = [
 
 export default function EvidenceHub() {
   return (
-    <div className="space-y-7">
+    <div className="-m-4 min-h-[calc(100vh-6rem)] space-y-7 bg-[#eeedf7] p-4 sm:-m-6 sm:p-6 lg:-m-8 lg:p-8">
       <div className="grid grid-cols-1 xl:grid-cols-[1.25fr_1fr] gap-7">
-        <Card>
+        <Card className="rounded-[22px]">
           <div>
-            <h2 className="text-xl font-black text-ink">Connect External Sources</h2>
+            <h2 className="text-2xl font-black tracking-[-0.02em] text-[#080a2f]">Connect External Sources</h2>
             <p className="mt-2 text-sm font-medium text-[#405082]">Link your accounts to automatically sync projects, posts and achievements.</p>
           </div>
-          <div className="mt-7 grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-3">
             {sources.map((source) => <SourceCard key={source.name} source={source} />)}
             <UploadSourceCard />
           </div>
-          <div className="mt-6 flex flex-col gap-3 border-t border-slate-100 pt-5 text-sm font-medium text-[#405082] sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-7 flex flex-col gap-3 border-t border-slate-200 pt-5 text-sm font-medium text-[#405082] sm:flex-row sm:items-center sm:justify-between">
             <span className="flex items-center gap-2"><ShieldCheck size={16} className="text-muted" />We only read public content and your uploaded files. You can disconnect anytime.</span>
             <button className="flex items-center gap-2 text-sm font-black text-primary">Manage Connections <Settings size={15} /></button>
           </div>
@@ -88,7 +86,7 @@ export default function EvidenceHub() {
         <Card>
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="text-xl font-black text-ink">AI Processing Pipeline</h2>
+              <h2 className="text-2xl font-black tracking-[-0.02em] text-[#080a2f]">AI Processing Pipeline</h2>
               <p className="mt-2 text-sm font-medium text-[#405082]">Our AI system reads, understands and extracts skills from your evidence.</p>
             </div>
             <button className="text-sm font-black text-primary">Learn more</button>
@@ -126,7 +124,7 @@ export default function EvidenceHub() {
         <Card>
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h2 className="text-xl font-black text-ink">All Evidence Items (28)</h2>
+              <h2 className="text-2xl font-black tracking-[-0.02em] text-[#080a2f]">All Evidence Items (28)</h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {['All', 'Projects', 'Assignments', 'Posts', 'Achievements', 'Certificates', 'Internships'].map((tab, index) => (
                   <button key={tab} className={`rounded-lg px-4 py-2 text-sm font-bold ${index === 0 ? 'bg-violetSoft text-primary' : 'bg-slate-100 text-[#405082]'}`}>{tab}</button>
@@ -165,7 +163,7 @@ export default function EvidenceHub() {
         <Card>
           <div className="flex items-start justify-between">
             <div>
-              <h2 className="text-xl font-black text-ink">AI Extracted Skills (Preview)</h2>
+              <h2 className="text-2xl font-black tracking-[-0.02em] text-[#080a2f]">AI Extracted Skills (Preview)</h2>
               <p className="mt-2 text-sm font-medium text-[#405082]">Skills extracted from your evidence so far.</p>
             </div>
             <button className="text-sm font-black text-primary">View all skills</button>
@@ -183,7 +181,9 @@ export default function EvidenceHub() {
               </div>
             ))}
           </div>
-          <Button variant="outline" className="mx-auto mt-8 flex w-72">View Full Skills Ability</Button>
+          <div className="mt-8 flex justify-center">
+            <Button variant="outline" className="w-72 justify-center">View Full Skills Ability</Button>
+          </div>
         </Card>
       </div>
 
@@ -209,44 +209,44 @@ export default function EvidenceHub() {
 function SourceCard({ source }) {
   const Icon = source.icon;
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <Icon size={34} className="text-ink" />
+          <Icon className="h-11 w-11 shrink-0" />
           <h3 className="text-lg font-black text-ink">{source.name}</h3>
         </div>
         <Badge tone="green">Connected</Badge>
       </div>
       <div className="mt-5 font-black text-ink">{source.handle}</div>
       <div className="mt-2 text-sm font-medium text-muted">Last synced: {source.synced}</div>
-      <div className="mt-7 grid grid-cols-3 gap-3">
+      <div className="mt-7 grid grid-cols-3 divide-x divide-slate-200">
         {source.stats.map(([label, value]) => (
-          <div key={label}>
+          <div key={label} className="px-1 first:pl-0">
             <div className="text-xs font-semibold text-muted">{label}</div>
             <div className="mt-2 text-2xl font-black text-ink">{value}</div>
           </div>
         ))}
       </div>
-      <Button variant="subtle" className="mt-6 w-full py-3"><RefreshCw size={16} />Sync Now</Button>
+      <Button variant="subtle" className="mt-7 w-full rounded-lg py-3"><RefreshCw size={16} />Sync Now</Button>
     </div>
   );
 }
 
 function UploadSourceCard() {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
       <span className="grid h-14 w-14 place-items-center rounded-full bg-violetSoft text-primary"><Upload size={26} /></span>
       <h3 className="mt-7 text-lg font-black text-ink">Upload Files</h3>
       <Badge className="mt-2">Manual upload</Badge>
       <p className="mt-7 min-h-14 text-sm font-medium leading-6 text-[#405082]">Upload assignments, reports, certificates, slides, etc.</p>
-      <Button variant="subtle" className="mt-6 w-full py-3"><Upload size={16} />Upload New Files</Button>
+      <Button variant="subtle" className="mt-7 w-full rounded-lg py-3"><Upload size={16} />Upload New Files</Button>
     </div>
   );
 }
 
 function EvidenceRow({ item }) {
   const [title, desc, source, sourceDetail, type, added, status, impact] = item;
-  const sourceIcon = source === 'LinkedIn' ? Globe : source === 'Upload' ? FileText : FolderGit2;
+  const sourceIcon = source === 'LinkedIn' ? LinkedInSmallIcon : source === 'Upload' ? FileText : GitHubSmallIcon;
   const SourceIcon = sourceIcon;
   const typeTone = { Project: 'green', Achievement: 'orange', Post: 'blue', Document: 'purple' }[type] || 'gray';
   return (
@@ -279,6 +279,34 @@ function EvidenceRow({ item }) {
       <td className="py-4"><MoreHorizontal size={18} className="text-muted" /></td>
     </tr>
   );
+}
+
+function GitHubIcon({ className = '' }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <path
+        fill="#0b102f"
+        d="M12 1.8A10.2 10.2 0 0 0 8.78 21.68c.51.09.7-.22.7-.49v-1.74c-2.85.62-3.45-1.22-3.45-1.22-.47-1.18-1.14-1.5-1.14-1.5-.93-.64.07-.62.07-.62 1.03.07 1.57 1.06 1.57 1.06.91 1.56 2.39 1.11 2.98.85.09-.66.36-1.11.65-1.36-2.28-.26-4.67-1.14-4.67-5.07 0-1.12.4-2.03 1.05-2.75-.11-.26-.46-1.31.1-2.71 0 0 .86-.28 2.8 1.05A9.7 9.7 0 0 1 12 6.84c.87 0 1.73.12 2.55.34 1.94-1.33 2.79-1.05 2.79-1.05.56 1.4.21 2.45.1 2.71.66.72 1.05 1.63 1.05 2.75 0 3.94-2.4 4.81-4.68 5.06.37.32.69.94.69 1.9v2.64c0 .27.19.59.71.49A10.2 10.2 0 0 0 12 1.8Z"
+      />
+    </svg>
+  );
+}
+
+function LinkedInIcon({ className = '' }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="#0A66C2" />
+      <path fill="#fff" d="M7.18 9.62h2.54v7.84H7.18V9.62Zm1.27-3.9a1.47 1.47 0 1 1 0 2.94 1.47 1.47 0 0 1 0-2.94Zm3.02 3.9h2.43v1.07h.03c.34-.64 1.17-1.32 2.4-1.32 2.57 0 3.05 1.69 3.05 3.9v4.19h-2.54v-3.72c0-.89-.02-2.03-1.24-2.03-1.24 0-1.43.97-1.43 1.97v3.78h-2.54V9.62Z" />
+    </svg>
+  );
+}
+
+function GitHubSmallIcon(props) {
+  return <GitHubIcon className={props.className ? `h-6 w-6 ${props.className}` : 'h-6 w-6'} />;
+}
+
+function LinkedInSmallIcon(props) {
+  return <LinkedInIcon className="h-6 w-6" />;
 }
 
 function BottomStat({ label, value, green = false }) {

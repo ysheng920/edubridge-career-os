@@ -153,6 +153,7 @@ export default function Opportunities() {
         </div>
       </div>
 
+      <div className="hidden xl:block" aria-hidden="true" />
       <OpportunityDetail opportunity={selected} />
     </div>
   );
@@ -208,7 +209,7 @@ function OpportunityCard({ opportunity, active, onClick }) {
 
 function OpportunityDetail({ opportunity }) {
   return (
-    <Card className="sticky top-28 h-fit border-primary/35">
+    <Card className="xl:fixed xl:right-8 xl:top-28 xl:z-20 xl:max-h-[calc(100vh-8.5rem)] xl:w-[560px] xl:overflow-y-auto border-primary/35">
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-4">
           <LogoBox logo={opportunity.logo} small />
