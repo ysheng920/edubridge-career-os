@@ -1,390 +1,474 @@
 import {
+  ArrowRight,
   Brain,
   BriefcaseBusiness,
-  CalendarDays,
-  ChevronDown,
+  Check,
   ChevronRight,
-  CircleDot,
   Cloud,
   Code2,
   Database,
-  FileText,
-  GitBranch,
-  Globe2,
-  Info,
+  Download,
+  FileCode2,
+  Globe,
+  HelpCircle,
   LineChart,
-  Medal,
+  PlayCircle,
   RefreshCw,
-  Server,
+  Rocket,
   Sparkles,
+  Star,
   Target,
-  Terminal,
   Trophy,
 } from 'lucide-react';
+import { useState } from 'react';
 import Badge from '../../components/Badge.jsx';
 import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
-import ProgressBar from '../../components/ProgressBar.jsx';
 
 const milestones = [
   {
-    year: 'Year 1',
-    date: '2021',
-    title: 'Python Programming',
-    category: 'Fundamentals',
-    icon: Terminal,
-    tone: 'green',
-    evidence: ['Python assignments', 'Basic programs'],
-  },
-  {
-    title: 'C++ Programming',
-    category: 'Fundamentals',
+    title: 'Programming Foundation',
+    date: 'Aug 2022',
+    year: '2022',
+    yearLabel: 'Year 1',
     icon: Code2,
-    tone: 'green',
-    evidence: ['OOP assignments', 'Data structures exercises'],
+    tone: 'purple',
+    tag: 'Academic',
+    summary: 'Learned Python, C++ and programming fundamentals.',
+    skills: ['Python', 'C++', 'Problem Solving'],
+    evidence: 'Programming coursework',
   },
   {
-    year: 'Year 2',
-    date: '2022',
-    title: 'Data Structure & Algorithms',
-    category: 'Fundamentals',
-    icon: GitBranch,
-    tone: 'green',
-    evidence: ['Algorithm problems', 'Complexity analysis reports'],
+    title: 'Data Structures & Algorithms',
+    date: 'Jan 2023',
+    year: '',
+    icon: FileCode2,
+    tone: 'orange',
+    tag: 'Academic',
+    summary: 'Strengthened problem solving and algorithmic thinking.',
+    skills: ['Data Structures', 'Algorithms', 'Complexity'],
+    evidence: 'Algorithm assignments',
   },
   {
-    title: 'Database (MySQL)',
-    category: 'Backend Basics',
+    title: 'Database & SQL',
+    date: 'May 2023',
+    year: '2023',
+    yearLabel: 'Year 2',
     icon: Database,
-    tone: 'blue',
-    evidence: ['SQL assignments', 'Database design project'],
+    tone: 'green',
+    tag: 'Academic',
+    summary: 'Learned database design and SQL querying.',
+    skills: ['SQL', 'Schema Design', 'Reporting'],
+    evidence: 'Database project',
   },
   {
-    year: 'Year 3',
-    date: '2023',
-    title: 'PHP & MVC',
-    category: 'Web Development',
-    icon: Globe2,
+    title: 'Web Development (PHP / MVC)',
+    date: 'Sep 2023',
+    year: '',
+    icon: Globe,
     tone: 'blue',
-    evidence: ['PHP mini projects', 'MVC architecture implementation'],
+    tag: 'Project',
+    summary: 'Built web applications using PHP and MVC architecture.',
+    skills: ['PHP', 'MVC', 'Backend'],
+    evidence: 'PHP mini project',
   },
   {
-    title: 'Cloud (Firebase)',
-    category: 'Full Stack',
+    title: 'Cloud & Firebase Exploration',
+    date: 'Mar 2024',
+    year: '2024',
+    yearLabel: 'Year 3',
     icon: Cloud,
     tone: 'purple',
-    evidence: ['Firebase integration', 'Real-time dashboard project'],
+    tag: 'Project',
+    summary: 'Implemented real-time features and cloud services.',
+    skills: ['Firebase', 'Cloud Services', 'Realtime Data'],
+    evidence: 'Smart Agriculture Dashboard',
   },
   {
-    year: '2024',
-    title: 'Hackathon (Best Practices)',
-    category: 'Real-world Challenge',
+    title: 'Hackathon Experience',
+    date: 'Aug 2024',
+    year: '',
     icon: Trophy,
-    tone: 'purple',
-    evidence: ['Hackathon project', 'Team collaboration', 'Best Practices Award'],
+    tone: 'orange',
+    tag: 'Achievement',
+    summary: 'Won award for best documentation and teamwork.',
+    skills: ['Teamwork', 'Presentation', 'Innovation'],
+    evidence: 'Best Practices Award',
   },
   {
-    title: 'LLM & RAG',
-    category: 'AI Exploration',
+    title: 'LLM / RAG Project',
+    date: 'Dec 2024',
+    year: '',
     icon: Brain,
     tone: 'purple',
-    evidence: ['RAG Assistant (GitHub)', 'LangChain integration', 'Prompt engineering'],
+    tag: 'Project',
+    summary: 'Built a Retrieval-Augmented Generation application that answers user queries based on uploaded documents using LLM.',
+    skills: ['LLM Workflow', 'RAG Pipeline', 'Vector Database', 'FastAPI', 'LangChain', 'Prompt Engineering'],
+    evidence: 'GitHub Repository',
+    source: 'viannechong/rag-assistant',
+    current: true,
   },
   {
-    title: 'Deep Learning Fundamentals',
-    category: 'AI Foundations',
-    icon: Server,
-    tone: 'rose',
-    evidence: ['DL coursework', 'Model training', 'Evaluation metrics'],
-  },
-  {
+    title: 'Internship (Jabil Malaysia)',
+    date: 'Jan - Apr 2026',
     year: 'Now',
-    date: '2026',
-    title: 'Internship (MNC - AI Analytics)',
-    category: 'Industry Exposure',
+    yearLabel: '2026',
     icon: BriefcaseBusiness,
-    tone: 'rose',
-    evidence: ['Power BI dashboard', 'Data analytics', 'Business reporting'],
+    tone: 'green',
+    tag: 'Internship',
+    summary: 'Worked on dashboard development and analytics.',
+    skills: ['Power BI', 'SQL', 'Business Analytics'],
+    evidence: 'Internship dashboard',
   },
 ];
 
-const skillProgress = [
-  ['Programming Fundamentals', 45, 82, 'Strong', 'green'],
-  ['Full-stack Development', 20, 76, 'Strong', 'green'],
-  ['AI / Data', 12, 71, 'Moderate', 'blue'],
-  ['Cloud & Deployment', 5, 64, 'Moderate', 'blue'],
-  ['Software Engineering', 28, 48, 'Developing', 'orange'],
+const analysisCards = [
+  {
+    title: 'Trajectory Signal',
+    icon: LineChart,
+    tone: 'purple',
+    text: 'Clear transition from programming foundation to full-stack system building and AI application development.',
+    badge: 'Strong Progress',
+  },
+  {
+    title: 'Strength Pattern',
+    icon: Star,
+    tone: 'green',
+    items: [
+      'Consistent project-based learning',
+      'Strong hands-on builder profile',
+      'Connects frontend, backend, cloud, and AI tools',
+      'Good internship exposure in real-world analytics',
+    ],
+    badge: 'Strong Foundation',
+  },
+  {
+    title: 'Next Risk Flag',
+    icon: Target,
+    tone: 'orange',
+    items: [
+      'AI model evaluation & metrics',
+      'Cloud deployment & DevOps',
+      'System design and scalability experience',
+    ],
+    badge: 'Needs Focus',
+  },
 ];
 
-const highlights = [
-  ['Biggest Growth Area', 'Full-stack Development', '+56%', Code2, 'purple'],
-  ['Newest Evidence', 'MNC AI Analytics Internship', '30 May 2026', FileText, 'green'],
-  ['Career Direction', 'AI Application Developer', 'On track', Target, 'blue'],
-  ['Evidence Coverage', '22 linked items', 'Good quality', CircleDot, 'orange'],
-];
-
-const nextSteps = [
-  ['Cloud Deployment', 'Add AWS/GCP deployment evidence to strengthen production readiness.', 50, 'High'],
-  ['Testing Practice', 'Include unit tests, integration tests, and documentation in projects.', 45, 'High'],
-  ['Portfolio Storytelling', 'Write short case studies explaining your project decisions and results.', 32, 'Medium'],
+const careerPaths = [
+  ['AI Application Developer', 'Build AI-powered applications with LLMs, APIs and intelligent systems.', 86, Rocket],
+  ['Data / AI Analyst', 'Analyze data and build dashboards to drive business and product decisions.', 78, Sparkles],
+  ['Full-stack Developer', 'Design and build end-to-end web applications and system solutions.', 75, Code2],
 ];
 
 const toneStyles = {
-  green: {
-    dot: 'bg-emerald-500',
-    icon: 'bg-emerald-50 text-emerald-600 ring-emerald-100',
-    badge: 'bg-emerald-50 text-emerald-700',
-  },
-  blue: {
-    dot: 'bg-blue-500',
-    icon: 'bg-blue-50 text-blue-600 ring-blue-100',
-    badge: 'bg-blue-50 text-blue-700',
-  },
   purple: {
+    icon: 'bg-violetSoft text-primary border-primary/10',
+    badge: 'purple',
     dot: 'bg-primary',
-    icon: 'bg-violetSoft text-primary ring-primary/15',
-    badge: 'bg-violetSoft text-primary',
-  },
-  rose: {
-    dot: 'bg-rose-500',
-    icon: 'bg-rose-50 text-rose-600 ring-rose-100',
-    badge: 'bg-rose-50 text-rose-600',
   },
   orange: {
-    dot: 'bg-orange-500',
-    icon: 'bg-orange-50 text-orange-600 ring-orange-100',
-    badge: 'bg-orange-50 text-orange-600',
+    icon: 'bg-orange-50 text-orange-500 border-orange-100',
+    badge: 'orange',
+    dot: 'bg-orange-400',
+  },
+  green: {
+    icon: 'bg-emerald-50 text-emerald-600 border-emerald-100',
+    badge: 'green',
+    dot: 'bg-emerald-500',
+  },
+  blue: {
+    icon: 'bg-blue-50 text-blue-600 border-blue-100',
+    badge: 'blue',
+    dot: 'bg-blue-500',
   },
 };
 
 export default function GrowthTrajectory() {
+  const [selectedIndex, setSelectedIndex] = useState(6);
+  const selected = milestones[selectedIndex];
+
   return (
     <div className="space-y-7">
-      <Card className="overflow-hidden" padded={false}>
-        <div className="flex flex-col gap-5 border-b border-slate-100 p-6 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <div className="flex items-center gap-3">
-              <h2 className="text-2xl font-black text-ink">Your Growth Timeline</h2>
-              <Info size={17} className="text-muted" />
+      <div className="grid grid-cols-1 gap-7 xl:grid-cols-[minmax(0,1fr)_390px]">
+        <div className="space-y-7">
+          <Card>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h2 className="flex items-center gap-3 text-xl font-black text-ink">
+                <Sparkles size={20} className="text-primary" />
+                AI Trajectory Summary
+              </h2>
+              <div className="flex items-center gap-2 text-sm font-black text-[#405082]">
+                Last updated: 30 May 2026, 2:30 PM
+                <RefreshCw size={15} className="text-primary" />
+              </div>
             </div>
+
+            <div className="mt-5 rounded-xl border border-slate-200 bg-white p-6">
+              <p className="text-xl font-black text-ink">
+                You are transitioning from <span className="text-primary">Full-stack Developer</span> toward <span className="text-primary">AI Application Developer</span>.
+              </p>
+              <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
+                <SummarySignal icon={LineChart} label="Trajectory Strength" value="Strong" text="Your growth shows consistent progress and clear direction." tone="purple" />
+                <SummarySignal icon={Target} label="Direction Clarity" value="High" text="AI is confident about your current career direction." tone="green" />
+                <SummarySignal icon={Rocket} label="Next Focus Area" value="AI Model Evaluation Cloud Deployment" text="Strengthen these areas to accelerate your career growth." tone="purple" />
+              </div>
+            </div>
+          </Card>
+
+          <Card className="overflow-hidden" padded={false}>
+            <div className="flex flex-col gap-4 border-b border-slate-100 p-6 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <h2 className="flex items-center gap-2 text-xl font-black text-ink">
+                  Your Growth Timeline
+                  <HelpCircle size={16} className="text-muted" />
+                </h2>
+                <p className="mt-2 text-sm font-medium text-[#405082]">Key milestones based on your academic, project, and work evidence.</p>
+              </div>
+              <div className="flex rounded-lg border border-slate-200 bg-white p-1 shadow-sm">
+                <button className="rounded-md bg-violetSoft px-7 py-3 text-sm font-black text-primary">Timeline View</button>
+                <button className="rounded-md px-7 py-3 text-sm font-black text-[#405082]">Skills Trend</button>
+              </div>
+            </div>
+
+            <div className="custom-scroll overflow-x-auto px-6 pb-6 pt-8">
+              <div className="relative min-w-[1260px]">
+                <div className="absolute left-[54px] right-[54px] top-[78px] h-[3px] rounded-full bg-gradient-to-r from-violet-200 via-primary/40 to-emerald-200" />
+                <div className="grid grid-cols-8 gap-5">
+                  {milestones.map((milestone, index) => (
+                    <TimelineMilestone
+                      key={milestone.title}
+                      milestone={milestone}
+                      active={selectedIndex === index}
+                      onClick={() => setSelectedIndex(index)}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Card>
+
+          <div className="grid grid-cols-1 gap-7 2xl:grid-cols-[1.05fr_0.95fr]">
+            <Card>
+              <h2 className="text-xl font-black text-ink">AI Trajectory Analysis</h2>
+              <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
+                {analysisCards.map((card) => <AnalysisCard key={card.title} card={card} />)}
+              </div>
+              <Button variant="outline" className="mx-auto mt-6 flex w-full max-w-[340px] justify-center py-3">
+                View Skill Gaps & 90-Day Plan
+                <ArrowRight size={17} />
+              </Button>
+            </Card>
+
+            <Card>
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-xl font-black text-ink">Recommended Career Paths</h2>
+                  <p className="mt-2 text-sm font-medium text-[#405082]">Based on your growth trajectory and current skills.</p>
+                </div>
+                <button className="text-sm font-black text-primary">View all paths</button>
+              </div>
+              <div className="mt-5 space-y-3">
+                {careerPaths.map(([title, text, score, icon]) => (
+                  <CareerPath key={title} title={title} text={text} score={score} icon={icon} />
+                ))}
+              </div>
+              <div className="mt-5 flex items-center gap-2 text-xs font-medium text-muted">
+                <HelpCircle size={14} />
+                Match % is calculated based on your skills, evidence, and trajectory.
+              </div>
+            </Card>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Button variant="outline" className="h-11 px-4 py-0 text-sm">
-              View by:
-              <span className="font-black text-ink">Timeline</span>
-              <ChevronDown size={15} />
-            </Button>
-            <Button variant="outline" className="h-11 px-4 py-0 text-sm">
-              <FileText size={16} />
-              All Evidence (22)
-            </Button>
-          </div>
+
+          <Card className="bg-violetSoft/60">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_1fr]">
+              <div className="flex gap-4">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-primary">
+                  <Sparkles size={24} />
+                </span>
+                <div>
+                  <h3 className="text-base font-black text-ink">Your Growth Insight</h3>
+                  <p className="mt-2 text-sm font-medium leading-6 text-[#405082]">You've shown strong hands-on ability and a clear interest in AI application development. Keep building real-world projects and deepen your deployment and evaluation skills.</p>
+                </div>
+              </div>
+              <div className="flex gap-4 border-t border-primary/10 pt-5 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-primary">
+                  <Rocket size={24} />
+                </span>
+                <div>
+                  <h3 className="text-base font-black text-ink">Keep Momentum</h3>
+                  <ul className="mt-2 space-y-1 text-sm font-medium text-[#405082]">
+                    <li>- Build and deploy 1-2 AI projects</li>
+                    <li>- Learn model evaluation techniques</li>
+                    <li>- Strengthen cloud & DevOps basics</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </Card>
         </div>
 
-        <div className="custom-scroll overflow-x-auto px-7 pb-7 pt-10">
-          <div className="relative min-w-[1530px]">
-            <div className="absolute left-[62px] right-[62px] top-[70px] h-[3px] rounded-full bg-gradient-to-r from-emerald-400 via-primary to-rose-400" />
-            <div className="grid grid-cols-10 gap-5">
-              {milestones.map((milestone, index) => (
-                <Milestone key={`${milestone.title}-${index}`} milestone={milestone} index={index} />
-              ))}
-            </div>
-          </div>
-        </div>
-      </Card>
-
-      <div className="grid grid-cols-1 gap-7 xl:grid-cols-[1.05fr_1fr]">
-        <Card>
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-3">
-                <h2 className="text-xl font-black text-ink">Readiness Growth</h2>
-                <Info size={16} className="text-muted" />
-              </div>
-              <p className="mt-2 text-sm font-medium text-[#405082]">Your overall readiness score has steadily improved as more evidence was added.</p>
-            </div>
-            <Button variant="outline" className="h-10 px-4 py-0 text-sm">Last 6 months <ChevronDown size={15} /></Button>
-          </div>
-          <div className="mt-8">
-            <TrendChart />
-          </div>
-        </Card>
-
-        <Card>
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-xl font-black text-ink">Skill Progression</h2>
-              <p className="mt-2 text-sm font-medium text-[#405082]">How your core ability areas changed from early coursework to current evidence.</p>
-            </div>
-            <Badge tone="green" className="px-3 py-1.5">Growing</Badge>
-          </div>
-          <div className="mt-7 space-y-5">
-            {skillProgress.map(([skill, start, current, label, tone]) => (
-              <div key={skill}>
-                <div className="mb-2 flex items-center justify-between gap-4">
-                  <div className="text-base font-black text-ink">{skill}</div>
-                  <div className={`text-sm font-black ${tone === 'green' ? 'text-emerald-600' : tone === 'orange' ? 'text-orange-600' : 'text-blue-600'}`}>
-                    {current}% {label}
-                  </div>
-                </div>
-                <div className="grid grid-cols-[52px_1fr_52px] items-center gap-3">
-                  <span className="text-sm font-bold text-muted">{start}%</span>
-                  <ProgressBar value={current} tone={tone === 'green' ? 'green' : tone === 'orange' ? 'orange' : 'blue'} className="h-3 bg-slate-100" />
-                  <span className="text-right text-sm font-black text-ink">{current}%</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Card>
-      </div>
-
-      <div className="grid grid-cols-1 gap-7 xl:grid-cols-[1fr_0.9fr]">
-        <Card>
-          <div className="flex items-center gap-3">
-            <Sparkles size={21} className="text-primary" />
-            <h2 className="text-xl font-black text-ink">Growth Highlights</h2>
-          </div>
-          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {highlights.map(([label, value, meta, icon, tone]) => (
-              <HighlightCard key={label} label={label} value={value} meta={meta} icon={icon} tone={tone} />
-            ))}
-          </div>
-        </Card>
-
-        <Card>
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-xl font-black text-ink">Next Growth Focus</h2>
-              <p className="mt-2 text-sm font-medium text-[#405082]">Recommended areas to raise your opportunity match score.</p>
-            </div>
-            <LineChart size={22} className="text-primary" />
-          </div>
-          <div className="mt-6 space-y-4">
-            {nextSteps.map(([title, desc, gap, priority]) => (
-              <div key={title} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <h3 className="text-base font-black text-ink">{title}</h3>
-                    <p className="mt-2 text-sm font-medium leading-6 text-[#405082]">{desc}</p>
-                  </div>
-                  <Badge tone={priority === 'High' ? 'red' : 'orange'}>{priority}</Badge>
-                </div>
-                <div className="mt-4 grid grid-cols-[1fr_50px] items-center gap-3">
-                  <ProgressBar value={gap} tone={priority === 'High' ? 'red' : 'orange'} className="h-2 bg-slate-100" />
-                  <span className="text-right text-sm font-black text-rose-600">{gap}%</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Card>
+        <SelectedMilestonePanel milestone={selected} />
       </div>
     </div>
   );
 }
 
-function Milestone({ milestone, index }) {
+function SummarySignal({ icon: Icon, label, value, text, tone }) {
+  const styles = toneStyles[tone];
+  return (
+    <div className="grid grid-cols-[64px_1fr] gap-4">
+      <span className={`grid h-16 w-16 place-items-center rounded-xl border ${styles.icon}`}>
+        <Icon size={30} />
+      </span>
+      <div>
+        <div className="text-sm font-black text-[#405082]">{label}</div>
+        <div className={`mt-2 text-lg font-black ${tone === 'green' ? 'text-emerald-600' : 'text-primary'}`}>{value}</div>
+        <p className="mt-2 text-sm font-medium leading-6 text-[#405082]">{text}</p>
+      </div>
+    </div>
+  );
+}
+
+function TimelineMilestone({ milestone, active, onClick }) {
   const Icon = milestone.icon;
-  const tone = toneStyles[milestone.tone];
+  const styles = toneStyles[milestone.tone];
 
   return (
-    <div className="relative min-w-0 text-center">
-      <div className="h-[52px]">
+    <button onClick={onClick} className="relative min-w-0 text-center">
+      <div className="h-[52px] text-left">
         {milestone.year ? (
-          <div className="text-xs font-black uppercase tracking-wide text-[#405082]">
+          <div className="text-sm font-black text-[#405082]">
             {milestone.year}
-            {milestone.date ? <div className="mt-0.5 text-sm text-ink">{milestone.date}</div> : null}
+            {milestone.yearLabel ? <div className="mt-1 text-xs font-medium text-[#405082]">{milestone.yearLabel}</div> : null}
           </div>
         ) : null}
       </div>
-      <div className="relative z-10 mx-auto grid h-7 w-7 place-items-center rounded-full bg-white shadow-sm ring-2 ring-slate-100">
-        <span className={`h-3.5 w-3.5 rounded-full ${tone.dot}`} />
+      <div className={`relative z-10 mx-auto grid h-14 w-14 place-items-center rounded-full border-2 bg-white shadow-sm transition ${active ? 'border-primary text-primary ring-4 ring-primary/15' : 'border-slate-200 text-[#405082]'}`}>
+        <span className={`absolute -top-1 -right-1 h-3 w-3 rounded-full ${styles.dot}`} />
+        <Icon size={26} />
       </div>
-      <div className="mt-5 flex items-center justify-center gap-4">
-        <div className={`grid h-16 w-16 place-items-center rounded-full ring-1 ${tone.icon}`}>
+      <h3 className={`mx-auto mt-4 min-h-[58px] max-w-[150px] text-sm font-black leading-5 transition ${active ? 'text-primary' : 'text-ink'}`}>{milestone.title}</h3>
+      <div className="mt-2 text-xs font-bold text-[#405082]">{milestone.date}</div>
+      <p className="mx-auto mt-4 min-h-[72px] max-w-[150px] text-xs font-medium leading-5 text-[#405082]">{milestone.summary}</p>
+      <Badge tone={styles.badge} className="mt-3">{milestone.tag}</Badge>
+    </button>
+  );
+}
+
+function SelectedMilestonePanel({ milestone }) {
+  const Icon = milestone.icon;
+  const styles = toneStyles[milestone.tone];
+
+  return (
+    <Card className="sticky top-28 h-fit">
+      <div className="flex items-start justify-between gap-4">
+        <h2 className="text-lg font-black text-ink">Selected Milestone</h2>
+        <button className="text-primary">x</button>
+      </div>
+
+      <div className="mt-7 flex items-center gap-4">
+        <span className={`grid h-14 w-14 place-items-center rounded-full border ${styles.icon}`}>
           <Icon size={26} />
+        </span>
+        <div>
+          <h3 className="text-base font-black text-ink">{milestone.title}</h3>
+          <div className="mt-2 flex items-center gap-3">
+            <Badge tone={styles.badge}>{milestone.tag}</Badge>
+            <span className="text-xs font-bold text-muted">{milestone.date}</span>
+          </div>
         </div>
-        {index < milestones.length - 1 ? <ChevronRight size={20} className="text-slate-300" /> : null}
       </div>
-      <h3 className="mx-auto mt-5 min-h-[48px] max-w-[150px] text-base font-black leading-6 text-ink">{milestone.title}</h3>
-      <span className={`mt-3 inline-flex rounded-md px-3 py-1.5 text-xs font-black ${tone.badge}`}>{milestone.category}</span>
-      <div className="mt-6 border-t border-slate-100 pt-4 text-left">
-        <div className="mb-3 text-xs font-black uppercase tracking-[0.16em] text-[#526795]">Key Evidence</div>
-        <ul className="space-y-2">
-          {milestone.evidence.map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm font-semibold leading-5 text-[#24366f]">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#405082]" />
+
+      <section className="mt-7">
+        <h4 className="text-sm font-black text-ink">About this milestone</h4>
+        <p className="mt-3 text-sm font-medium leading-7 text-[#405082]">{milestone.summary}</p>
+      </section>
+
+      <section className="mt-7">
+        <h4 className="text-sm font-black text-ink">Skills Extracted</h4>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {milestone.skills.map((skill) => <Badge key={skill}>{skill}</Badge>)}
+        </div>
+      </section>
+
+      <section className="mt-7">
+        <h4 className="text-sm font-black text-ink">Career Signal</h4>
+        <p className="mt-3 text-sm font-medium leading-7 text-[#405082]">This milestone shows your transition from traditional web development to AI-powered application development.</p>
+        <Badge tone="green" className="mt-3">High Impact</Badge>
+      </section>
+
+      <section className="mt-7">
+        <h4 className="text-sm font-black text-ink">Evidence Source</h4>
+        <div className="mt-3 flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="flex items-center gap-3">
+            <Code2 size={24} className="text-ink" />
+            <div>
+              <div className="text-sm font-black text-ink">{milestone.evidence}</div>
+              <div className="mt-1 text-xs font-medium text-[#405082]">{milestone.source || milestone.title}</div>
+            </div>
+          </div>
+          <ChevronRight size={18} className="text-primary" />
+        </div>
+      </section>
+
+      <section className="mt-7">
+        <h4 className="text-sm font-black text-ink">Related to Career Path</h4>
+        <div className="mt-3 rounded-xl border border-slate-200 bg-white p-4 text-sm font-black text-ink shadow-sm">
+          AI Application Developer <span className="float-right text-emerald-600">86% match</span>
+        </div>
+      </section>
+
+      <Button variant="outline" className="mt-8 w-full justify-center py-4">
+        View Full Evidence
+        <ArrowRight size={17} />
+      </Button>
+    </Card>
+  );
+}
+
+function AnalysisCard({ card }) {
+  const Icon = card.icon;
+  const styles = toneStyles[card.tone];
+
+  return (
+    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="flex items-center gap-3">
+        <span className={`grid h-11 w-11 place-items-center rounded-lg border ${styles.icon}`}>
+          <Icon size={22} />
+        </span>
+        <h3 className="font-black text-ink">{card.title}</h3>
+      </div>
+      {card.items ? (
+        <ul className="mt-5 space-y-2 text-sm font-medium leading-6 text-[#405082]">
+          {card.items.map((item) => (
+            <li key={item} className="flex items-start gap-2">
+              <Check size={15} className="mt-1 shrink-0 text-emerald-600" />
               {item}
             </li>
           ))}
         </ul>
-      </div>
+      ) : (
+        <p className="mt-5 text-sm font-medium leading-7 text-[#405082]">{card.text}</p>
+      )}
+      <Badge tone={styles.badge} className="mt-5">{card.badge}</Badge>
     </div>
   );
 }
 
-function TrendChart() {
-  const points = [
-    ['Dec 2025', 48],
-    ['Jan 2026', 52],
-    ['Feb 2026', 55],
-    ['Mar 2026', 58],
-    ['Apr 2026', 60],
-    ['May 2026', 62],
-  ];
-  const width = 680;
-  const height = 250;
-  const padX = 54;
-  const padY = 28;
-  const coords = points.map(([, value], index) => {
-    const x = padX + index * ((width - padX * 2) / (points.length - 1));
-    const y = height - padY - (value / 100) * (height - padY * 2);
-    return [x, y, value];
-  });
-  const path = coords.map(([x, y], index) => `${index === 0 ? 'M' : 'L'} ${x} ${y}`).join(' ');
-
+function CareerPath({ title, text, score, icon: Icon }) {
   return (
-    <div className="overflow-x-auto">
-      <svg viewBox={`0 0 ${width} ${height}`} className="min-w-[620px]">
-        {[0, 25, 50, 75, 100].map((tick) => {
-          const y = height - padY - (tick / 100) * (height - padY * 2);
-          return (
-            <g key={tick}>
-              <line x1={padX} x2={width - padX} y1={y} y2={y} stroke="#e8ebf7" strokeWidth="1" />
-              <text x="8" y={y + 4} className="fill-[#526795] text-[12px] font-bold">{tick}%</text>
-            </g>
-          );
-        })}
-        <path d={path} fill="none" stroke="#5f33e1" strokeWidth="4" strokeLinecap="round" />
-        {coords.map(([x, y, value], index) => (
-          <g key={points[index][0]}>
-            <circle cx={x} cy={y} r="6" fill="#5f33e1" stroke="white" strokeWidth="3" />
-            <text x={x} y={y - 18} textAnchor="middle" className="fill-[#17235a] text-[14px] font-black">{value}%</text>
-            <text x={x} y={height - 5} textAnchor="middle" className="fill-[#526795] text-[12px] font-bold">{points[index][0]}</text>
-          </g>
-        ))}
-      </svg>
-      <div className="mt-2 flex items-center justify-center gap-2 text-sm font-semibold text-[#405082]">
-        <span className="h-2.5 w-2.5 rounded-full bg-primary" />
-        Overall Readiness Score
+    <div className="grid grid-cols-[44px_1fr_auto] items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <span className="grid h-11 w-11 place-items-center rounded-lg bg-violetSoft text-primary">
+        <Icon size={22} />
+      </span>
+      <div>
+        <h3 className="font-black text-ink">{title}</h3>
+        <p className="mt-1 text-xs font-medium leading-5 text-[#405082]">{text}</p>
       </div>
-    </div>
-  );
-}
-
-function HighlightCard({ label, value, meta, icon, tone }) {
-  const Icon = icon;
-  const styles = toneStyles[tone];
-  return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="flex items-center gap-4">
-        <span className={`grid h-12 w-12 place-items-center rounded-full ring-1 ${styles.icon}`}>
-          <Icon size={24} />
-        </span>
-        <div>
-          <div className="text-sm font-black uppercase tracking-wide text-muted">{label}</div>
-          <div className="mt-2 text-lg font-black text-ink">{value}</div>
-          <div className="mt-1 text-sm font-bold text-primary">{meta}</div>
-        </div>
+      <div className="text-right">
+        <div className="text-lg font-black text-emerald-600">{score}%</div>
+        <div className="text-xs font-black text-emerald-600">Match</div>
       </div>
     </div>
   );

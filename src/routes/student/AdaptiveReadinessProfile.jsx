@@ -211,25 +211,27 @@ function CandidateSummary() {
       </div>
 
       <div className="mt-7 grid grid-cols-1 gap-8 xl:grid-cols-[1fr_0.75fr_1.95fr]">
-        <div className="xl:border-r xl:border-slate-200 xl:pr-8">
-          <div className="flex items-center gap-5">
-            <Avatar src={student.avatar} name={student.name} size="xl" />
-            <div>
-              <h3 className="text-2xl font-black text-ink">{student.name}</h3>
-              <p className="mt-1 text-base font-medium text-[#24366f]">Final Year, Computer Science</p>
-              <p className="mt-1 text-base font-medium text-[#24366f]">{student.university}</p>
+        <div className="flex xl:min-h-[300px] xl:border-r xl:border-slate-200 xl:pr-8">
+          <div className="my-auto w-full">
+            <div className="flex items-center gap-5">
+              <Avatar src={student.avatar} name={student.name} size="xl" />
+              <div>
+                <h3 className="text-2xl font-black text-ink">{student.name}</h3>
+                <p className="mt-1 text-base font-medium text-[#24366f]">Final Year, Computer Science</p>
+                <p className="mt-1 text-base font-medium text-[#24366f]">{student.university}</p>
+              </div>
             </div>
-          </div>
 
-          <div className="mt-6 flex items-center gap-2 text-base font-semibold text-[#24366f]">
-            <MapPin size={18} className="text-primary" />
-            Kampar, Perak, Malaysia
-          </div>
+            <div className="mt-6 flex items-center gap-2 text-base font-semibold text-[#24366f]">
+              <MapPin size={18} className="text-primary" />
+              Kampar, Perak, Malaysia
+            </div>
 
-          <div className="mt-6 flex flex-wrap gap-6 text-base font-black text-primary">
-            <span className="flex items-center gap-2"><Code2 size={18} />GitHub</span>
-            <span className="flex items-center gap-2"><Globe size={18} />LinkedIn</span>
-            <span className="flex items-center gap-2"><FileCode2 size={18} />Portfolio</span>
+            <div className="mt-6 flex flex-wrap gap-6 text-base font-black text-primary">
+              <span className="flex items-center gap-2"><Code2 size={18} />GitHub</span>
+              <span className="flex items-center gap-2"><Globe size={18} />LinkedIn</span>
+              <span className="flex items-center gap-2"><FileCode2 size={18} />Portfolio</span>
+            </div>
           </div>
         </div>
 

@@ -10,6 +10,7 @@ const items = [
   ['Career Profile', Gauge, '/student/readiness-profile'],
   ['Evidence Hub', ClipboardCheck, '/student/evidence-hub'],
   ['Growth Trajectory', TrendingUp, '/student/growth-trajectory'],
+  ['Growth Trajectory Old', TrendingUp, '/student/growth-trajectory-old'],
   ['Skill Gaps & Plan', Target, '/student/skill-gaps-plan'],
   ['Opportunities', BriefcaseBusiness, '/student/opportunities'],
   ['Applications & Invitations', BarChart3, '/student/applications'],
@@ -29,7 +30,11 @@ const routeInfo = {
   },
   '/student/growth-trajectory': {
     title: 'Growth Trajectory',
-    subtitle: 'Visualize your skill evolution, course progression, and milestone gains.',
+    subtitle: "See how your skills have evolved over time and where you're headed next.",
+  },
+  '/student/growth-trajectory-old': {
+    title: 'Growth Trajectory Old',
+    subtitle: 'Previous timeline view kept for comparison.',
   },
   '/student/skill-gaps-plan': {
     title: 'Skill Gaps & Improvement Plan',
@@ -120,7 +125,7 @@ export default function StudentLayout() {
         ? evidenceHubActions
         : currentPath === '/student/opportunities'
           ? opportunitiesActions
-          : currentPath === '/student/growth-trajectory'
+          : currentPath === '/student/growth-trajectory' || currentPath === '/student/growth-trajectory-old'
             ? growthActions
             : currentPath === '/student/applications'
               ? applicationsActions
