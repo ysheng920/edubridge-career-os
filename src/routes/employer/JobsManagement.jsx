@@ -178,6 +178,10 @@ function SlidingRoleWorkflow({ activeStep, setActiveStep }) {
 
   return (
     <section className="relative overflow-hidden py-4 px-12">
+      {/* Left and Right Fade Overlays */}
+      <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#dbdaef] to-transparent pointer-events-none z-20" />
+      <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#dbdaef] to-transparent pointer-events-none z-20" />
+
       {/* Centered viewport of 760px width with overflow-visible */}
       <div className="relative w-[760px] mx-auto overflow-visible">
         
