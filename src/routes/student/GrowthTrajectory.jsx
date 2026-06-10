@@ -189,7 +189,6 @@ export default function GrowthTrajectory() {
   const [selectedIndex, setSelectedIndex] = useState(6);
   const selected = milestones[selectedIndex];
   const [startIndex, setStartIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const visibleItems = 4;
 
   const handleNext = () => {
@@ -198,7 +197,7 @@ export default function GrowthTrajectory() {
       if (nextIndex <= milestones.length - visibleItems) {
         return nextIndex;
       }
-      return 0; // wrap around
+      return prev;
     });
   };
 
@@ -208,19 +207,9 @@ export default function GrowthTrajectory() {
       if (nextIndex >= 0) {
         return nextIndex;
       }
-      return milestones.length - visibleItems; // wrap around
+      return prev;
     });
   };
-
-  useEffect(() => {
-    if (isPaused) return;
-
-    const interval = setInterval(() => {
-      handleNext();
-    }, 3500);
-
-    return () => clearInterval(interval);
-  }, [isPaused]);
 
   return (
     <div className="space-y-7">
@@ -241,15 +230,12 @@ export default function GrowthTrajectory() {
               </div>
             </div>
 
-            <div 
-              className="relative px-12 pb-6 pt-8 select-none"
-              onMouseEnter={() => setIsPaused(true)}
-              onMouseLeave={() => setIsPaused(false)}
-            >
+            <div className="relative px-12 pb-6 pt-8 select-none">
               {/* Left Arrow Button */}
               <button 
                 onClick={handlePrev}
-                className="absolute left-3 top-[calc(50%+10px)] -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-primary shadow-md transition hover:bg-slate-50 hover:scale-105 active:scale-95"
+                disabled={startIndex === 0}
+                className="absolute left-3 top-[calc(50%+10px)] -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-primary shadow-md transition hover:bg-slate-50 hover:scale-105 active:scale-95 disabled:opacity-30 disabled:pointer-events-none"
               >
                 <ChevronLeft size={20} className="stroke-[2.5]" />
               </button>
@@ -257,7 +243,8 @@ export default function GrowthTrajectory() {
               {/* Right Arrow Button */}
               <button 
                 onClick={handleNext}
-                className="absolute right-3 top-[calc(50%+10px)] -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-primary shadow-md transition hover:bg-slate-50 hover:scale-105 active:scale-95"
+                disabled={startIndex >= milestones.length - visibleItems}
+                className="absolute right-3 top-[calc(50%+10px)] -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-primary shadow-md transition hover:bg-slate-50 hover:scale-105 active:scale-95 disabled:opacity-30 disabled:pointer-events-none"
               >
                 <ChevronRight size={20} className="stroke-[2.5]" />
               </button>
