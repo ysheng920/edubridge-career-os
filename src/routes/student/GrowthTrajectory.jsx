@@ -3,6 +3,7 @@ import {
   Brain,
   BriefcaseBusiness,
   Check,
+  ChevronLeft,
   ChevronRight,
   Cloud,
   Code2,
@@ -20,7 +21,7 @@ import {
   Target,
   Trophy,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Badge from '../../components/Badge.jsx';
 import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
@@ -187,6 +188,39 @@ const toneStyles = {
 export default function GrowthTrajectory() {
   const [selectedIndex, setSelectedIndex] = useState(6);
   const selected = milestones[selectedIndex];
+  const [startIndex, setStartIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const visibleItems = 4;
+
+  const handleNext = () => {
+    setStartIndex((prev) => {
+      const nextIndex = prev + 1;
+      if (nextIndex <= milestones.length - visibleItems) {
+        return nextIndex;
+      }
+      return 0; // wrap around
+    });
+  };
+
+  const handlePrev = () => {
+    setStartIndex((prev) => {
+      const nextIndex = prev - 1;
+      if (nextIndex >= 0) {
+        return nextIndex;
+      }
+      return milestones.length - visibleItems; // wrap around
+    });
+  };
+
+  useEffect(() => {
+    if (isPaused) return;
+
+    const interval = setInterval(() => {
+      handleNext();
+    }, 3500);
+
+    return () => clearInterval(interval);
+  }, [isPaused]);
 
   return (
     <div className="space-y-7">
@@ -207,17 +241,57 @@ export default function GrowthTrajectory() {
               </div>
             </div>
 
-            <div className="custom-scroll overflow-x-auto px-6 pb-6 pt-8">
-              <div className="relative min-w-[1260px]">
-                <div className="absolute left-[54px] right-[54px] top-[78px] h-[3px] rounded-full bg-gradient-to-r from-violet-200 via-primary/40 to-emerald-200" />
-                <div className="grid grid-cols-8 gap-5">
+            <div 
+              className="relative px-12 pb-6 pt-8 select-none"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+            >
+              {/* Left Arrow Button */}
+              <button 
+                onClick={handlePrev}
+                className="absolute left-3 top-[calc(50%+10px)] -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-primary shadow-md transition hover:bg-slate-50 hover:scale-105 active:scale-95"
+              >
+                <ChevronLeft size={20} className="stroke-[2.5]" />
+              </button>
+
+              {/* Right Arrow Button */}
+              <button 
+                onClick={handleNext}
+                className="absolute right-3 top-[calc(50%+10px)] -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-primary shadow-md transition hover:bg-slate-50 hover:scale-105 active:scale-95"
+              >
+                <ChevronRight size={20} className="stroke-[2.5]" />
+              </button>
+
+              {/* Viewport */}
+              <div className="overflow-hidden">
+                <div 
+                  className="relative flex transition-transform duration-500 ease-out"
+                  style={{
+                    transform: `translateX(-${startIndex * (100 / milestones.length)}%)`,
+                    width: `${(milestones.length / visibleItems) * 100}%`
+                  }}
+                >
+                  {/* Connecting Line */}
+                  <div 
+                    className="absolute top-[78px] h-[3px] rounded-full bg-gradient-to-r from-violet-200 via-primary/40 to-emerald-200"
+                    style={{
+                      left: `${50 / milestones.length}%`,
+                      right: `${50 / milestones.length}%`
+                    }}
+                  />
+
                   {milestones.map((milestone, index) => (
-                    <TimelineMilestone
-                      key={milestone.title}
-                      milestone={milestone}
-                      active={selectedIndex === index}
-                      onClick={() => setSelectedIndex(index)}
-                    />
+                    <div 
+                      key={milestone.title} 
+                      style={{ width: `${100 / milestones.length}%` }}
+                      className="flex-shrink-0 px-4"
+                    >
+                      <TimelineMilestone
+                        milestone={milestone}
+                        active={selectedIndex === index}
+                        onClick={() => setSelectedIndex(index)}
+                      />
+                    </div>
                   ))}
                 </div>
               </div>
