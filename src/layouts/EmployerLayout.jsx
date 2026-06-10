@@ -116,8 +116,8 @@ export default function EmployerLayout() {
       <main className="min-h-screen transition-all duration-300 lg:ml-64">
         <TopHeader
           user={{ name: 'TechNova Solutions', subtitle: 'Employer' }}
-          title={isJobsPage ? null : currentRoute.title}
-          subtitle={isJobsPage ? null : currentRoute.subtitle}
+          title={currentRoute.title}
+          subtitle={currentRoute.subtitle}
           onMenuClick={() => setIsSidebarOpen(true)}
           actionLabel={isJobsPage || isSmartMatchingPage || headerConfig?.actions ? undefined : 'Export Results'}
           actions={actions}

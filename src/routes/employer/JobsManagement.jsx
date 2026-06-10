@@ -108,11 +108,6 @@ export default function JobsManagement() {
 
   return (
     <div className="space-y-6 overflow-hidden">
-      <div>
-        <h1 className="text-[2rem] font-black tracking-[-0.03em] text-ink">Create Role & Trajectory Targeter</h1>
-        <p className="mt-2 text-[15px] font-medium text-[#24366f]">Define what the role needs today and where the talent should grow next.</p>
-      </div>
-
       <WorkflowStepper activeStep={activeStep} setActiveStep={setActiveStep} />
 
       <SlidingRoleWorkflow activeStep={activeStep} setActiveStep={setActiveStep} />
