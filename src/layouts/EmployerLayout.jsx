@@ -95,8 +95,8 @@ export default function EmployerLayout() {
       <Button variant="outline" className="rounded-xl px-5 py-2.5" onClick={() => headerConfig?.onSaveDraft?.()}>
         Save Draft
       </Button>
-      <Button className="rounded-xl px-6 py-2.5" onClick={() => headerConfig?.onPublish?.()}>
-        Next: Set Trajectory Target
+      <Button className="rounded-xl px-6 py-2.5" onClick={() => headerConfig?.onNext?.() || headerConfig?.onPublish?.()}>
+        {headerConfig?.nextLabel || 'Next: AI JD Parser'}
         <ArrowRight size={16} />
       </Button>
       <button className="grid h-10 w-10 place-items-center rounded-lg text-ink hover:bg-slate-50" aria-label="Close">

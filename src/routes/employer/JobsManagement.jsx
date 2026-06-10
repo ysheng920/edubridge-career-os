@@ -1,4 +1,7 @@
+import { useEffect, useMemo, useState } from 'react';
+import { useOutletContext } from 'react-router-dom';
 import {
+  ArrowLeft,
   ArrowRight,
   BarChart3,
   Brain,
@@ -13,19 +16,16 @@ import {
   Lightbulb,
   Network,
   Sparkles,
-  Target,
-  X,
 } from 'lucide-react';
 import Badge from '../../components/Badge.jsx';
 import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
-import ProgressBar from '../../components/ProgressBar.jsx';
 
-const steps = [
-  ['Paste JD', 'Input job description'],
-  ['AI JD Parser', 'Extract skills & insights'],
-  ['Trajectory Target', 'Set future direction'],
-  ['Review & Publish', 'Confirm & go live'],
+const workflowSteps = [
+  { title: 'Paste JD', subtitle: 'Role job description' },
+  { title: 'AI JD Parser', subtitle: 'Extract skills & insights' },
+  { title: 'Trajectory Target', subtitle: 'Set future direction' },
+  { title: 'Review & Publish', subtitle: 'Confirm & go live' },
 ];
 
 const mustHaveSkills = ['Python', 'LLM / RAG', 'API Integration', 'FastAPI', 'Git', 'Data Structures', 'Problem Solving', 'RESTful APIs'];
@@ -77,47 +77,175 @@ const idealSignals = [
 ];
 
 export default function JobsManagement() {
+  const outletContext = useOutletContext();
+  const setHeaderConfig = outletContext?.setHeaderConfig;
+  const setHeaderMessage = outletContext?.setHeaderMessage;
+  const [activeStep, setActiveStep] = useState(0);
+
+  const nextLabel = activeStep === workflowSteps.length - 1
+    ? 'Publish Role'
+    : `Next: ${workflowSteps[activeStep + 1].title}`;
+
+  const handleNext = useMemo(() => () => {
+    if (activeStep === workflowSteps.length - 1) {
+      setHeaderMessage?.('Role published and ready for matching.');
+      return;
+    }
+    setActiveStep((current) => Math.min(current + 1, workflowSteps.length - 1));
+  }, [activeStep, setHeaderMessage]);
+
+  useEffect(() => {
+    setHeaderConfig?.({
+      nextLabel,
+      onNext: handleNext,
+      onSaveDraft: () => setHeaderMessage?.('Draft saved.'),
+    });
+
+    return () => setHeaderConfig?.(null);
+  }, [handleNext, nextLabel, setHeaderConfig, setHeaderMessage]);
+
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
-        <div>
-          <h1 className="text-[2rem] font-black tracking-[-0.03em] text-ink">Create Role & Trajectory Targeter</h1>
-          <p className="mt-2 text-[15px] font-medium text-[#24366f]">Define what the role needs today and where the talent should grow next.</p>
-        </div>
-        <button className="hidden rounded-lg p-2 text-ink hover:bg-slate-50 xl:block" aria-label="Close">
-          <X size={24} />
-        </button>
+    <div className="space-y-6 overflow-hidden">
+      <div>
+        <h1 className="text-[2rem] font-black tracking-[-0.03em] text-ink">Create Role & Trajectory Targeter</h1>
+        <p className="mt-2 text-[15px] font-medium text-[#24366f]">Define what the role needs today and where the talent should grow next.</p>
       </div>
 
-      <Stepper />
+      <WorkflowStepper activeStep={activeStep} setActiveStep={setActiveStep} />
 
-      <div className="grid grid-cols-1 gap-6 2xl:grid-cols-[0.95fr_0.95fr_1.35fr]">
-        <PasteJobDescription />
-        <ParserResults />
-        <TrajectoryTarget />
-      </div>
-
-      <RoleSummary />
+      <SlidingRoleWorkflow activeStep={activeStep} setActiveStep={setActiveStep} />
     </div>
   );
 }
 
-function Stepper() {
+function WorkflowStepper({ activeStep, setActiveStep }) {
   return (
     <Card className="px-5 py-4">
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-4">
-        {steps.map(([title, subtitle], index) => (
-          <div key={title} className="relative flex items-center gap-4">
-            <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-base font-black shadow-sm ${index === 0 ? 'bg-primary text-white' : 'bg-slate-100 text-[#405082]'}`}>
-              {index + 1}
-            </span>
-            <div>
-              <div className="text-base font-black text-ink">{title}</div>
-              <div className="mt-1 text-xs font-semibold text-[#405082]">{subtitle}</div>
-            </div>
-            {index < steps.length - 1 ? <ArrowRight className="ml-auto hidden text-slate-300 lg:block" size={24} /> : null}
+        {workflowSteps.map((step, index) => {
+          const isActive = index === activeStep;
+          const isComplete = index < activeStep;
+
+          return (
+            <button
+              key={step.title}
+              type="button"
+              onClick={() => setActiveStep(index)}
+              className="relative flex items-center gap-4 rounded-xl px-2 py-2 text-left transition hover:bg-violetSoft/45"
+            >
+              <span
+                className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-base font-black shadow-sm transition ${
+                  isActive
+                    ? 'bg-primary text-white shadow-primary/20'
+                    : isComplete
+                      ? 'bg-emerald-50 text-emerald-600'
+                      : 'bg-slate-100 text-[#8b94b6]'
+                }`}
+              >
+                {isComplete ? <Check size={17} strokeWidth={4} /> : index + 1}
+              </span>
+              <span>
+                <span className={`block text-base font-black ${isActive ? 'text-primary' : isComplete ? 'text-ink' : 'text-[#7580a5]'}`}>
+                  {step.title}
+                </span>
+                <span className={`mt-1 block text-xs font-semibold ${isActive ? 'text-[#24366f]' : 'text-[#8b94b6]'}`}>
+                  {step.subtitle}
+                </span>
+              </span>
+              {index < workflowSteps.length - 1 ? <ArrowRight className="ml-auto hidden text-slate-300 lg:block" size={22} /> : null}
+            </button>
+          );
+        })}
+      </div>
+    </Card>
+  );
+}
+
+function SlidingRoleWorkflow({ activeStep, setActiveStep }) {
+  const cards = [
+    <PasteJobDescription key="paste" />,
+    <ParserResults key="parser" />,
+    <TrajectoryTarget key="trajectory" />,
+    <ReviewPublish key="review" />,
+  ];
+
+  const goBack = () => setActiveStep((current) => Math.max(current - 1, 0));
+  const goNext = () => setActiveStep((current) => Math.min(current + 1, workflowSteps.length - 1));
+
+  return (
+    <section className="relative min-h-[735px] overflow-visible py-2">
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-30 w-12 bg-gradient-to-r from-[#f5f2ff] to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-30 w-12 bg-gradient-to-l from-[#f5f2ff] to-transparent" />
+
+      {cards.map((card, index) => {
+        const offset = index - activeStep;
+        const isActive = offset === 0;
+        const isPreview = Math.abs(offset) === 1;
+        const opacity = isActive ? 1 : isPreview ? (offset < 0 ? 0.42 : 0.35) : 0;
+        const scale = isActive ? 1 : isPreview ? 0.88 : 0.78;
+        const translate = offset * 610;
+        const zIndex = isActive ? 20 : isPreview ? 10 : 0;
+
+        return (
+          <div
+            key={workflowSteps[index].title}
+            className={`absolute left-1/2 top-0 w-[min(760px,calc(100vw-32px))] transition-all duration-500 ease-out ${
+              isActive ? 'pointer-events-auto' : 'pointer-events-none blur-[0.2px]'
+            }`}
+            style={{
+              opacity,
+              zIndex,
+              transform: `translateX(calc(-50% + ${translate}px)) scale(${scale})`,
+            }}
+          >
+            <StepCardFrame
+              stepIndex={index}
+              isActive={isActive}
+              onBack={goBack}
+              onNext={goNext}
+            >
+              {card}
+            </StepCardFrame>
           </div>
-        ))}
+        );
+      })}
+    </section>
+  );
+}
+
+function StepCardFrame({ stepIndex, isActive, onBack, onNext, children }) {
+  const isLast = stepIndex === workflowSteps.length - 1;
+
+  return (
+    <Card className={`min-h-[705px] border-primary/10 bg-white/95 p-0 shadow-2xl shadow-primary/10 ${isActive ? 'ring-1 ring-primary/10' : ''}`}>
+      <div className="border-b border-slate-100 bg-gradient-to-r from-white via-violetSoft/70 to-white px-7 py-5">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <SectionBadge number={`${stepIndex + 1}.`} />
+            <div>
+              <h2 className="text-xl font-black text-ink">{workflowSteps[stepIndex].title}</h2>
+              <p className="mt-1 text-sm font-semibold text-[#405082]">{workflowSteps[stepIndex].subtitle}</p>
+            </div>
+          </div>
+          {stepIndex > 0 ? <Badge tone="purple">Step {stepIndex + 1} of 4</Badge> : <Badge tone="green">Start here</Badge>}
+        </div>
+      </div>
+
+      <div className="px-7 py-6">{children}</div>
+
+      <div className="mt-auto flex items-center justify-between border-t border-slate-100 px-7 py-5">
+        <Button
+          variant="outline"
+          className={`rounded-xl px-5 py-2.5 ${stepIndex === 0 ? 'invisible' : ''}`}
+          onClick={onBack}
+        >
+          <ArrowLeft size={16} />
+          Back
+        </Button>
+        <Button className="rounded-xl px-6 py-2.5" onClick={onNext}>
+          {isLast ? 'Publish Role' : `Next: ${workflowSteps[stepIndex + 1].title}`}
+          <ArrowRight size={16} />
+        </Button>
       </div>
     </Card>
   );
@@ -125,14 +253,10 @@ function Stepper() {
 
 function PasteJobDescription() {
   return (
-    <Card>
-      <div className="flex items-center gap-3">
-        <SectionBadge number="1." />
-        <h2 className="text-xl font-black text-ink">Paste Job Description</h2>
-      </div>
-      <p className="mt-3 text-sm font-medium text-[#405082]">Paste your existing job description. Our AI will analyze and structure it.</p>
+    <div>
+      <p className="text-sm font-medium text-[#405082]">Paste your existing job description. Our AI will analyze and structure it before moving into trajectory targeting.</p>
 
-      <div className="mt-7 space-y-6">
+      <div className="mt-6 space-y-5">
         <label className="block">
           <div className="mb-2 text-sm font-black text-ink">Job Title</div>
           <input
@@ -148,7 +272,7 @@ function PasteJobDescription() {
             <textarea
               readOnly
               value={`We are looking for a passionate and curious Junior AI Engineer Intern to join our team. You will build AI-powered features, work with LLMs and RAG, integrate APIs, and develop backend services.\n\nResponsibilities:\n- Develop and maintain AI applications and tools\n- Implement RAG pipelines and integrate with vector databases\n- Work with Python, FastAPI, and cloud services (Azure preferred)\n- Collaborate with cross-functional teams\n- Write clean code and good documentation`}
-              className="min-h-[330px] w-full resize-none rounded-lg border-0 bg-white px-4 py-4 text-sm font-medium leading-7 text-ink outline-none"
+              className="min-h-[310px] w-full resize-none rounded-lg border-0 bg-white px-4 py-4 text-sm font-medium leading-7 text-ink outline-none"
             />
             <div className="border-t border-slate-100 px-4 py-3 text-right text-xs font-bold text-slate-400">612 / 5000</div>
           </div>
@@ -171,23 +295,19 @@ function PasteJobDescription() {
           </ul>
         </div>
       </div>
-    </Card>
+    </div>
   );
 }
 
 function ParserResults() {
   return (
-    <Card>
+    <div>
       <div className="flex items-start justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <SectionBadge number="2." />
-          <h2 className="text-xl font-black text-ink">AI JD Parser Results</h2>
-        </div>
+        <p className="text-sm font-medium text-[#405082]">AI has extracted structured requirements and role intelligence from the pasted job description.</p>
         <Badge tone="green">AI Analyzed</Badge>
       </div>
-      <p className="mt-3 text-sm font-medium text-[#405082]">AI has extracted structured requirements and role intelligence.</p>
 
-      <div className="mt-7 rounded-xl border border-emerald-100 bg-emerald-50/50 p-5">
+      <div className="mt-6 rounded-xl border border-emerald-100 bg-emerald-50/50 p-5">
         <h3 className="text-base font-black text-ink">Role Summary</h3>
         <div className="mt-4 flex gap-4">
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white text-primary">
@@ -199,7 +319,7 @@ function ParserResults() {
         </div>
       </div>
 
-      <div className="mt-7">
+      <div className="mt-6">
         <h3 className="text-base font-black text-ink">Skill Requirements</h3>
         <div className="mt-4 flex flex-wrap gap-5 text-sm font-semibold text-[#405082]">
           <LegendDot label="Must-have" color="bg-primary" />
@@ -211,7 +331,7 @@ function ParserResults() {
         <SkillGroup title="Trainable / Bonus" skills={bonusSkills} tone="gray" />
       </div>
 
-      <div className="mt-7">
+      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5">
         <h3 className="text-base font-black text-ink">Role Intelligence</h3>
         <div className="mt-4 space-y-3">
           {roleInfo.map(([label, value]) => (
@@ -225,41 +345,37 @@ function ParserResults() {
           ))}
         </div>
       </div>
-    </Card>
+    </div>
   );
 }
 
 function TrajectoryTarget() {
   return (
-    <Card>
-      <div className="flex items-center gap-3">
-        <SectionBadge number="3." />
-        <h2 className="text-xl font-black text-ink">Trajectory Target</h2>
-      </div>
-      <p className="mt-3 text-sm font-medium text-[#405082]">Define the future direction and growth signals you value.</p>
+    <div>
+      <p className="text-sm font-medium text-[#405082]">Define the future direction and growth signals you value in candidates beyond current job requirements.</p>
 
-      <section className="mt-7">
+      <section className="mt-6">
         <h3 className="text-base font-black text-ink">Future Role Direction <span className="font-medium text-muted">(Next 6-12 Months)</span></h3>
-        <div className="mt-4 grid grid-cols-2 gap-4 xl:grid-cols-5">
+        <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-5">
           {directions.map(([label, icon, active]) => {
             const Icon = icon;
             return (
-              <button key={label} className={`relative min-h-[116px] rounded-lg border p-4 text-center shadow-sm ${active ? 'border-primary bg-violetSoft/60 text-primary ring-1 ring-primary/25' : 'border-slate-200 bg-white text-ink'}`}>
+              <button key={label} className={`relative min-h-[110px] rounded-lg border p-4 text-center shadow-sm ${active ? 'border-primary bg-violetSoft/60 text-primary ring-1 ring-primary/25' : 'border-slate-200 bg-white text-ink'}`}>
                 {active ? <span className="absolute right-2 top-2 grid h-5 w-5 place-items-center rounded bg-primary text-white"><Check size={13} strokeWidth={4} /></span> : null}
-                <Icon size={30} className="mx-auto" />
-                <div className="mt-4 text-sm font-black leading-5">{label}</div>
+                <Icon size={28} className="mx-auto" />
+                <div className="mt-3 text-xs font-black leading-5">{label}</div>
               </button>
             );
           })}
         </div>
       </section>
 
-      <section className="mt-7">
+      <section className="mt-6">
         <h3 className="text-base font-black text-ink">Target Growth Signals</h3>
         <p className="mt-2 text-sm font-medium text-[#405082]">Select the learning trends and evidence signals you want in ideal candidates.</p>
-        <div className="mt-4 grid grid-cols-1 gap-3 xl:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-3">
           {signals.map(([label, checked]) => (
-            <label key={label} className="flex h-11 items-center gap-3 rounded-lg border border-slate-200 bg-white px-3 text-sm font-black text-[#24366f] shadow-sm">
+            <label key={label} className="flex h-11 items-center gap-3 rounded-lg border border-slate-200 bg-white px-3 text-xs font-black text-[#24366f] shadow-sm">
               <span className={`grid h-5 w-5 shrink-0 place-items-center rounded border ${checked ? 'border-primary bg-primary text-white' : 'border-slate-300 bg-white text-white'}`}>
                 <Check size={13} strokeWidth={4} />
               </span>
@@ -269,7 +385,7 @@ function TrajectoryTarget() {
         </div>
       </section>
 
-      <section className="mt-7">
+      <section className="mt-6">
         <h3 className="text-base font-black text-ink">Matching Strategy</h3>
         <p className="mt-2 text-sm font-medium text-[#405082]">Balance factor between current skills and future trajectory potential.</p>
         <div className="mt-5 grid grid-cols-[110px_1fr_110px] items-center gap-5">
@@ -287,42 +403,44 @@ function TrajectoryTarget() {
         </div>
         <div className="mt-5 flex gap-3 rounded-lg bg-violetSoft/70 p-4 text-sm font-medium leading-6 text-[#405082]">
           <Info size={18} className="mt-0.5 shrink-0 text-primary" />
-          This means the system will prioritize candidates who have solid foundational skills today, while also showing strong growth potential toward the future direction you set.
+          The system will prioritize candidates who have solid foundational skills today, while also showing strong growth potential toward the future direction you set.
         </div>
       </section>
 
-      <section className="mt-7">
+      <section className="mt-6">
         <h3 className="text-base font-black text-ink">Notes <span className="font-medium text-muted">(Optional)</span></h3>
         <div className="mt-3 rounded-lg border border-slate-200 bg-white">
           <textarea
             readOnly
             placeholder="Add any specific notes about the role, team, or expectations..."
-            className="min-h-[76px] w-full resize-none rounded-lg border-0 px-4 py-3 text-sm outline-none placeholder:text-slate-400"
+            className="min-h-[70px] w-full resize-none rounded-lg border-0 px-4 py-3 text-sm outline-none placeholder:text-slate-400"
           />
           <div className="border-t border-slate-100 px-4 py-2 text-right text-xs font-bold text-slate-400">0 / 300</div>
         </div>
       </section>
-    </Card>
+    </div>
   );
 }
 
-function RoleSummary() {
+function ReviewPublish() {
   return (
-    <Card>
-      <div className="flex items-center gap-3">
-        <SectionBadge number="4." />
-        <div>
-          <h2 className="text-xl font-black text-ink">AI Role Trajectory Summary <span className="text-sm font-medium text-muted">(Preview)</span></h2>
-          <p className="mt-1 text-sm font-medium text-[#405082]">How we will evaluate and match candidates for this role.</p>
-        </div>
-      </div>
+    <div>
+      <p className="text-sm font-medium text-[#405082]">Review the final role trajectory model before publishing it to candidate matching.</p>
 
-      <div className="mt-6 grid grid-cols-1 gap-7 xl:grid-cols-[1.05fr_1.4fr_1.15fr]">
-        <div className="grid grid-cols-[150px_1fr] items-center gap-7">
+      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5">
+        <div className="flex items-center gap-3">
+          <Sparkles className="text-primary" size={22} />
+          <div>
+            <h3 className="text-lg font-black text-ink">AI Role Trajectory Summary</h3>
+            <p className="mt-1 text-sm font-medium text-[#405082]">How we will evaluate and match candidates for this role.</p>
+          </div>
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[150px_1fr]">
           <DonutScore />
           <div className="space-y-3">
             {dimensions.map(([label, value, tone]) => (
-              <div key={label} className="grid grid-cols-[1fr_44px] items-center gap-3 text-sm">
+              <div key={label} className="grid grid-cols-[1fr_48px] items-center gap-3 text-sm">
                 <div className="flex items-center gap-2 font-semibold text-[#24366f]">
                   <span className={`h-3 w-3 rounded-full ${tone === 'primary' ? 'bg-primary' : tone === 'blue' ? 'bg-blue-500' : tone === 'orange' ? 'bg-orange-400' : 'bg-emerald-400'}`} />
                   {label}
@@ -332,11 +450,13 @@ function RoleSummary() {
             ))}
           </div>
         </div>
+      </div>
 
-        <div className="border-y border-slate-100 py-5 xl:border-x xl:border-y-0 xl:px-8 xl:py-0">
+      <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <div className="rounded-xl border border-slate-200 bg-white p-5">
           <h3 className="text-base font-black text-ink">What this means</h3>
           <p className="mt-3 text-sm font-medium leading-7 text-[#24366f]">
-            We will look for candidates who not only meet the technical requirements today, but also show learning momentum in AI application development and cloud technologies.
+            We will look for candidates who meet the technical requirements today and show learning momentum in AI application development and cloud technologies.
           </p>
           <div className="mt-5 inline-flex items-center gap-2 rounded-lg bg-emerald-50 px-4 py-3 text-sm font-black text-emerald-700">
             <CheckCircle2 size={17} />
@@ -344,8 +464,8 @@ function RoleSummary() {
           </div>
         </div>
 
-        <div>
-          <h3 className="text-base font-black text-ink">Examples of ideal candidate signals</h3>
+        <div className="rounded-xl border border-slate-200 bg-white p-5">
+          <h3 className="text-base font-black text-ink">Ideal candidate signals</h3>
           <ul className="mt-4 space-y-3">
             {idealSignals.map((signal) => (
               <li key={signal} className="flex items-start gap-3 text-sm font-semibold leading-6 text-[#24366f]">
@@ -358,7 +478,20 @@ function RoleSummary() {
           </ul>
         </div>
       </div>
-    </Card>
+
+      <div className="mt-6 rounded-xl border border-primary/15 bg-violetSoft/70 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div className="text-sm font-black text-primary">Ready to publish</div>
+            <p className="mt-1 text-sm font-medium text-[#405082]">This role will use current skill fit and trajectory fit in Smart Matching.</p>
+          </div>
+          <Button className="rounded-xl px-6 py-3">
+            Publish Role
+            <ArrowRight size={16} />
+          </Button>
+        </div>
+      </div>
+    </div>
   );
 }
 
