@@ -2,18 +2,20 @@ import { useEffect, useState } from 'react';
 import {
   ChevronDown,
   ChevronRight,
+  BriefcaseBusiness,
   Cloud,
   Code2,
   Cpu,
   Database,
   FileCode2,
+  Folder,
   Globe,
   GraduationCap,
-  Info,
   Lightbulb,
   MapPin,
   Brain,
   Radar as RadarIcon,
+  Clock,
   ShieldCheck,
   Target,
   Terminal,
@@ -28,13 +30,6 @@ import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
 import ProgressBar from '../../components/ProgressBar.jsx';
 import { skills, student } from '../../data/mockStudent.js';
-
-const profileStats = [
-  ['4', 'Projects'],
-  ['1', 'Internship'],
-  ['3', 'Certifications'],
-  ['6', 'Skills Tracked'],
-];
 
 const strengths = [
   {
@@ -69,7 +64,83 @@ const evidenceThumbs = [
   'bg-[linear-gradient(135deg,#450a0a,#1e1b4b_50%,#111827)]',
 ];
 
+const universalSkills = [
+  {
+    key: 'domain',
+    name: 'Domain Knowledge',
+    score: 74,
+    badge: 'Moderate',
+    summary: 'You connect academic foundations with applied AI, dashboard, and business analytics contexts across multiple evidence sources.',
+    evidence: [
+      { title: 'Smart Agriculture Dashboard (FYP)', impact: 'High', description: 'Applied domain understanding to IoT agriculture monitoring, data interpretation, and user workflow design.', tags: ['IoT', 'Agriculture', 'Analytics'] },
+      { title: 'MNC AI Analytics Internship', impact: 'Medium', description: 'Worked with business reporting needs and translated operational data into dashboard insights.', tags: ['Business Analytics', 'Reporting'] },
+    ],
+    missing: ['More industry-specific case studies', 'Clearer domain research notes', 'Stakeholder requirement evidence'],
+  },
+  {
+    key: 'analytical',
+    name: 'Analytical Thinking',
+    score: 78,
+    badge: 'Strong',
+    summary: 'Your projects show structured problem solving, data interpretation, and the ability to break complex systems into workable parts.',
+    evidence: [
+      { title: 'Algorithms Analysis', impact: 'High', description: 'Completed algorithm analysis with complexity reasoning and implementation comparisons.', tags: ['Algorithms', 'Complexity', 'C++'] },
+      { title: 'Power BI Internship Dashboard', impact: 'Medium', description: 'Built reporting views to compare trends, identify patterns, and summarize operational metrics.', tags: ['Power BI', 'Data Analysis'] },
+    ],
+    missing: ['More decision logs', 'Experiment comparison tables', 'Quantified project outcomes'],
+  },
+  {
+    key: 'digital',
+    name: 'Digital & Tool Skills',
+    score: 82,
+    badge: 'Strong',
+    summary: 'You demonstrate strong tool fluency across GitHub, Firebase, SQL, Power BI, FastAPI, and modern frontend development.',
+    evidence: [
+      { title: 'RAG Assistant (GitHub Project)', impact: 'High', description: 'Integrated LLM tooling, vector retrieval, APIs, and a responsive interface into one working application.', tags: ['GitHub', 'FastAPI', 'RAG'] },
+      { title: 'Smart Agriculture Dashboard (FYP)', impact: 'High', description: 'Used Firebase, React, charts, and real-time data flows to build a practical dashboard.', tags: ['React', 'Firebase', 'Charts'] },
+    ],
+    missing: ['More deployment evidence', 'Automated testing tools', 'CI/CD tool usage'],
+  },
+  {
+    key: 'workEvidence',
+    name: 'Project / Work Evidence',
+    score: 80,
+    badge: 'Strong',
+    summary: 'Your readiness is supported by visible projects, uploaded work, internship evidence, and public GitHub activity.',
+    evidence: [
+      { title: 'RAG Assistant (GitHub Project)', impact: 'High', description: 'Public project evidence shows implementation detail, code artifacts, and AI application direction.', tags: ['Project Evidence', 'GitHub'] },
+      { title: 'Jabil Internship Dashboard', impact: 'Medium', description: 'Internship work shows workplace exposure and dashboard delivery in a real organizational setting.', tags: ['Internship', 'Dashboard'] },
+    ],
+    missing: ['More project README detail', 'Screenshots or demo links', 'Supervisor or peer feedback'],
+  },
+  {
+    key: 'collaboration',
+    name: 'Communication & Collaboration',
+    score: 70,
+    badge: 'Moderate',
+    summary: 'Hackathon and internship signals show collaboration and presentation ability, with room for stronger leadership documentation.',
+    evidence: [
+      { title: 'Hackathon - Best Practices Award', impact: 'High', description: 'Collaborated in a team setting and presented AI innovation outcomes to judges.', tags: ['Teamwork', 'Presentation'] },
+      { title: 'Internship Collaboration Notes', impact: 'Medium', description: 'Worked with cross-functional stakeholders on dashboard requirements and reporting needs.', tags: ['Stakeholders', 'Communication'] },
+    ],
+    missing: ['Peer feedback', 'Meeting or presentation artifacts', 'Leadership examples'],
+  },
+  {
+    key: 'career',
+    name: 'Career Readiness',
+    score: 76,
+    badge: 'Strong',
+    summary: 'Your profile shows a clear AI application direction, improving evidence quality, and a strong match with internship-level technical roles.',
+    evidence: [
+      { title: 'Career Direction: AI Application Developer', impact: 'High', description: 'Your projects and growth trajectory align with applied AI, full-stack development, and analytics roles.', tags: ['Career Fit', 'AI Application'] },
+      { title: 'Opportunity Match Evidence', impact: 'Medium', description: 'Your current evidence supports strong matches for AI engineering and software internship opportunities.', tags: ['Match Score', 'Internship'] },
+    ],
+    missing: ['More interview preparation evidence', 'Cloud deployment proof', 'Updated portfolio case studies'],
+  },
+];
+
 export default function AdaptiveReadinessProfile() {
+  const [profileView, setProfileView] = useState('programme');
   const [selectedKey, setSelectedKey] = useState('fullstack');
   const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 768);
 
@@ -79,8 +150,9 @@ export default function AdaptiveReadinessProfile() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const selected = skills.find((skill) => skill.key === selectedKey);
-  const radarData = skills.map((skill) => {
+  const activeSkills = profileView === 'programme' ? skills : universalSkills;
+  const selected = activeSkills.find((skill) => skill.key === selectedKey) || activeSkills[0];
+  const radarData = activeSkills.map((skill) => {
     const shortNames = {
       programming: 'Programming',
       fullstack: 'Full-stack',
@@ -88,6 +160,12 @@ export default function AdaptiveReadinessProfile() {
       cloud: 'Cloud',
       software: 'Software Eng.',
       communication: 'Soft Skills',
+      domain: 'Domain',
+      analytical: 'Analytical',
+      digital: 'Digital Tools',
+      workEvidence: 'Evidence',
+      collaboration: 'Collaboration',
+      career: 'Career Ready',
     };
     return {
       subject: shortNames[skill.key] || skill.name,
@@ -103,7 +181,15 @@ export default function AdaptiveReadinessProfile() {
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_1.08fr] gap-7 items-start">
-        <RadarPanel radarData={radarData} selectedKey={selectedKey} setSelectedKey={setSelectedKey} isDesktop={isDesktop} />
+        <RadarPanel
+          radarData={radarData}
+          radarSkills={activeSkills}
+          profileView={profileView}
+          setProfileView={setProfileView}
+          selectedKey={selected.key}
+          setSelectedKey={setSelectedKey}
+          isDesktop={isDesktop}
+        />
         <EvidencePanel selected={selected} />
       </div>
     </div>
@@ -112,17 +198,20 @@ export default function AdaptiveReadinessProfile() {
 
 function CandidateSummary() {
   return (
-    <Card className="min-h-[330px]">
+    <Card className="min-h-[360px]">
       <div className="flex items-start justify-between gap-4">
-        <h2 className="flex items-center gap-2 text-xl font-black text-ink">
+        <h2 className="flex items-center gap-2 text-2xl font-black tracking-[-0.02em] text-[#400094]">
           <UsersRound size={20} className="text-primary" />
           Candidate Summary
         </h2>
-        <span className="text-sm font-semibold text-[#24366f]">Last updated: 30 May 2026, 2:30 PM</span>
+        <span className="flex items-center gap-2 text-sm font-black text-[#24366f]">
+          Last updated: 30 May 2026, 2:30 PM
+          <Clock size={15} className="text-primary" />
+        </span>
       </div>
 
-      <div className="mt-7 grid grid-cols-1 lg:grid-cols-[1fr_1.28fr] gap-7">
-        <div>
+      <div className="mt-7 grid grid-cols-1 gap-8 xl:grid-cols-[1fr_0.75fr_1.95fr]">
+        <div className="xl:border-r xl:border-slate-200 xl:pr-8">
           <div className="flex items-center gap-5">
             <Avatar src={student.avatar} name={student.name} size="xl" />
             <div>
@@ -144,14 +233,26 @@ function CandidateSummary() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <ReadinessMiniCard />
-          <MiniMetric icon={<ShieldCheck size={24} />} label="Profile Confidence" value="Medium-High" helper="85%" />
-          <MiniMetric icon={<Database size={24} />} label="Evidence Sources" value="5" helper="Active" />
+        <div className="space-y-6">
+          <SummaryInfo icon={Target} label="Target Role" value="AI Application Developer" />
+          <SummaryInfo icon={Clock} label="Availability" value="June 2026" />
+          <SummaryInfo icon={Cloud} label="Open to" value="Internship • Hybrid • Remote" />
+          <div className="pt-1 text-sm font-medium leading-6 text-[#24366f]">
+            <div className="font-black text-emerald-600">AI profile is actively updated</div>
+            from GitHub, LinkedIn, uploads, and internship evidence.
+          </div>
+        </div>
+
+        <div>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            <ReadinessMiniCard />
+            <MiniMetric icon={<ShieldCheck size={20} />} label="Profile Confidence" value="85%" helper="Medium-High" tone="orange" />
+            <MiniMetric icon={<Database size={20} />} label="Evidence Sources" value="5" helper="Active" tone="green" />
+          </div>
+          <TopStrengths />
         </div>
       </div>
 
-      <TopStrengths />
       <AboutProfile />
     </Card>
   );
@@ -159,73 +260,106 @@ function CandidateSummary() {
 
 function ReadinessMiniCard() {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-      <div className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-[conic-gradient(#5f33e1_0_72%,#eee8ff_72%_100%)]">
-        <div className="grid h-16 w-16 place-items-center rounded-full bg-white text-center">
-          <span className="text-2xl font-black text-ink">72%</span>
-        </div>
+    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="flex items-center gap-2 text-sm font-black text-ink">
+        <RadarIcon size={18} className="text-primary" />
+        Overall Readiness
       </div>
-      <div className="mt-3 text-center text-sm font-black text-ink">Overall Readiness</div>
-      <div className="mt-2 text-center text-sm font-black text-emerald-600">Good</div>
+      <div className="mt-5 flex flex-col items-center">
+        <div className="grid h-24 w-24 place-items-center rounded-full bg-[conic-gradient(#5f33e1_0_72%,#d8c8ff_72%_100%)]">
+          <div className="grid h-16 w-16 place-items-center rounded-full bg-white text-center">
+            <span className="text-2xl font-black text-ink">72%</span>
+          </div>
+        </div>
+        <div className="mt-3 text-base font-black text-emerald-600">Good</div>
+      </div>
     </div>
   );
 }
 
-function MiniMetric({ icon, label, value, helper }) {
+function MiniMetric({ icon, label, value, helper, tone = 'green' }) {
+  const helperClass = tone === 'orange' ? 'text-orange-500' : 'text-emerald-600';
+
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-      <div className="text-primary">{icon}</div>
-      <div className="mt-5 text-sm font-black text-ink">{value}</div>
-      <div className="mt-2 text-xs font-bold text-[#405082]">{label}</div>
-      <div className="mt-4 text-lg font-black text-emerald-600">{helper}</div>
+    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="flex items-center gap-2 text-sm font-black text-ink">
+        <span className="text-primary">{icon}</span>
+        {label}
+      </div>
+      <div className="mt-12 text-3xl font-black text-ink">{value}</div>
+      <div className={`mt-4 text-xl font-black ${helperClass}`}>{helper}</div>
+    </div>
+  );
+}
+
+function SummaryInfo({ icon: Icon, label, value }) {
+  return (
+    <div className="flex items-start gap-4">
+      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-slate-200 bg-white text-[#526795]">
+        <Icon size={16} />
+      </span>
+      <div>
+        <div className="text-base font-black text-ink">{label}</div>
+        <div className="mt-1 text-base font-medium text-[#24366f]">{value}</div>
+      </div>
     </div>
   );
 }
 
 function AboutProfile() {
   return (
-    <div className="mt-6 rounded-xl bg-violetSoft/70 p-4">
-      <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-[1fr_1.4fr]">
-        <div className="flex gap-3">
-          <Info size={18} className="mt-0.5 text-primary" />
-          <div>
-            <div className="font-black text-ink">About This Profile</div>
-            <p className="mt-1 text-sm leading-6 text-[#24366f]">This profile is built from academic records, 4 projects, 1 internship, and continuous activity.</p>
-          </div>
-        </div>
-        <div className="grid grid-cols-4 gap-3">
-          {profileStats.map(([value, label]) => (
-            <div key={label} className="rounded-lg bg-white/70 px-3 py-3 text-center">
-              <div className="text-xl font-black text-primary">{value}</div>
-              <div className="mt-1 text-xs font-bold text-ink">{label}</div>
-            </div>
-          ))}
-        </div>
+    <div className="mt-8 rounded-xl bg-violetSoft/70 px-7 py-5">
+      <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1fr_repeat(4,0.7fr)]">
+        <div className="text-lg font-black text-ink">Evidence Profile Built From</div>
+        <ProfileStat icon={Folder} value="4" label="Projects" />
+        <ProfileStat icon={BriefcaseBusiness} value="1" label="Internship" />
+        <ProfileStat icon={Trophy} value="3" label="Certifications" />
+        <ProfileStat icon={BarMiniIcon} value="6" label="Skills Tracked" />
       </div>
     </div>
   );
 }
 
-function ProfileViewTabs() {
+function ProfileStat({ icon: Icon, value, label }) {
   return (
-    <div className="grid grid-cols-3 gap-4">
-      <ProfileTab active icon={<GraduationCap size={17} />} label="Programme-Specific" />
-      <ProfileTab icon={<Globe size={17} />} label="Universal Readiness" />
-      <ProfileTab icon={<Target size={17} />} label="Target Role Fit" />
+    <div className="flex items-center justify-center gap-3">
+      <Icon size={30} className="text-primary" />
+      <div>
+        <div className="text-xl font-black text-primary">{value}</div>
+        <div className="text-sm font-black text-ink">{label}</div>
+      </div>
+    </div>
+  );
+}
+
+function ProfileViewTabs({ profileView, onChange }) {
+  return (
+    <div className="grid grid-cols-2 gap-4">
+      <ProfileTab
+        active={profileView === 'programme'}
+        icon={<GraduationCap size={17} />}
+        label="Programme-Specific"
+        onClick={() => onChange('programme')}
+      />
+      <ProfileTab
+        active={profileView === 'universal'}
+        icon={<Globe size={17} />}
+        label="Universal Readiness"
+        onClick={() => onChange('universal')}
+      />
     </div>
   );
 }
 
 function TopStrengths() {
   return (
-    <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5">
+    <div className="mt-6">
       <h3 className="flex items-center gap-2 text-xl font-black text-ink">
         <Trophy size={20} className="text-primary" />
         Top Strengths
       </h3>
-      <p className="mt-2 text-base font-medium text-[#24366f]">Leverage your strengths to stand out in your career journey.</p>
 
-      <div className="mt-7 grid grid-cols-1 gap-5 lg:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
         {strengths.map((item) => {
           const Icon = item.icon;
           const tone = {
@@ -235,19 +369,15 @@ function TopStrengths() {
           }[item.tone];
 
           return (
-            <div key={item.title} className="flex gap-4">
-              <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-lg ${tone}`}>
-                <Icon size={28} />
+            <div key={item.title} className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-lg ${tone}`}>
+                <Icon size={24} />
               </span>
-              <div>
-                <div className="grid grid-cols-[1fr_auto] items-start gap-3">
-                  <h4 className="font-black leading-snug text-ink">{item.title}</h4>
-                  <div className="text-right">
-                    <div className="text-lg font-black text-emerald-600">{item.score}%</div>
-                    <div className="text-xs font-black text-emerald-700">{item.label}</div>
-                  </div>
+              <div className="min-w-0 flex-1">
+                <div className="grid grid-cols-[1fr_auto] items-center gap-3">
+                  <h4 className="text-sm font-black leading-snug text-ink">{item.title.replace('Strong ', '')}</h4>
+                  <div className="text-lg font-black text-emerald-600">{item.score}%</div>
                 </div>
-                <p className="mt-3 text-sm leading-6 text-[#24366f]">{item.text}</p>
               </div>
             </div>
           );
@@ -257,21 +387,37 @@ function TopStrengths() {
   );
 }
 
-function ProfileTab({ active = false, icon, label }) {
+function BarMiniIcon({ size = 30, className = '' }) {
   return (
-    <button className={`flex h-14 items-center justify-center gap-2 rounded-lg border text-sm font-black transition ${active ? 'border-primary/20 bg-violetSoft text-primary shadow-sm' : 'border-slate-200 bg-white text-ink hover:border-primary/25 hover:text-primary'}`}>
+    <span className={`inline-flex items-end gap-1 ${className}`} style={{ width: size, height: size }}>
+      <span className="h-3 w-1.5 rounded bg-current" />
+      <span className="h-5 w-1.5 rounded bg-current" />
+      <span className="h-7 w-1.5 rounded bg-current" />
+    </span>
+  );
+}
+
+function ProfileTab({ active = false, icon, label, onClick }) {
+  return (
+    <button onClick={onClick} className={`flex h-14 items-center justify-center gap-2 rounded-lg border text-sm font-black transition ${active ? 'border-primary/20 bg-violetSoft text-primary shadow-sm' : 'border-slate-200 bg-white text-ink hover:border-primary/25 hover:text-primary'}`}>
       {icon}
       {label}
     </button>
   );
 }
 
-function RadarPanel({ radarData, selectedKey, setSelectedKey, isDesktop }) {
+function RadarPanel({ radarData, radarSkills, profileView, setProfileView, selectedKey, setSelectedKey, isDesktop }) {
+  function handleProfileViewChange(nextView) {
+    setProfileView(nextView);
+    const nextSkills = nextView === 'programme' ? skills : universalSkills;
+    setSelectedKey(nextView === 'programme' ? 'fullstack' : nextSkills[0].key);
+  }
+
   return (
     <Card className="min-h-[690px]">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="flex items-center gap-2 text-2xl font-black text-ink">
+          <h2 className="flex items-center gap-2 text-2xl font-black tracking-[-0.02em] text-[#400094]">
             <RadarIcon size={22} className="text-primary" />
             Ability Radar Chart
           </h2>
@@ -284,7 +430,7 @@ function RadarPanel({ radarData, selectedKey, setSelectedKey, isDesktop }) {
       </div>
 
       <div className="mt-5">
-        <ProfileViewTabs />
+        <ProfileViewTabs profileView={profileView} onChange={handleProfileViewChange} />
       </div>
 
       <div className="mt-8 h-[300px] sm:h-[400px] md:h-[520px] w-full relative">
@@ -314,7 +460,7 @@ function RadarPanel({ radarData, selectedKey, setSelectedKey, isDesktop }) {
                   );
                 }
 
-                const skill = skills[index];
+                const skill = radarSkills[index];
                 if (!skill) return null;
 
                 const active = selectedKey === skill.key;
@@ -325,6 +471,12 @@ function RadarPanel({ radarData, selectedKey, setSelectedKey, isDesktop }) {
                   cloud: ['Cloud & Deployment'],
                   software: ['Software', 'Engineering'],
                   communication: ['Communication &', 'Leadership'],
+                  domain: ['Domain', 'Knowledge'],
+                  analytical: ['Analytical', 'Thinking'],
+                  digital: ['Digital &', 'Tool Skills'],
+                  workEvidence: ['Project / Work', 'Evidence'],
+                  collaboration: ['Communication &', 'Collaboration'],
+                  career: ['Career', 'Readiness'],
                 };
                 const lines = labelLines[skill.key] || [skill.name];
                 const skillIcons = {
@@ -334,6 +486,12 @@ function RadarPanel({ radarData, selectedKey, setSelectedKey, isDesktop }) {
                   cloud: Cloud,
                   software: Cpu,
                   communication: UserRound,
+                  domain: GraduationCap,
+                  analytical: Brain,
+                  digital: Database,
+                  workEvidence: BriefcaseBusiness,
+                  collaboration: UsersRound,
+                  career: Target,
                 };
                 const IconComponent = skillIcons[skill.key] || Code2;
 
@@ -430,7 +588,7 @@ function RadarPanel({ radarData, selectedKey, setSelectedKey, isDesktop }) {
       </div>
 
       <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 md:hidden">
-        {skills.map((skill) => (
+        {radarSkills.map((skill) => (
           <SkillButton key={skill.key} skill={skill} active={selectedKey === skill.key} onClick={() => setSelectedKey(skill.key)} />
         ))}
       </div>
@@ -453,6 +611,12 @@ function SkillButton({ skill, active, onClick }) {
     cloud: Cloud,
     software: Cpu,
     communication: UserRound,
+    domain: GraduationCap,
+    analytical: Brain,
+    digital: Database,
+    workEvidence: BriefcaseBusiness,
+    collaboration: UsersRound,
+    career: Target,
   };
   const IconComponent = skillIcons[skill.key] || Code2;
 

@@ -123,7 +123,7 @@ export default function EvidenceHub() {
     <div className="-m-4 min-h-[calc(100vh-6rem)] space-y-7 bg-[#dbdaef] p-4 sm:-m-6 sm:p-6 lg:-m-8 lg:p-8">
       <ProcessingOverview />
 
-      <div className="grid grid-cols-1 xl:grid-cols-[1.5fr_0.85fr] gap-7">
+      <div className="grid grid-cols-1 gap-7 xl:grid-cols-[minmax(0,1.45fr)_minmax(400px,0.72fr)] 2xl:grid-cols-[minmax(0,1.55fr)_minmax(430px,0.72fr)]">
         <Card>
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -143,7 +143,7 @@ export default function EvidenceHub() {
             </div>
           </div>
           <div className="mt-5 overflow-x-auto">
-            <table className="w-full min-w-[960px] border-collapse text-left">
+            <table className="w-full min-w-[860px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-slate-100 text-xs font-black text-muted">
                   <th className="pb-3">Evidence</th>
@@ -172,13 +172,13 @@ export default function EvidenceHub() {
             <button className="text-sm font-black text-primary">View all skills</button>
           </div>
           <div className="mt-6 space-y-5">
-            <div className="grid grid-cols-[minmax(170px,1fr)_minmax(150px,180px)_66px] items-center gap-3 text-xs font-black uppercase tracking-wide text-muted">
+            <div className="grid grid-cols-[minmax(150px,1fr)_minmax(135px,160px)_54px] items-center gap-2 text-xs font-black uppercase tracking-wide text-muted">
               <div>Skill</div>
               <div>Readiness</div>
               <div className="text-center">Evidence</div>
             </div>
             {extractedSkills.map(([skill, value, level, impact, evidence]) => (
-              <div key={skill} className="grid grid-cols-[minmax(170px,1fr)_minmax(150px,180px)_66px] items-center gap-3 text-sm">
+              <div key={skill} className="grid grid-cols-[minmax(150px,1fr)_minmax(135px,160px)_54px] items-center gap-2 text-sm">
                 <div className="font-black text-ink">{skill}</div>
                 <div>
                   <div className="mb-1 text-xs font-semibold text-[#405082]">{level} ({value}%)</div>
@@ -253,7 +253,7 @@ function ProcessingOverview() {
         </button>
       </div>
 
-      <div className="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <div className="mt-6 overflow-visible rounded-xl border border-slate-200 bg-white">
         {processingSources.map((source, index) => (
           <ProcessingSourceRow key={source.name} source={source} isLast={index === processingSources.length - 1} />
         ))}
@@ -298,7 +298,7 @@ function ProcessingSourceRow({ source, isLast }) {
         </button>
       </div>
 
-      <div className="group relative flex min-w-0 items-center overflow-hidden px-1 py-3">
+      <div className="group relative flex min-w-0 items-center overflow-visible px-1 py-3">
         <div className="w-full">
           <div className="relative mx-2 grid grid-cols-4 items-start gap-0">
             <div className="absolute left-[12.5%] right-[12.5%] top-[17px] h-1 rounded-full bg-slate-200" />
@@ -405,18 +405,20 @@ function EvidenceRow({ item }) {
   const typeTone = { Project: 'green', Achievement: 'orange', Post: 'blue', Document: 'purple' }[type] || 'gray';
   return (
     <tr className="border-b border-slate-100 last:border-0">
-      <td className="py-4 pr-5">
-        <div className="flex items-start gap-3">
-          <SourceIcon size={25} className={source === 'Upload' ? 'text-rose-500' : source === 'LinkedIn' ? 'text-blue-600' : 'text-ink'} />
+      <td className="py-4 pr-4">
+        <div className="grid grid-cols-[34px_minmax(0,1fr)] items-center gap-3">
+          <span className="flex justify-center">
+            <SourceIcon size={25} className={source === 'Upload' ? 'text-rose-500' : source === 'LinkedIn' ? 'text-blue-600' : 'text-ink'} />
+          </span>
           <div>
             <div className="font-black text-ink">{title}</div>
-            <p className="mt-1 max-w-[360px] text-xs font-medium leading-5 text-[#405082]">{desc}</p>
+            <p className="mt-1 max-w-[300px] text-xs font-medium leading-5 text-[#405082]">{desc}</p>
           </div>
         </div>
       </td>
-      <td className="py-4 pr-5">
+      <td className="py-4 pr-4">
         <div className="font-black text-ink">{source}</div>
-        <div className="mt-1 text-xs font-medium text-muted">{sourceDetail}</div>
+        <div className="mt-1 max-w-[150px] truncate text-xs font-medium text-muted">{sourceDetail}</div>
       </td>
       <td className="py-4 pr-5"><Badge tone={typeTone}>{type}</Badge></td>
       <td className="whitespace-pre-line py-4 pr-5 text-sm font-medium text-[#405082]">{added}</td>
