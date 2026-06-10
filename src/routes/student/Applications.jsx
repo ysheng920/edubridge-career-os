@@ -277,7 +277,7 @@ function ApplicationCard({ application, active, onClick }) {
 
 function ApplicationDetail({ application }) {
   return (
-    <Card className="overflow-hidden p-0 xl:fixed xl:right-8 xl:top-28 xl:z-20 xl:max-h-[calc(100vh-8.5rem)] xl:w-[560px] xl:overflow-y-auto border-primary/35">
+    <Card className="overflow-hidden p-0 xl:fixed xl:right-24 xl:top-28 xl:z-20 xl:max-h-[calc(100vh-8.5rem)] xl:w-[560px] xl:overflow-y-auto border-primary/35 2xl:right-40">
       <div className="p-6">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-5">

@@ -209,7 +209,7 @@ function OpportunityCard({ opportunity, active, onClick }) {
 
 function OpportunityDetail({ opportunity }) {
   return (
-    <Card className="xl:fixed xl:right-8 xl:top-28 xl:z-20 xl:max-h-[calc(100vh-8.5rem)] xl:w-[560px] xl:overflow-y-auto border-primary/35">
+    <Card className="xl:fixed xl:right-24 xl:top-28 xl:z-20 xl:max-h-[calc(100vh-8.5rem)] xl:w-[560px] xl:overflow-y-auto border-primary/35 2xl:right-40">
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-4">
           <LogoBox logo={opportunity.logo} small />
