@@ -112,9 +112,7 @@ export default function StudentLayout() {
     </>
   );
   const applicationsActions = <></>;
-  const routeActions = currentPath === '/student/skill-gaps-plan'
-    ? skillGapsActions
-    : currentPath === '/student/readiness-profile'
+  const routeActions = currentPath === '/student/readiness-profile'
       ? careerProfileActions
       : currentPath === '/student/evidence-hub'
         ? evidenceHubActions
