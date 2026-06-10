@@ -284,8 +284,8 @@ function ApplicationCard({ application, active, onClick }) {
         <LogoBox logo={application.logo} />
         
         <div className="min-w-0">
-          <div className="flex items-center gap-3">
-            <h3 className="text-xl font-black text-ink truncate">{application.company}</h3>
+          <div className="flex items-center gap-3 whitespace-nowrap">
+            <h3 className="text-xl font-black text-ink whitespace-nowrap">{application.company}</h3>
             <Badge tone={application.statusTone} className="shrink-0">{application.status}</Badge>
           </div>
           
