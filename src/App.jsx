@@ -6,7 +6,6 @@ import AdaptiveReadinessProfile from './routes/student/AdaptiveReadinessProfile.
 import Applications from './routes/student/Applications.jsx';
 import EvidenceHub from './routes/student/EvidenceHub.jsx';
 import GrowthTrajectory from './routes/student/GrowthTrajectory.jsx';
-import GrowthTrajectoryOld from './routes/student/GrowthTrajectoryOld.jsx';
 import Opportunities from './routes/student/Opportunities.jsx';
 import SkillGapsPlan from './routes/student/SkillGapsPlan.jsx';
 import Analytics from './routes/employer/Analytics.jsx';
@@ -38,7 +37,6 @@ export default function App() {
         <Route path="readiness-profile" element={<AdaptiveReadinessProfile />} />
         <Route path="evidence-hub" element={<EvidenceHub />} />
         <Route path="growth-trajectory" element={<GrowthTrajectory />} />
-        <Route path="growth-trajectory-old" element={<GrowthTrajectoryOld />} />
         <Route path="skill-gaps-plan" element={<SkillGapsPlan />} />
         <Route path="opportunities" element={<Opportunities />} />
         <Route path="applications" element={<Applications />} />

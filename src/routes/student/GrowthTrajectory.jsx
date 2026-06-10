@@ -279,33 +279,6 @@ export default function GrowthTrajectory() {
               </div>
             </Card>
           </div>
-
-          <Card className="bg-violetSoft/60">
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_1fr]">
-              <div className="flex gap-4">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-primary">
-                  <Sparkles size={24} />
-                </span>
-                <div>
-                  <h3 className="text-base font-black text-ink">Your Growth Insight</h3>
-                  <p className="mt-2 text-sm font-medium leading-6 text-[#405082]">You've shown strong hands-on ability and a clear interest in AI application development. Keep building real-world projects and deepen your deployment and evaluation skills.</p>
-                </div>
-              </div>
-              <div className="flex gap-4 border-t border-primary/10 pt-5 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-primary">
-                  <Rocket size={24} />
-                </span>
-                <div>
-                  <h3 className="text-base font-black text-ink">Keep Momentum</h3>
-                  <ul className="mt-2 space-y-1 text-sm font-medium text-[#405082]">
-                    <li>- Build and deploy 1-2 AI projects</li>
-                    <li>- Learn model evaluation techniques</li>
-                    <li>- Strengthen cloud & DevOps basics</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </Card>
         </div>
 
         <SelectedMilestonePanel milestone={selected} />
