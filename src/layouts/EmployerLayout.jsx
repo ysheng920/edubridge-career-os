@@ -123,7 +123,7 @@ export default function EmployerLayout() {
           actions={actions}
           notificationCount={isJobsPage || isSmartMatchingPage ? 3 : 2}
         />
-        <div className="p-4 sm:p-6 lg:p-8">
+        <div className="px-4 py-4 sm:px-6 sm:py-6 lg:px-24 lg:py-8 2xl:px-40">
           {headerMessage ? (
             <div className="mb-4 rounded-2xl border border-primary/15 bg-violetSoft px-4 py-3 text-sm font-medium text-primary">
               {headerMessage}
