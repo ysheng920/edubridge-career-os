@@ -269,6 +269,10 @@ function ApplicationCard({ application, active, onClick }) {
   const labelText = isOutcome ? 'Outcome' : 'Next Step';
   const detailText = isOutcome ? application.outcome : application.nextTitle;
 
+  const nextStepBg = isOutcome 
+    ? 'bg-rose-50/50 border-rose-100/80 text-rose-700' 
+    : 'bg-violetSoft/40 border-primary/10 text-primary';
+
   return (
     <button
       onClick={onClick}
@@ -276,7 +280,7 @@ function ApplicationCard({ application, active, onClick }) {
     >
       {active ? <span className="absolute -left-1 top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-primary" /> : null}
       
-      <div className="grid grid-cols-[80px_1fr_140px] gap-5 items-start">
+      <div className="grid grid-cols-[80px_1fr_220px_140px] gap-6 items-center">
         <LogoBox logo={application.logo} />
         
         <div className="min-w-0">
@@ -291,12 +295,20 @@ function ApplicationCard({ application, active, onClick }) {
             <span className="flex items-center gap-1.5"><CalendarDays size={14} />Applied: {application.applied}</span>
             <span className="flex items-center gap-1.5"><Clock3 size={14} />Updated: {application.updated}</span>
           </div>
+        </div>
 
-          <div className="mt-4 flex items-center gap-2 text-xs font-semibold">
-            <span className={`rounded px-2 py-1 font-black ${nextTone}`}>{labelText}</span>
-            <span className="font-black text-ink">{detailText}</span>
-            {!isOutcome && application.nextMeta && application.nextMeta !== '-' && (
-              <span className="text-slate-400">({application.nextMeta})</span>
+        <div className="flex justify-start">
+          <div className={`rounded-xl border p-4 ${nextStepBg} w-full max-w-[210px]`}>
+            <div className={`text-[10px] font-black uppercase tracking-wider ${isOutcome ? 'text-rose-500' : 'text-primary'}`}>
+              {labelText}
+            </div>
+            <div className="mt-1.5 text-sm font-black text-ink leading-tight">
+              {detailText}
+            </div>
+            {application.nextMeta && application.nextMeta !== '-' && (
+              <div className="mt-1 text-xs font-semibold text-[#405082]">
+                {application.nextMeta}
+              </div>
             )}
           </div>
         </div>
