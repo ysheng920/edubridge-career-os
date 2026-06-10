@@ -192,30 +192,6 @@ export default function GrowthTrajectory() {
     <div className="space-y-7">
       <div className="grid grid-cols-1 gap-7 xl:grid-cols-[minmax(0,1fr)_390px]">
         <div className="space-y-7">
-          <Card>
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <h2 className="flex items-center gap-3 text-xl font-black text-ink">
-                <Sparkles size={20} className="text-primary" />
-                AI Trajectory Summary
-              </h2>
-              <div className="flex items-center gap-2 text-sm font-black text-[#405082]">
-                Last updated: 30 May 2026, 2:30 PM
-                <RefreshCw size={15} className="text-primary" />
-              </div>
-            </div>
-
-            <div className="mt-5 rounded-xl border border-slate-200 bg-white p-6">
-              <p className="text-xl font-black text-ink">
-                You are transitioning from <span className="text-primary">Full-stack Developer</span> toward <span className="text-primary">AI Application Developer</span>.
-              </p>
-              <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
-                <SummarySignal icon={LineChart} label="Trajectory Strength" value="Strong" text="Your growth shows consistent progress and clear direction." tone="purple" />
-                <SummarySignal icon={Target} label="Direction Clarity" value="High" text="AI is confident about your current career direction." tone="green" />
-                <SummarySignal icon={Rocket} label="Next Focus Area" value="AI Model Evaluation Cloud Deployment" text="Strengthen these areas to accelerate your career growth." tone="purple" />
-              </div>
-            </div>
-          </Card>
-
           <Card className="overflow-hidden" padded={false}>
             <div className="flex flex-col gap-4 border-b border-slate-100 p-6 lg:flex-row lg:items-center lg:justify-between">
               <div>
@@ -244,6 +220,30 @@ export default function GrowthTrajectory() {
                     />
                   ))}
                 </div>
+              </div>
+            </div>
+          </Card>
+
+          <Card>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h2 className="flex items-center gap-3 text-xl font-black text-ink">
+                <Sparkles size={20} className="text-primary" />
+                AI Trajectory Summary
+              </h2>
+              <div className="flex items-center gap-2 text-sm font-black text-[#405082]">
+                Last updated: 30 May 2026, 2:30 PM
+                <RefreshCw size={15} className="text-primary" />
+              </div>
+            </div>
+
+            <div className="mt-5 rounded-xl border border-slate-200 bg-white p-6">
+              <p className="text-xl font-black text-ink">
+                You are transitioning from <span className="text-primary">Full-stack Developer</span> toward <span className="text-primary">AI Application Developer</span>.
+              </p>
+              <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
+                <SummarySignal icon={LineChart} label="Trajectory Strength" value="Strong" text="Your growth shows consistent progress and clear direction." tone="purple" />
+                <SummarySignal icon={Target} label="Direction Clarity" value="High" text="AI is confident about your current career direction." tone="green" />
+                <SummarySignal icon={Rocket} label="Next Focus Area" value="AI Model Evaluation Cloud Deployment" text="Strengthen these areas to accelerate your career growth." tone="purple" />
               </div>
             </div>
           </Card>
