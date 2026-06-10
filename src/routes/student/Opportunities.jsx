@@ -6,8 +6,11 @@ import {
   ChevronDown,
   CheckCircle2,
   Filter,
+  LayoutGrid,
   MapPin,
   MoreHorizontal,
+  Send,
+  Sparkles,
   Star,
   X,
 } from 'lucide-react';
@@ -111,34 +114,84 @@ const relevantEvidence = [
 export default function Opportunities() {
   const [selectedId, setSelectedId] = useState(1);
   const selected = opportunities.find((item) => item.id === selectedId);
+  const [activeTab, setActiveTab] = useState(0);
+
+  const tabs = [
+    { name: 'Recommended for You', icon: Sparkles },
+    { name: 'Saved (5)', icon: Bookmark },
+    { name: 'Applied (2)', icon: Send },
+    { name: 'All Opportunities', icon: LayoutGrid },
+  ];
 
   return (
     <div className="grid grid-cols-1 gap-7 xl:grid-cols-[1fr_560px]">
       <div className="space-y-6">
-        <Card>
-          <div className="flex flex-wrap gap-3">
-            {['Recommended for You', 'Saved (5)', 'Applied (2)', 'All Opportunities'].map((tab, index) => (
-              <button key={tab} className={`rounded-lg border px-5 py-3 text-sm font-black ${index === 0 ? 'border-primary/20 bg-violetSoft text-primary' : 'border-slate-200 bg-white text-[#405082]'}`}>{tab}</button>
-            ))}
-          </div>
-          <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-[repeat(5,1fr)_150px]">
-            {[
-              ['Role Type', 'All'],
-              ['Location', 'All'],
-              ['Employment Type', 'Internship'],
-              ['Experience Level', 'All'],
-              ['Industry', 'All'],
-            ].map(([label, value]) => <FilterSelect key={label} label={label} value={value} />)}
-            <Button variant="outline" className="h-14 self-end py-0"><Filter size={16} />More Filters</Button>
+        <Card padded={false} className="border-slate-200/60 overflow-hidden">
+          <div className="flex border-b border-slate-100 bg-white px-6">
+            {tabs.map((tab, index) => {
+              const isActive = index === activeTab;
+              return (
+                <button
+                  key={tab.name}
+                  onClick={() => setActiveTab(index)}
+                  className={`flex items-center gap-2.5 px-6 py-5 text-sm font-black transition relative ${isActive ? 'text-primary' : 'text-slate-500 hover:text-ink'}`}
+                >
+                  <tab.icon size={17} className={isActive ? 'text-primary' : 'text-slate-400'} />
+                  {tab.name}
+                  {isActive ? (
+                    <span className="absolute bottom-0 left-4 right-4 h-[3px] rounded-t-full bg-primary" />
+                  ) : null}
+                </button>
+              );
+            })}
           </div>
         </Card>
 
-        <div className="flex items-center justify-between gap-4 text-sm font-medium text-[#405082]">
-          <span>Showing 8 recommended opportunities sorted by best match</span>
-          <div className="flex items-center gap-2">
-            <span>Sort by:</span>
-            <FilterSelect label="" value="Best Match" compact />
-          </div>
+        {activeTab === 0 && (
+          <Card className="border-slate-200/60">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-4">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-violetSoft text-primary">
+                  <Sparkles size={22} />
+                </span>
+                <div>
+                  <h3 className="text-base font-black text-ink">AI found 8 strong opportunities for you</h3>
+                  <p className="mt-1 text-xs font-semibold text-slate-500 leading-normal">
+                    Based on your LLM/RAG project, full-stack experience, cloud basics, and internship evidence.
+                  </p>
+                </div>
+              </div>
+              <div className="flex shrink-0 items-center gap-2 sm:ml-auto">
+                <span className="text-xs font-bold text-slate-400">Sort:</span>
+                <button className="flex items-center justify-between gap-3 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-black text-ink shadow-sm hover:border-slate-300">
+                  Best Match
+                  <ChevronDown size={14} className="text-[#405082]" />
+                </button>
+              </div>
+            </div>
+          </Card>
+        )}
+
+        <div className="flex flex-wrap items-center gap-3">
+          <button className="flex items-center gap-2 rounded-full border border-slate-200/80 bg-white px-5 py-3 text-sm font-black text-ink shadow-sm hover:bg-slate-50">
+            <MapPin size={16} className="text-slate-400" />
+            Location: All
+            <ChevronDown size={15} className="ml-1 text-slate-400" />
+          </button>
+          <button className="flex items-center gap-2 rounded-full border border-slate-200/80 bg-white px-5 py-3 text-sm font-black text-ink shadow-sm hover:bg-slate-50">
+            <BriefcaseBusiness size={16} className="text-slate-400" />
+            Type: Internship
+            <ChevronDown size={15} className="ml-1 text-slate-400" />
+          </button>
+          <button className="flex items-center gap-2 rounded-full border border-slate-200/80 bg-white px-5 py-3 text-sm font-black text-ink shadow-sm hover:bg-slate-50">
+            <Filter size={16} className="text-slate-400" />
+            More Filters
+            <ChevronDown size={15} className="ml-1 text-slate-400" />
+          </button>
+        </div>
+
+        <div className="text-sm font-semibold text-slate-500">
+          Showing 8 recommended opportunities
         </div>
 
         <div className="space-y-4">
