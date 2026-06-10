@@ -129,7 +129,7 @@ export default function EvidenceHub() {
             <div>
               <h2 className="text-2xl font-black tracking-[-0.02em] text-[#400094]">All Evidence Items (28)</h2>
               <div className="mt-4 flex max-w-full gap-2 overflow-x-auto pb-2 custom-scroll">
-                {['All', 'Projects', 'Assignments', 'Posts', 'Achievements', 'Certificates', 'Internships'].map((tab, index) => (
+                {['All', 'Projects', 'Assignments', 'Posts', 'Achievements', 'Internships'].map((tab, index) => (
                   <button key={tab} className={`shrink-0 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-bold ${index === 0 ? 'bg-violetSoft text-primary' : 'bg-slate-100 text-[#405082]'}`}>{tab}</button>
                 ))}
               </div>

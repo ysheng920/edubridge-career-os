@@ -20,6 +20,7 @@ import {
   Target,
   TrendingUp,
   X,
+  ArrowUpDown,
 } from 'lucide-react';
 import Badge from '../../components/Badge.jsx';
 import Button from '../../components/Button.jsx';
@@ -138,6 +139,12 @@ const prepItems = [
 export default function Applications() {
   const [selectedId, setSelectedId] = useState(1);
   const selected = applications.find((application) => application.id === selectedId);
+  const [activeTab, setActiveTab] = useState(0);
+
+  const appTabs = [
+    { name: 'My Applications (6)', icon: BriefcaseBusiness },
+    { name: 'Inbound Invitations (3)', icon: Send, badge: true },
+  ];
 
   return (
     <div className="grid grid-cols-1 gap-7 xl:grid-cols-[1fr_560px]">
@@ -148,24 +155,54 @@ export default function Applications() {
           ))}
         </div>
 
-        <div className="grid gap-3 xl:grid-cols-[360px_150px_minmax(280px,320px)] xl:items-start">
-          <button className="flex h-14 w-full items-center gap-3 rounded-t-xl border border-primary/30 bg-violetSoft px-6 text-base font-black text-primary shadow-sm">
-            <BriefcaseBusiness size={18} />
-            My Applications (6)
-          </button>
-          <FilterButton label="All Status" />
-          <label className="flex h-12 w-full items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 text-muted shadow-sm">
-            <Search size={17} />
-            <input className="w-full bg-transparent text-sm font-medium outline-none" placeholder="Search company or role..." />
-          </label>
-          <button className="relative flex h-14 w-full items-center gap-3 rounded-lg border border-slate-200 bg-white px-6 text-base font-black text-[#405082] shadow-sm">
-            <BellRing size={18} />
-            Inbound Matches / Invitations (3)
-            <span className="absolute right-3 top-3 h-2 w-2 rounded-full bg-rose-500" />
-          </button>
-          <div className="xl:col-span-2">
-            <FilterButton label="Sort: Latest Update" wide />
+        <div className="space-y-3">
+          <Card padded={false} className="border-slate-200/60 overflow-hidden">
+            <div className="flex border-b border-slate-100 bg-white px-6">
+              {appTabs.map((tab, index) => {
+                const isActive = index === activeTab;
+                return (
+                  <button
+                    key={tab.name}
+                    onClick={() => setActiveTab(index)}
+                    className={`flex items-center gap-2.5 px-6 py-5 text-sm font-black transition relative ${isActive ? 'text-primary' : 'text-slate-500 hover:text-ink'}`}
+                  >
+                    <tab.icon size={17} className={isActive ? 'text-primary' : 'text-slate-400'} />
+                    {tab.name}
+                    {tab.badge && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-rose-500 shrink-0" style={{ transform: 'translateY(-4px)' }} />
+                    )}
+                    {isActive ? (
+                      <span className="absolute bottom-0 left-4 right-4 h-[3px] rounded-t-full bg-primary" />
+                    ) : null}
+                  </button>
+                );
+              })}
+            </div>
+          </Card>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-2.5 rounded-full border border-slate-200/80 bg-white px-5 py-2.5 text-sm font-semibold text-ink shadow-sm w-full md:w-80">
+              <Search size={16} className="text-slate-400" />
+              <input 
+                className="w-full bg-transparent text-sm font-semibold outline-none text-ink placeholder-slate-400" 
+                placeholder="Search company or role..." 
+              />
+            </div>
+            <button className="flex items-center gap-2 rounded-full border border-slate-200/80 bg-white px-5 py-3 text-sm font-black text-ink shadow-sm hover:bg-slate-50">
+              <CheckCircle2 size={16} className="text-slate-400" />
+              All Status
+              <ChevronDown size={15} className="ml-1 text-slate-400" />
+            </button>
+            <button className="flex items-center gap-2 rounded-full border border-slate-200/80 bg-white px-5 py-3 text-sm font-black text-ink shadow-sm hover:bg-slate-50">
+              <ArrowUpDown size={16} className="text-slate-400" />
+              Latest Update
+              <ChevronDown size={15} className="ml-1 text-slate-400" />
+            </button>
           </div>
+        </div>
+
+        <div className="text-sm font-semibold text-slate-500">
+          {activeTab === 0 ? 'Showing 6 active applications' : 'Showing 3 inbound invitations'}
         </div>
 
         <div className="space-y-4">
@@ -224,17 +261,13 @@ function StatTile({ label, value, meta, icon, tone }) {
   );
 }
 
-function FilterButton({ label, wide = false }) {
-  return (
-    <button className={`flex h-12 items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 text-sm font-black text-ink shadow-sm ${wide ? 'min-w-44' : 'min-w-36'}`}>
-      {label}
-      <ChevronDown size={16} className="text-[#405082]" />
-    </button>
-  );
-}
+
 
 function ApplicationCard({ application, active, onClick }) {
-  const nextTone = application.id === 3 ? 'bg-orange-50' : 'bg-violetSoft/60';
+  const isOutcome = !!application.outcome;
+  const nextTone = isOutcome ? 'bg-rose-50 text-rose-600' : 'bg-violetSoft text-primary';
+  const labelText = isOutcome ? 'Outcome' : 'Next Step';
+  const detailText = isOutcome ? application.outcome : application.nextTitle;
 
   return (
     <button
@@ -242,34 +275,42 @@ function ApplicationCard({ application, active, onClick }) {
       className={`relative block w-full rounded-xl border bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 ${active ? 'border-primary ring-1 ring-primary/25' : 'border-slate-200'}`}
     >
       {active ? <span className="absolute -left-1 top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-primary" /> : null}
-      <div className="grid grid-cols-1 gap-5 2xl:grid-cols-[72px_1fr_120px_220px_120px_24px] 2xl:items-center">
+      
+      <div className="grid grid-cols-[80px_1fr_140px] gap-5 items-start">
         <LogoBox logo={application.logo} />
+        
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-3">
-            <h3 className="text-lg font-black text-ink">{application.company}</h3>
+            <h3 className="text-xl font-black text-ink">{application.company}</h3>
             <Badge tone={application.statusTone}>{application.status}</Badge>
           </div>
-          <div className="mt-2 text-sm font-black text-ink">{application.role}</div>
-          <div className="mt-5 flex flex-wrap gap-6 text-xs font-semibold text-[#526795]">
-            <span className="flex items-center gap-2"><CalendarDays size={14} />Applied: {application.applied}</span>
-            <span className="flex items-center gap-2"><Clock3 size={14} />Updated: {application.updated}</span>
+          
+          <div className="mt-2 text-base font-black text-ink">{application.role}</div>
+          
+          <div className="mt-4 flex flex-wrap gap-5 text-sm font-semibold text-[#405082]">
+            <span className="flex items-center gap-1.5"><CalendarDays size={14} />Applied: {application.applied}</span>
+            <span className="flex items-center gap-1.5"><Clock3 size={14} />Updated: {application.updated}</span>
+          </div>
+
+          <div className="mt-4 flex items-center gap-2 text-xs font-semibold">
+            <span className={`rounded px-2 py-1 font-black ${nextTone}`}>{labelText}</span>
+            <span className="font-black text-ink">{detailText}</span>
+            {!isOutcome && application.nextMeta && application.nextMeta !== '-' && (
+              <span className="text-slate-400">({application.nextMeta})</span>
+            )}
           </div>
         </div>
-        <div>
-          <div className="text-2xl font-black text-emerald-600">{application.score}%</div>
-          <div className="mt-1 text-xs font-medium text-[#405082]">Match Score</div>
+
+        <div className="text-right">
+          <div className="text-sm font-medium text-[#405082]">Match Score</div>
+          <div className="mt-1 text-2xl font-black text-emerald-600">{application.score}%</div>
           <StarRating score={application.score} />
-        </div>
-        <div className={`rounded-lg p-4 ${nextTone}`}>
-          <div className="flex items-center gap-2 text-xs font-black text-primary">
-            <NotebookPen size={14} />
-            {application.outcome ? 'Outcome' : 'Next Step'}
+          
+          <div className="mt-6 flex items-center justify-end gap-1 text-sm font-black text-primary">
+            View Details
+            <ChevronRight size={16} />
           </div>
-          <div className="mt-2 text-sm font-black text-ink">{application.outcome || application.nextTitle}</div>
-          {application.nextMeta ? <div className="mt-1 text-xs font-bold text-[#24366f]">{application.nextMeta}</div> : null}
         </div>
-        <Button variant="outline" className="h-12 px-5 py-0">View Details</Button>
-        <MoreVertical size={20} className="text-[#405082]" />
       </div>
     </button>
   );
@@ -383,7 +424,7 @@ function PrepItem({ item }) {
 function StarRating({ score }) {
   const fullStars = score >= 80 ? 4 : score >= 70 ? 3 : 2;
   return (
-    <div className="mt-3 flex gap-1">
+    <div className="mt-3 flex justify-end gap-1">
       {[0, 1, 2, 3, 4].map((star) => (
         <Star key={star} size={14} className={star < fullStars ? 'fill-emerald-500 text-emerald-500' : 'fill-slate-200 text-slate-200'} />
       ))}
@@ -394,7 +435,7 @@ function StarRating({ score }) {
 function LogoBox({ logo }) {
   if (logo === 'microsoft') {
     return (
-      <div className="grid h-16 w-16 shrink-0 grid-cols-2 gap-1 rounded-lg border border-slate-200 bg-white p-3 shadow-sm">
+      <div className="grid h-20 w-20 shrink-0 grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
         <span className="bg-orange-500" />
         <span className="bg-green-500" />
         <span className="bg-blue-500" />
@@ -418,7 +459,7 @@ function LogoBox({ logo }) {
   };
 
   return (
-    <div className={`grid h-16 w-16 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white p-2 text-center font-black shadow-sm ${styles[logo] || ''}`}>
+    <div className={`grid h-20 w-20 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white p-2 text-center font-black shadow-sm ${styles[logo] || ''}`}>
       {labels[logo] || logo}
     </div>
   );
