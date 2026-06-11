@@ -76,7 +76,7 @@ function RoleMatchCard({ summary }) {
             </span>
             <ChevronDown size={18} className="text-white/85" />
           </button>
-          <p className="mt-4 text-sm font-medium text-[#405082]">{summary.company} â€¢ {summary.type} â€¢ {summary.location} / Remote</p>
+          <p className="mt-4 text-sm font-medium text-[#405082]">{summary.company} &bull; {summary.type} &bull; {summary.location} / Remote</p>
           <Link to="/employer/jobs" className="mt-6 inline-flex items-center gap-2 text-sm font-black text-primary">
             View Role Details
             <ChevronRight size={15} />
@@ -100,7 +100,7 @@ function RoleMatchCard({ summary }) {
             <div className="text-xs font-bold text-[#405082]">Matching Strategy</div>
             <p className="mt-2 text-sm font-medium text-[#405082]">
               Current Skill Fit <span className="font-black text-primary">60%</span>
-              <span className="mx-2">â€¢</span>
+              <span className="mx-2">&bull;</span>
               Trajectory Fit <span className="font-black text-primary">40%</span>
             </p>
           </div>
@@ -165,24 +165,30 @@ function SelectBox({ label, value }) {
 
 function CandidateCard({ candidate, selected, onSelect, onOpen, onShortlist, application }) {
   return (
-    <div className={`rounded-xl border bg-white px-4 py-3.5 shadow-sm transition ${selected ? 'border-primary ring-1 ring-primary/25' : 'border-slate-200'}`}>
-      <div className="grid items-center gap-4 2xl:grid-cols-[28px_310px_minmax(0,1fr)_170px]">
-        <button type="button" onClick={onSelect} className="self-start pt-2">
-          <span className={`grid h-5 w-5 place-items-center rounded border text-xs font-black ${selected ? 'border-primary bg-primary text-white' : 'border-slate-300 text-transparent'}`}>✓</span>
-        </button>
-
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={onSelect}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') onSelect();
+      }}
+      className={`focus-ring rounded-xl border bg-white px-4 py-3.5 text-left shadow-sm transition hover:border-primary/45 hover:shadow-card ${selected ? 'border-primary ring-1 ring-primary/25' : 'border-slate-200'}`}
+    >
+      <div className="grid items-center gap-4 2xl:grid-cols-[310px_minmax(0,1fr)_170px]">
         <div className="grid grid-cols-[64px_minmax(0,1fr)] gap-4 border-r border-slate-200 pr-5">
           <Avatar src={candidate.avatar} name={candidate.name} size="lg" className="h-16 w-16 ring-2 ring-white" />
           <div className="min-w-0">
-            <button type="button" onClick={onOpen} className="flex min-w-0 items-center gap-2 text-left text-lg font-black leading-tight text-ink">
+            <button type="button" onClick={(event) => { event.stopPropagation(); onOpen(); }} className="flex min-w-0 items-center gap-2 text-left text-lg font-black leading-tight text-ink">
               {candidate.name}
-              <span className="shrink-0 text-primary">✦</span>
+              <span className="shrink-0 text-primary">&#10022;</span>
             </button>
-            <div className="mt-1 text-sm font-medium leading-5 text-[#405082]">{candidate.year} • {candidate.university}</div>
+            <div className="mt-1 text-sm font-medium leading-5 text-[#405082]">{candidate.year} &bull; {candidate.university}</div>
             <div className="mt-2 flex items-center gap-2 text-sm text-[#405082]"><MapPin size={14} />{candidate.location}</div>
             <div className="mt-1 text-sm text-[#405082]">{candidate.preference}</div>
-            <div className={`mt-3 text-3xl font-black leading-none ${toneClass(candidate.matchTone)}`}>{candidate.matchScore}%</div>
-            <div className="mt-1"><MatchPill candidate={candidate} /></div>
+            <div className="mt-3 flex items-end gap-2">
+              <span className={`text-3xl font-black leading-none ${toneClass(candidate.matchTone)}`}>{candidate.matchScore}%</span>
+              <span className="translate-y-0.5"><MatchPill candidate={candidate} /></span>
+            </div>
           </div>
         </div>
 
@@ -203,8 +209,8 @@ function CandidateCard({ candidate, selected, onSelect, onOpen, onShortlist, app
         </div>
 
         <div className="flex items-end justify-end gap-3 self-end pb-1">
-          <Button variant="outline" className="h-10 rounded-lg px-5 py-0" onClick={onOpen}>View Profile</Button>
-          <Button className="h-10 rounded-lg px-5 py-0" onClick={onShortlist}>Shortlist</Button>
+          <Button variant="outline" className="h-10 rounded-lg px-5 py-0" onClick={(event) => { event.stopPropagation(); onOpen(); }}>View Profile</Button>
+          <Button className="h-10 rounded-lg px-5 py-0" onClick={(event) => { event.stopPropagation(); onShortlist(); }}>Shortlist</Button>
         </div>
       </div>
     </div>
@@ -222,9 +228,9 @@ function CandidatePanel({ selected, tab, setTab, onShortlist, onInvite, onOpen }
           <div className="min-w-0 flex-1">
             <button type="button" onClick={onOpen} className="flex items-center gap-2 text-left text-2xl font-black text-ink">
               {selected.name}
-              <span className="text-primary">âœ¦</span>
+              <span className="text-primary">&#10022;</span>
             </button>
-            <div className="mt-2 text-sm text-[#405082]">{selected.year} â€¢ {selected.university}</div>
+            <div className="mt-2 text-sm text-[#405082]">{selected.year} &bull; {selected.university}</div>
             <div className="mt-2 text-sm font-black text-primary">AI Application Developer direction</div>
           </div>
           <div className="text-right">
@@ -272,13 +278,13 @@ function CandidatePanel({ selected, tab, setTab, onShortlist, onInvite, onOpen }
           <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-4">
             <h3 className="text-sm font-black text-ink">Key Strengths</h3>
             <div className="mt-4 space-y-2">
-              {selected.strengths.slice(0, 4).map((item) => <div key={item} className="text-xs font-medium leading-5 text-[#405082]">âœ“ {item}</div>)}
+              {selected.strengths.slice(0, 4).map((item) => <div key={item} className="text-xs font-medium leading-5 text-[#405082]">&#10003; {item}</div>)}
             </div>
           </div>
           <div className="rounded-xl border border-orange-100 bg-orange-50 p-4">
             <h3 className="text-sm font-black text-ink">Potential Areas</h3>
             <div className="mt-4 space-y-2">
-              {selected.gaps.slice(0, 3).map((item) => <div key={item} className="text-xs font-medium leading-5 text-[#405082]">â—‹ {item}</div>)}
+              {selected.gaps.slice(0, 3).map((item) => <div key={item} className="text-xs font-medium leading-5 text-[#405082]">&#9675; {item}</div>)}
             </div>
           </div>
         </div>
@@ -410,7 +416,7 @@ export default function SmartTalentMatching() {
           <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="text-sm font-medium text-[#405082]">Showing 1 to {pagedCandidates.length} of {rankedCandidates.length} candidates</div>
             <div className="flex items-center gap-2">
-              <button type="button" onClick={() => setPage((value) => Math.max(value - 1, 1))} className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-muted">â€¹</button>
+              <button type="button" onClick={() => setPage((value) => Math.max(value - 1, 1))} className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-muted">&lsaquo;</button>
               {Array.from({ length: Math.min(pageCount, 3) }, (_, index) => index + 1).map((item) => (
                 <button
                   key={item}
@@ -423,7 +429,7 @@ export default function SmartTalentMatching() {
               ))}
               <span className="px-2 text-muted">...</span>
               <button type="button" onClick={() => setPage(pageCount)} className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-ink">{pageCount}</button>
-              <button type="button" onClick={() => setPage((value) => Math.min(value + 1, pageCount))} className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-muted">â€º</button>
+              <button type="button" onClick={() => setPage((value) => Math.min(value + 1, pageCount))} className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-muted">&rsaquo;</button>
             </div>
           </div>
         </div>

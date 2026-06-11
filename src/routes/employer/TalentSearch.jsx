@@ -471,7 +471,7 @@ function DetailPanel({ role, onClose }) {
 
 export default function TalentSearch() {
   const { jobs } = useEmployerPortal();
-  const [activeTab, setActiveTab] = useState('All Roles');
+  const [statusFilter, setStatusFilter] = useState('All Roles');
   const [search, setSearch] = useState('');
   const [selectedRoleId, setSelectedRoleId] = useState(roleCatalog[0].id);
   const { setHeaderConfig } = useOutletContext();
@@ -493,20 +493,22 @@ export default function TalentSearch() {
 
   const displayedRoles = useMemo(() => {
     return roleCatalog.filter((role) => {
-      const matchesTab =
-        activeTab === 'All Roles' ||
-        (activeTab === 'Active' && role.status === 'Active') ||
-        (activeTab === 'Draft' && role.status === 'Draft') ||
-        (activeTab === 'Closed' && role.status === 'Closed');
+      const matchesStatus = statusFilter === 'All Roles' || role.status === statusFilter;
       const matchesSearch = !search || `${role.title} ${role.department} ${role.skills.join(' ')}`.toLowerCase().includes(search.toLowerCase());
-      return matchesTab && matchesSearch;
+      return matchesStatus && matchesSearch;
     });
-  }, [activeTab, search]);
+  }, [search, statusFilter]);
 
   const selectedRole = roleCatalog.find((role) => role.id === selectedRoleId) || displayedRoles[0] || roleCatalog[0];
   const activeCount = roleCatalog.filter((role) => role.status === 'Active').length;
   const draftCount = roleCatalog.filter((role) => role.status === 'Draft').length;
   const closedCount = roleCatalog.filter((role) => role.status === 'Closed').length;
+  const statusOptions = [
+    ['All Roles', roleCatalog.length],
+    ['Active', activeCount],
+    ['Draft', draftCount],
+    ['Closed', closedCount],
+  ];
 
   return (
     <div className="space-y-6">
@@ -521,26 +523,8 @@ export default function TalentSearch() {
 
       <div className="grid gap-6 2xl:grid-cols-[minmax(820px,1fr)_500px]">
         <div className="min-w-0 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200">
-            <div className="flex gap-2">
-              {[
-                ['All Roles', roleCatalog.length],
-                ['Active', activeCount],
-                ['Draft', draftCount],
-                ['Closed', closedCount],
-              ].map(([label, count]) => (
-                <button
-                  key={label}
-                  onClick={() => setActiveTab(label)}
-                  className={`focus-ring border-b-2 px-5 py-4 text-sm font-black ${
-                    activeTab === label ? 'border-primary text-primary' : 'border-transparent text-muted hover:text-primary'
-                  }`}
-                >
-                  {label} ({count})
-                </button>
-              ))}
-            </div>
-            <div className="flex gap-3 pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-3">
+            <div className="flex gap-3">
               <label className="flex h-12 w-[260px] items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 text-sm text-muted shadow-sm">
                 <Search size={18} />
                 <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search job roles..." className="w-full border-0 bg-transparent outline-none" />
@@ -549,10 +533,20 @@ export default function TalentSearch() {
                 <Filter size={16} />
                 Filter
               </button>
-              <button className="focus-ring inline-flex h-12 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-[#405082] hover:bg-slate-50">
-                Status: All
-                <ChevronDown size={15} />
-              </button>
+            </div>
+            <div className="relative">
+              <select
+                value={statusFilter}
+                onChange={(event) => setStatusFilter(event.target.value)}
+                className="focus-ring h-12 appearance-none rounded-xl border border-primary/35 bg-white px-4 pr-10 text-sm font-black text-primary shadow-sm hover:bg-violetSoft"
+              >
+                {statusOptions.map(([label, count]) => (
+                  <option key={label} value={label}>
+                    Status: {label} ({count})
+                  </option>
+                ))}
+              </select>
+              <ChevronDown size={15} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-primary" />
             </div>
           </div>
 
