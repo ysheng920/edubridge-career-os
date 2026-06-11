@@ -234,12 +234,12 @@ function RoleRow({ role, selected, onSelect }) {
     <button
       type="button"
       onClick={() => onSelect(role)}
-      className={`focus-ring grid w-full grid-cols-[72px_minmax(220px,1fr)_220px_90px_170px_36px] items-center gap-5 rounded-xl border bg-white p-5 text-left transition hover:border-primary/40 hover:shadow-card ${
+      className={`focus-ring grid w-full grid-cols-[58px_minmax(220px,1fr)_130px_repeat(4,76px)_26px] items-center gap-4 rounded-xl border bg-white p-4 text-left transition hover:border-primary/40 hover:shadow-card ${
         selected ? 'border-primary shadow-card ring-1 ring-primary/20' : 'border-slate-200'
       }`}
     >
-      <div className={`grid h-16 w-16 place-items-center rounded-xl ${iconToneClass(role.iconTone)}`}>
-        <Icon size={31} />
+      <div className={`grid h-14 w-14 place-items-center rounded-xl ${iconToneClass(role.iconTone)}`}>
+        <Icon size={27} />
       </div>
 
       <div className="min-w-0">
@@ -247,18 +247,20 @@ function RoleRow({ role, selected, onSelect }) {
           <h3 className="truncate text-lg font-black text-ink">{role.title}</h3>
           {role.status ? <Badge tone={statusTone(role.status)} className="shrink-0">{role.status}</Badge> : null}
         </div>
-        <p className="mt-2 text-sm font-medium text-ink/80">{role.department}</p>
-        <p className="mt-3 text-xs font-semibold text-muted">
+        <p className="mt-1.5 text-sm font-medium text-ink/80">{role.department}</p>
+        <p className="mt-2 text-xs font-semibold text-muted">
           {role.status === 'Closed' ? `Closed ${role.updated}` : `Updated ${role.updated}`}
         </p>
       </div>
 
-      <div className="pl-8">
+      <div className="border-l border-slate-200 pl-7">
         <p className="text-xs font-medium text-muted">Avg Match Score</p>
         {role.matchScore ? (
           <>
-            <p className="mt-1 text-3xl font-black text-emerald-600">{role.matchScore}%</p>
-            <RatingStars score={role.matchScore} />
+            <p className="mt-1 text-2xl font-black text-emerald-600">{role.matchScore}%</p>
+            <div className="mt-2 h-1.5 w-20 rounded-full bg-slate-100">
+              <div className="h-full rounded-full bg-emerald-500" style={{ width: `${role.matchScore}%` }} />
+            </div>
           </>
         ) : (
           <>
@@ -268,21 +270,17 @@ function RoleRow({ role, selected, onSelect }) {
         )}
       </div>
 
-      <Donut value={role.matchScore} />
-
-      <div className="space-y-2 text-xs">
-        {[
-          ['Candidates', role.candidates],
-          ['Shortlisted', role.shortlisted],
-          ['Interviews', role.interviews],
-          ['Offers', role.offers],
-        ].map(([label, value]) => (
-          <div key={label} className="grid grid-cols-[28px_1fr] gap-2">
-            <span className="font-black text-ink">{value}</span>
-            <span className="font-medium text-muted">{label}</span>
-          </div>
-        ))}
-      </div>
+      {[
+        ['Candidates', role.candidates],
+        ['Shortlisted', role.shortlisted],
+        ['Interviews', role.interviews],
+        ['Offers', role.offers],
+      ].map(([label, value]) => (
+        <div key={label} className="border-l border-slate-200 text-center">
+          <div className="text-lg font-black text-ink">{value}</div>
+          <div className="mt-1 text-xs font-medium text-[#405082]">{label}</div>
+        </div>
+      ))}
 
       <ChevronRight size={21} className="text-primary" />
     </button>
@@ -521,7 +519,7 @@ export default function TalentSearch() {
         <StatTile label="Offers" value="2" delta="1 this month" icon={CheckCircle2} tone="purple" />
       </div>
 
-      <div className="grid gap-6 2xl:grid-cols-[minmax(760px,1fr)_560px]">
+      <div className="grid gap-6 2xl:grid-cols-[minmax(820px,1fr)_500px]">
         <div className="min-w-0 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200">
             <div className="flex gap-2">

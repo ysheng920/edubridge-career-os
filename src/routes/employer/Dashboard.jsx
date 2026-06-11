@@ -282,7 +282,7 @@ function RecommendedActions({ talentById }) {
       </div>
 
       <div className="mt-5 space-y-3">
-        {actionItems.map(([id, title, text, action, variant], index) => {
+        {actionItems.map(([id, title, text, action], index) => {
           const candidate = talentById[id];
           const Icon = index === 1 ? UsersRound : index === 2 ? BriefcaseBusiness : null;
           return (
@@ -298,7 +298,7 @@ function RecommendedActions({ talentById }) {
                 <div className="font-black text-ink">{title}</div>
                 <div className="mt-1 text-sm font-medium text-[#405082]">{text}</div>
               </div>
-              <Button variant={variant === 'primary' ? 'solid' : 'outline'} className="h-10 rounded-lg px-5 text-sm">
+              <Button className="h-10 min-w-[104px] rounded-lg px-5 text-sm shadow-primary/20">
                 {action}
               </Button>
               <button className="text-[#405082]">
