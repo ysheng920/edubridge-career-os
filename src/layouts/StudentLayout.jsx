@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { BarChart3, BriefcaseBusiness, CalendarDays, ClipboardCheck, Download, Eye, Gauge, HelpCircle, LogOut, Plus, PlayCircle, RefreshCw, Settings, Star, Target, TrendingUp } from 'lucide-react';
+import { BarChart3, BriefcaseBusiness, CalendarDays, ClipboardCheck, Download, Eye, Gauge, HelpCircle, LogOut, Plus, PlayCircle, Settings, Star, Target, TrendingUp } from 'lucide-react';
 import Button from '../components/Button.jsx';
 import Sidebar from '../components/Sidebar.jsx';
 import TopHeader from '../components/TopHeader.jsx';
@@ -105,9 +105,6 @@ export default function StudentLayout() {
       <Button variant="outline" className="hidden items-center gap-2 border-primary/30 bg-white px-5 py-3 text-sm font-black text-primary shadow-sm sm:inline-flex">
         <CalendarDays size={16} />
         Last updated: 30 May 2026
-      </Button>
-      <Button variant="outline" className="hidden h-11 w-11 items-center justify-center border-primary/30 bg-white p-0 text-primary shadow-sm sm:inline-flex">
-        <RefreshCw size={16} />
       </Button>
     </>
   );
