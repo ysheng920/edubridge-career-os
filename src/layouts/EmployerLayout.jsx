@@ -44,8 +44,8 @@ const routeInfo = {
     subtitle: 'Define what the role needs today and where the talent should grow next.',
   },
   '/employer/talent-search': {
-    title: 'Talent Search',
-    subtitle: 'Query candidate databases using granular skills, degrees, and certified evidence.',
+    title: 'My Job Roles',
+    subtitle: 'Manage all job roles published by TechNova Solutions and track your hiring pipeline.',
   },
   '/employer/smart-matching': {
     title: 'Smart Talent Matching',

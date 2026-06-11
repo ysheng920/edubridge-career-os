@@ -277,30 +277,25 @@ export default function SmartTalentMatching() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="flex items-center gap-3 text-[2rem] font-black tracking-[-0.03em] text-ink"><Sparkles className="text-primary" size={24} />Smart Talent Matching</h1>
-        <p className="mt-2 text-[15px] text-muted">AI-powered matches based on your job requirements and candidate evidence.</p>
-      </div>
-
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-6">
           <Card className="rounded-[28px] p-0">
             <div className="grid gap-0 lg:grid-cols-[360px_minmax(0,1fr)]">
-              <div className="border-b border-slate-200 p-6 lg:border-b-0 lg:border-r">
-                <div className="flex gap-4">
-                  <div className="grid h-16 w-16 place-items-center rounded-2xl bg-violetSoft text-primary"><BriefcaseBusiness size={28} /></div>
-                  <div>
-                    <h2 className="text-[1.65rem] font-black tracking-[-0.03em] text-ink">{smartMatchingSummary.title}</h2>
-                    <p className="mt-2 text-sm text-muted">{smartMatchingSummary.company} • {smartMatchingSummary.type}</p>
-                    <p className="mt-1 text-sm text-muted">{smartMatchingSummary.location} • {smartMatchingSummary.mode}</p>
-                    <Link to="/employer/jobs" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-primary">
+              <div className="border-b border-slate-200 py-3.5 px-6 lg:border-b-0 lg:border-r flex items-center">
+                <div className="flex gap-4 items-center">
+                  <div className="grid h-12 w-12 place-items-center rounded-xl bg-violetSoft text-primary shrink-0"><BriefcaseBusiness size={22} /></div>
+                  <div className="min-w-0">
+                    <h2 className="text-xl font-black tracking-[-0.03em] text-ink leading-tight">{smartMatchingSummary.title}</h2>
+                    <p className="mt-0.5 text-xs text-muted">{smartMatchingSummary.company} • {smartMatchingSummary.type}</p>
+                    <p className="text-xs text-muted">{smartMatchingSummary.location} • {smartMatchingSummary.mode}</p>
+                    <Link to="/employer/jobs" className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline">
                       View Job Details
-                      <ChevronRight size={14} />
+                      <ChevronRight size={12} />
                     </Link>
                   </div>
                 </div>
               </div>
-              <div className="grid gap-4 p-6 sm:grid-cols-5">
+              <div className="grid gap-4 py-3.5 px-6 sm:grid-cols-5 items-center">
                 {[
                   ['Total Candidates', smartMatchingSummary.totalCandidates, '', 'text-ink'],
                   ['Strong Matches', smartMatchingSummary.strongMatches, '22%', 'text-emerald-600'],
@@ -308,10 +303,10 @@ export default function SmartTalentMatching() {
                   ['Partial Matches', smartMatchingSummary.partialMatches, '20%', 'text-orange-500'],
                   ['Low Matches', smartMatchingSummary.lowMatches, '6%', 'text-rose-500'],
                 ].map(([label, value, helper, helperClass]) => (
-                  <div key={label}>
-                    <div className="text-xs font-bold text-muted">{label}</div>
-                    <div className="mt-3 text-[2rem] font-black leading-none text-ink">{value}</div>
-                    {helper ? <div className={`mt-3 text-xs font-bold ${helperClass}`}>{helper}</div> : null}
+                  <div key={label} className="flex flex-col items-center justify-center text-center">
+                    <div className="text-xs font-bold text-muted leading-tight">{label}</div>
+                    <div className="mt-1 text-2xl font-black leading-none text-ink">{value}</div>
+                    {helper ? <div className={`mt-1 text-xs font-bold ${helperClass}`}>{helper}</div> : null}
                   </div>
                 ))}
               </div>
@@ -443,7 +438,7 @@ export default function SmartTalentMatching() {
         </div>
 
         {selected ? (
-          <Card padded={false} className="overflow-hidden rounded-[28px] xl:sticky xl:top-28 xl:h-[calc(100vh-8rem)] xl:self-start">
+          <Card padded={false} className="flex flex-col overflow-hidden rounded-[28px] xl:sticky xl:top-28 xl:h-[calc(100vh-8rem)] xl:self-start">
             <div className="flex items-center justify-end px-6 pt-5">
               <button type="button" className="text-slate-400 hover:text-primary"><X size={18} /></button>
             </div>
@@ -497,7 +492,7 @@ export default function SmartTalentMatching() {
               </div>
             </div>
 
-            <div className="custom-scroll space-y-6 overflow-y-auto px-6 py-6">
+            <div className="flex-1 min-h-0 custom-scroll space-y-6 overflow-y-auto px-6 py-6">
               {renderPreviewContent()}
               <section>
                 <h3 className="text-lg font-black text-ink">Growth Trajectory</h3>

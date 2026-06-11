@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useOutletContext } from 'react-router-dom';
 import {
   ArrowRight,
   BarChart3,
@@ -198,7 +198,7 @@ function StatTile({ label, value, delta, icon: Icon, tone }) {
         <div>
           <p className="text-3xl font-black text-ink">{value}</p>
           <p className="mt-1 text-xs font-black text-muted">{label}</p>
-          <p className="mt-3 text-xs font-bold text-emerald-600">↗ {delta}</p>
+          <p className="mt-3 text-xs font-bold text-emerald-600">↑ {delta}</p>
         </div>
       </div>
     </Card>
@@ -243,19 +243,17 @@ function RoleRow({ role, selected, onSelect }) {
       </div>
 
       <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <h3 className="truncate text-lg font-black text-ink">{role.title}</h3>
-          <Badge tone={statusTone(role.status)}>{role.status}</Badge>
+          {role.status ? <Badge tone={statusTone(role.status)} className="shrink-0">{role.status}</Badge> : null}
         </div>
         <p className="mt-2 text-sm font-medium text-ink/80">{role.department}</p>
-        <p className="mt-4 flex flex-wrap gap-3 text-xs font-medium text-muted">
-          <span>Created: {role.created}</span>
-          <span>•</span>
-          <span>{role.status === 'Closed' ? `Closed: ${role.updated}` : `Updated: ${role.updated}`}</span>
+        <p className="mt-3 text-xs font-semibold text-muted">
+          {role.status === 'Closed' ? `Closed ${role.updated}` : `Updated ${role.updated}`}
         </p>
       </div>
 
-      <div className="border-l border-slate-200 pl-8">
+      <div className="pl-8">
         <p className="text-xs font-medium text-muted">Avg Match Score</p>
         {role.matchScore ? (
           <>
@@ -286,7 +284,7 @@ function RoleRow({ role, selected, onSelect }) {
         ))}
       </div>
 
-      <MoreVertical size={20} className="text-ink" />
+      <ChevronRight size={21} className="text-primary" />
     </button>
   );
 }
@@ -295,24 +293,32 @@ function PipelineSnapshot({ role }) {
   const values = [
     ['Applied', role.candidates, 'bg-primary'],
     ['Shortlisted', role.shortlisted, 'bg-blue-500'],
-    ['Interview', role.interviews, 'bg-orange-500'],
-    ['Offer', Math.max(role.offers, 3), 'bg-emerald-500'],
+    ['Interviews', role.interviews, 'bg-orange-500'],
+    ['Offers', role.offers, 'bg-emerald-500'],
   ];
 
   return (
     <div>
       <div className="mb-4 flex items-center justify-between">
-        <h3 className="font-black text-ink">Pipeline Snapshot</h3>
-        <button className="inline-flex items-center gap-1 text-xs font-black text-primary">View full pipeline <ArrowRight size={13} /></button>
+        <h3 className="text-base font-black text-ink">Pipeline Snapshot</h3>
+        <button className="inline-flex items-center gap-1 text-xs font-black text-primary hover:underline">View full pipeline <ArrowRight size={13} /></button>
       </div>
-      <div className="relative flex items-start justify-between border-t border-slate-200 pt-5">
-        {values.map(([label, value, color]) => (
-          <div key={label} className="relative flex flex-1 flex-col items-center text-center">
-            <span className={`absolute -top-[27px] h-3.5 w-3.5 rounded-full ${color}`} />
-            <span className="text-xs font-black text-primary">{value}</span>
-            <span className={`mt-2 text-xs font-bold ${label === 'Interview' ? 'text-orange-600' : label === 'Offer' ? 'text-emerald-700' : 'text-primary'}`}>{label}</span>
-          </div>
-        ))}
+      <div className="relative mt-8 mb-4">
+        {/* Horizontal track line */}
+        <div className="absolute top-[8px] left-0 right-0 h-[2px] bg-slate-200" />
+        
+        <div className="relative flex justify-between">
+          {values.map(([label, value, color]) => (
+            <div key={label} className="relative flex flex-col items-center flex-1">
+              {/* Value on top */}
+              <span className="absolute -top-7 text-xs font-black text-ink">{value}</span>
+              {/* The Dot centered on track */}
+              <span className={`h-4 w-4 rounded-full border-2 border-white shadow-sm ${color} z-10`} />
+              {/* Label below */}
+              <span className="mt-3 text-[11px] font-bold text-muted">{label}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -323,54 +329,41 @@ function DetailPanel({ role, onClose }) {
 
   return (
     <aside className="sticky top-6 h-fit overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft">
-      <div className="flex items-start gap-4 p-5">
-        <div className={`grid h-20 w-20 shrink-0 place-items-center rounded-xl ${iconToneClass(role.iconTone)}`}>
-          <Icon size={40} />
-        </div>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h2 className="text-xl font-black text-ink">{role.title}</h2>
-              <p className="mt-2 text-sm font-semibold text-muted">{role.department}</p>
-              <p className="mt-2 inline-flex rounded-md bg-slate-100 px-2 py-1 text-xs font-bold text-ink">ID: TN-2025-001</p>
-            </div>
-            <Badge tone={statusTone(role.status)}>{role.status}</Badge>
-          </div>
-        </div>
-        <button className="rounded-lg p-1.5 text-ink hover:bg-slate-50" onClick={onClose} aria-label="Close role panel">
+      <div className="relative p-6 border-b border-slate-100">
+        <button className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-slate-50 hover:text-ink transition" onClick={onClose} aria-label="Close role panel">
           <X size={19} />
         </button>
-      </div>
-
-      <div className="grid grid-cols-4 border-y border-slate-200 text-center text-sm font-black text-muted">
-        {['Overview', 'Candidates (42)', 'Trajectory Target', 'Settings'].map((tab, index) => (
-          <button key={tab} className={`py-4 ${index === 0 ? 'border-b-2 border-primary text-primary' : 'hover:bg-slate-50'}`}>{tab}</button>
-        ))}
-      </div>
-
-      <div className="space-y-6 p-5">
-        <section>
-          <h3 className="text-base font-black text-ink">Role Overview</h3>
-          <p className="mt-3 text-sm font-medium leading-7 text-[#24366f]">{role.overview}</p>
-          <div className="mt-5 grid grid-cols-2 gap-x-8 gap-y-5 border-t border-slate-100 pt-5">
-            {[
-              ['Job Type', role.jobType, BriefcaseBusiness],
-              ['Location', role.location, Send],
-              ['Experience Level', role.experience, Star],
-              ['Posted On', role.posted, CalendarDays],
-              ['Work Mode', role.workMode, Users],
-              ['Target Start', role.targetStart, CalendarDays],
-            ].map(([label, value, InfoIcon]) => (
-              <div key={label} className="flex gap-3">
-                <InfoIcon size={17} className="mt-0.5 text-muted" />
-                <div>
-                  <p className="text-xs font-medium text-muted">{label}</p>
-                  <p className="mt-1 text-sm font-black text-ink">{value}</p>
-                </div>
-              </div>
-            ))}
+        <div className="flex items-start gap-4 pr-8">
+          <div className={`grid h-16 w-16 shrink-0 place-items-center rounded-xl ${iconToneClass(role.iconTone)} shadow-sm`}>
+            <Icon size={34} />
           </div>
-        </section>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-xl font-black text-ink leading-tight">{role.title}</h2>
+              <Badge tone={statusTone(role.status)} className="shrink-0">{role.status}</Badge>
+            </div>
+            <p className="mt-1 text-sm font-bold text-muted">{role.department}</p>
+            <p className="mt-2 text-xs font-semibold text-slate-400">ID: TN-2025-001</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-6 p-6">
+        {/* Metrics Grid */}
+        <div className="grid grid-cols-5 overflow-hidden rounded-xl border border-slate-100 bg-slate-50/30 text-center py-3">
+          {[
+            ['Avg Match Score', role.matchScore ? `${role.matchScore}%` : '-'],
+            ['Total Candidates', role.candidates],
+            ['Shortlisted', role.shortlisted],
+            ['Interviews', role.interviews],
+            ['Offers', role.offers],
+          ].map(([label, value], index) => (
+            <div key={label} className={`px-1 ${index === 0 ? '' : 'border-l border-slate-100'}`}>
+              <div className="text-[10px] font-bold text-slate-400 tracking-tight leading-normal whitespace-normal min-h-[28px] flex items-center justify-center">{label}</div>
+              <div className={`mt-1 text-xl font-black ${index === 0 && role.matchScore ? 'text-emerald-600' : 'text-ink'}`}>{value}</div>
+            </div>
+          ))}
+        </div>
 
         <PipelineSnapshot role={role} />
 
@@ -385,16 +378,16 @@ function DetailPanel({ role, onClose }) {
         <section>
           <div className="mb-3 flex items-center justify-between">
             <h3 className="text-base font-black text-ink">Trajectory Direction</h3>
-            <button className="inline-flex items-center gap-1 text-xs font-black text-primary">View target <ArrowRight size={13} /></button>
+            <button className="inline-flex items-center gap-1 text-xs font-black text-primary hover:underline">View target <ArrowRight size={13} /></button>
           </div>
-          <div className="grid gap-4 xl:grid-cols-[1fr_160px]">
+          <div className="grid gap-4 xl:grid-cols-[1fr_160px] rounded-xl border border-slate-100 bg-slate-50/20 p-4">
             <div className="flex gap-3">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-violetSoft text-primary">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-violetSoft text-primary shadow-sm">
                 <Bot size={23} />
               </span>
               <div>
                 <p className="font-black text-ink">AI Application Developer</p>
-                <p className="mt-2 text-sm leading-6 text-muted">The role is expected to grow toward building AI-powered products and intelligent systems.</p>
+                <p className="mt-1.5 text-sm leading-6 text-muted font-medium">The role is expected to grow toward building AI-powered products and intelligent systems.</p>
               </div>
             </div>
             <div className="relative h-36">
@@ -419,19 +412,45 @@ function DetailPanel({ role, onClose }) {
         </section>
 
         <section>
+          <h3 className="text-base font-black text-ink">Role Details</h3>
+          <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-5 rounded-xl border border-slate-100 bg-slate-50/20 p-4">
+            {[
+              ['Job Type', role.jobType, BriefcaseBusiness],
+              ['Location', role.location, Send],
+              ['Experience Level', role.experience, Star],
+              ['Posted On', role.posted, CalendarDays],
+              ['Work Mode', role.workMode, Users],
+              ['Target Start', role.targetStart, CalendarDays],
+            ].map(([label, value, InfoIcon]) => (
+              <div key={label} className="flex gap-3">
+                <InfoIcon size={17} className="mt-0.5 text-slate-400" />
+                <div>
+                  <p className="text-xs font-semibold text-muted">{label}</p>
+                  <p className="mt-1 text-sm font-black text-ink">{value}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section>
           <div className="mb-3 flex items-center justify-between">
             <h3 className="text-base font-black text-ink">Recent Activity</h3>
-            <button className="inline-flex items-center gap-1 text-xs font-black text-primary">View all activity <ArrowRight size={13} /></button>
+            <button className="inline-flex items-center gap-1 text-xs font-black text-primary hover:underline">View all activity <ArrowRight size={13} /></button>
           </div>
-          <div className="space-y-3 text-sm">
+          <div className="space-y-3">
             {[
-              ['New candidate shortlisted', 'Rachel Wong', 'Yesterday'],
-              ['Interview scheduled', '3 candidates', '24 May 2025'],
-              ['Job updated', 'Amanda Lim', '22 May 2025'],
-            ].map(([event, actor, date]) => (
-              <div key={event} className="grid grid-cols-[1fr_auto] gap-3">
-                <div className="font-black text-ink">{event}<span className="ml-4 font-medium text-muted">{actor}</span></div>
-                <div className="font-medium text-muted">{date}</div>
+              ['New candidate shortlisted', 'Rachel Wong', 'Yesterday', 'bg-primary'],
+              ['Interview scheduled', '3 candidates', '24 May 2025', 'bg-emerald-500'],
+              ['Job updated', 'Amanda Lim', '22 May 2025', 'bg-emerald-500'],
+            ].map(([event, actor, date, color]) => (
+              <div key={event} className="flex items-center justify-between text-xs gap-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${color}`} />
+                  <span className="font-black text-ink truncate">{event}</span>
+                  <span className="font-semibold text-muted truncate">{actor}</span>
+                </div>
+                <span className="font-semibold text-muted shrink-0">{date}</span>
               </div>
             ))}
           </div>
@@ -457,6 +476,22 @@ export default function TalentSearch() {
   const [activeTab, setActiveTab] = useState('All Roles');
   const [search, setSearch] = useState('');
   const [selectedRoleId, setSelectedRoleId] = useState(roleCatalog[0].id);
+  const { setHeaderConfig } = useOutletContext();
+
+  useEffect(() => {
+    setHeaderConfig({
+      actions: (
+        <Link to="/employer/jobs">
+          <Button className="rounded-xl px-5 py-3">
+            <Plus size={18} />
+            Create New Role
+            <ChevronDown size={16} />
+          </Button>
+        </Link>
+      ),
+    });
+    return () => setHeaderConfig(null);
+  }, [setHeaderConfig]);
 
   const displayedRoles = useMemo(() => {
     return roleCatalog.filter((role) => {
@@ -477,24 +512,9 @@ export default function TalentSearch() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-4xl font-black tracking-[-0.03em] text-ink">My Job Roles</h1>
-          <p className="mt-3 text-[15px] font-medium text-[#24366f]">
-            Manage all job roles published by TechNova Solutions and track your hiring pipeline.
-          </p>
-        </div>
-        <Link to="/employer/jobs">
-          <Button className="rounded-xl px-5 py-3">
-            <Plus size={18} />
-            Create New Role
-            <ChevronDown size={16} />
-          </Button>
-        </Link>
-      </div>
-
-      <div className="grid gap-4 xl:grid-cols-5">
-        <StatTile label="Active Roles" value={activeCount || jobs.length} delta="2 this month" icon={BriefcaseBusiness} tone="purple" />
+      <div className="grid gap-4 xl:grid-cols-6">
+        <StatTile label="Total Roles" value={roleCatalog.length} delta="2 this month" icon={BriefcaseBusiness} tone="purple" />
+        <StatTile label="Active Roles" value={activeCount || jobs.length} delta="2 this month" icon={BriefcaseBusiness} tone="green" />
         <StatTile label="Total Candidates" value="124" delta="18% this month" icon={Send} tone="green" />
         <StatTile label="Shortlisted" value="23" delta="6 this month" icon={Star} tone="orange" />
         <StatTile label="Interviews" value="9" delta="3 this month" icon={CalendarDays} tone="blue" />
@@ -530,6 +550,10 @@ export default function TalentSearch() {
               <button className="focus-ring inline-flex h-12 items-center gap-2 rounded-xl border border-primary/35 bg-white px-5 text-sm font-black text-primary hover:bg-violetSoft">
                 <Filter size={16} />
                 Filter
+              </button>
+              <button className="focus-ring inline-flex h-12 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-[#405082] hover:bg-slate-50">
+                Status: All
+                <ChevronDown size={15} />
               </button>
             </div>
           </div>
