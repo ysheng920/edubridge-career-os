@@ -174,7 +174,7 @@ function CandidateCard({ candidate, selected, onSelect, onOpen, onShortlist, app
       }}
       className={`focus-ring rounded-xl border bg-white px-4 py-3.5 text-left shadow-sm transition hover:border-primary/45 hover:shadow-card ${selected ? 'border-primary ring-1 ring-primary/25' : 'border-slate-200'}`}
     >
-      <div className="grid items-center gap-4 2xl:grid-cols-[310px_minmax(0,1fr)_170px]">
+      <div className="grid items-center gap-4 2xl:grid-cols-[310px_minmax(0,1fr)_205px]">
         <div className="grid grid-cols-[64px_minmax(0,1fr)] gap-4 border-r border-slate-200 pr-5">
           <Avatar src={candidate.avatar} name={candidate.name} size="lg" className="h-16 w-16 ring-2 ring-white" />
           <div className="min-w-0">
@@ -209,7 +209,7 @@ function CandidateCard({ candidate, selected, onSelect, onOpen, onShortlist, app
         </div>
 
         <div className="flex items-end justify-end gap-3 self-end pb-1">
-          <Button variant="outline" className="h-10 rounded-lg px-5 py-0" onClick={(event) => { event.stopPropagation(); onOpen(); }}>View Profile</Button>
+          <Button variant="outline" className="h-10 whitespace-nowrap rounded-lg px-5 py-0" onClick={(event) => { event.stopPropagation(); onOpen(); }}>View Profile</Button>
           <Button className="h-10 rounded-lg px-5 py-0" onClick={(event) => { event.stopPropagation(); onShortlist(); }}>Shortlist</Button>
         </div>
       </div>

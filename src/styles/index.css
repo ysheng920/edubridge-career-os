@@ -71,6 +71,26 @@ select {
   border-radius: 999px;
 }
 
+.pipeline-scroll {
+  scrollbar-color: #9f86ff #ebe7ff;
+  scrollbar-width: auto;
+}
+
+.pipeline-scroll::-webkit-scrollbar {
+  height: 14px;
+}
+
+.pipeline-scroll::-webkit-scrollbar-track {
+  background: #ebe7ff;
+  border-radius: 999px;
+}
+
+.pipeline-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #5f33e1, #9f86ff);
+  border: 3px solid #ebe7ff;
+  border-radius: 999px;
+}
+
 /* Hide default browser focus rings on Recharts wrappers, SVGs, and foreignObjects */
 .recharts-wrapper:focus,
 .recharts-wrapper *:focus,
