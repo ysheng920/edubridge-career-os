@@ -18,7 +18,6 @@ import SmartTalentMatching from './routes/employer/SmartTalentMatching.jsx';
 import TalentLockIn from './routes/employer/TalentLockIn.jsx';
 import TalentPool from './routes/employer/TalentPool.jsx';
 import TalentSearch from './routes/employer/TalentSearch.jsx';
-import CurriculumAlignment from './routes/university/CurriculumAlignment.jsx';
 import FutureStateCurriculum from './routes/university/FutureStateCurriculum.jsx';
 import StudentCohortAnalytics from './routes/university/StudentCohortAnalytics.jsx';
 import StudentLayout from './layouts/StudentLayout.jsx';
@@ -60,10 +59,9 @@ export default function App() {
         <Route path="*" element={<ComingSoon area="Employer Portal" />} />
       </Route>
       <Route path="/university" element={<UniversityLayout />}>
-        <Route index element={<Navigate to="/university/future-state-curriculum" replace />} />
+        <Route index element={<Navigate to="/university/cohort-analytics" replace />} />
         <Route path="cohort-analytics" element={<StudentCohortAnalytics />} />
         <Route path="future-state-curriculum" element={<FutureStateCurriculum />} />
-        <Route path="alignment-overview" element={<CurriculumAlignment />} />
         <Route path="*" element={<ComingSoon area="University Portal" />} />
       </Route>
     </Routes>

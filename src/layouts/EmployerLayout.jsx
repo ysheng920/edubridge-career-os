@@ -13,13 +13,13 @@ const sections = [
       ['Create Role', Sparkles, '/employer/jobs'],
       ['My Job Roles', Briefcase, '/employer/talent-search'],
       ['Smart Matching', Sparkles, '/employer/smart-matching'],
-      ['Talent Pool', Users, '/employer/talent-pool'],
       ['Hiring Pipeline', BriefcaseBusiness, '/employer/hiring-pipeline'],
     ].map(([label, icon, to, badge]) => ({ label, icon, to, badge })),
   },
   {
     label: 'Engagement',
     items: [
+      ['Talent Pool', Users, '/employer/talent-pool'],
       ['Talent Lock-In', LockIcon, '/employer/early-engagement', 'New'],
     ].map(([label, icon, to, badge]) => ({ label, icon, to, badge })),
   },

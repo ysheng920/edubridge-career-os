@@ -1,3 +1,4 @@
+import React from 'react';
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -7,6 +8,7 @@ import {
   Download,
   Eye,
   MoreVertical,
+  PieChart,
   Send,
   Sparkles,
   Star,
@@ -38,9 +40,9 @@ const pipelineStages = [
 ];
 
 const pipelineMetrics = [
-  ['Avg. Time to Hire', '28 days', '4 days vs last week', Timer, 'blue'],
-  ['Pipeline Conversion Rate', '1.1%', '0.3pp vs last week', TrendingUp, 'purple'],
-  ['Offer Acceptance Rate', '82%', '5pp vs last week', CheckCheck, 'pink'],
+  ['Avg. Time to Hire', '28 days', '↓ 4 days vs last week', Timer, 'blue'],
+  ['Pipeline Conversion Rate', '1.1%', '↑ 0.3pp vs last week', TrendingUp, 'purple'],
+  ['Offer Acceptance Rate', '82%', '↑ 5pp vs last week', PieChart, 'pink'],
 ];
 
 const roleRows = [
@@ -83,6 +85,47 @@ function stageColor(tone) {
     green: 'border-emerald-400 bg-emerald-50 text-emerald-600',
     teal: 'border-teal-400 bg-teal-50 text-teal-600',
     pink: 'border-rose-400 bg-rose-50 text-rose-600',
+  };
+  return tones[tone] || tones.purple;
+}
+
+function getStageStyle(tone) {
+  const tones = {
+    purple: {
+      bg: 'bg-violetSoft/40',
+      text: 'text-violet-700',
+      bar: 'bg-[#5f33e1]',
+      shadow: 'shadow-violet-100',
+      glow: 'shadow-[0_8px_30px_rgba(243,239,255,0.6)]',
+    },
+    blue: {
+      bg: 'bg-blue-50/40',
+      text: 'text-blue-700',
+      bar: 'bg-blue-600',
+      shadow: 'shadow-blue-100',
+      glow: 'shadow-[0_8px_30px_rgba(219,234,254,0.6)]',
+    },
+    orange: {
+      bg: 'bg-orange-50/40',
+      text: 'text-orange-700',
+      bar: 'bg-orange-500',
+      shadow: 'shadow-orange-100',
+      glow: 'shadow-[0_8px_30px_rgba(255,237,213,0.6)]',
+    },
+    green: {
+      bg: 'bg-emerald-50/40',
+      text: 'text-emerald-700',
+      bar: 'bg-emerald-500',
+      shadow: 'shadow-emerald-100',
+      glow: 'shadow-[0_8px_30px_rgba(209,250,229,0.6)]',
+    },
+    teal: {
+      bg: 'bg-teal-50/40',
+      text: 'text-teal-700',
+      bar: 'bg-teal-600',
+      shadow: 'shadow-teal-100',
+      glow: 'shadow-[0_8px_30px_rgba(204,251,241,0.6)]',
+    },
   };
   return tones[tone] || tones.purple;
 }
@@ -169,29 +212,53 @@ function PipelineHealth() {
         </button>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 items-start gap-4 md:grid-cols-5">
-        {pipelineStages.map(([label, value, rate, tone], index) => (
-          <div key={label} className="relative">
-            <div className={`rounded-lg border px-3 py-3 text-center shadow-sm ${stageColor(tone)}`}>
-              <div className="text-xs font-black">{label}</div>
-              <div className="mt-1.5 text-2xl font-black text-ink">{value}</div>
-            </div>
-            {rate ? <div className="mt-2 text-center text-xs font-bold text-[#405082]">{rate}<br /><span className="font-medium text-muted">conversion rate</span></div> : null}
-            {index < pipelineStages.length - 1 ? <ArrowRight className="absolute right-[-18px] top-7 hidden text-[#405082] md:block" size={18} /> : null}
-          </div>
-        ))}
+      <div className="mt-6 flex flex-col md:flex-row items-center justify-between gap-2 md:gap-3">
+        {pipelineStages.map(([label, value, rate, tone], index) => {
+          const style = getStageStyle(tone);
+          return (
+            <React.Fragment key={label}>
+              {/* Card */}
+              <div className="flex-1 w-full md:w-auto">
+                <div className={`relative overflow-hidden rounded-xl border border-slate-100 bg-white ${style.glow} px-3 py-4 text-center h-full flex flex-col justify-between min-h-[96px] shadow-sm`}>
+                  {/* Subtle top or background tint */}
+                  <div className="absolute inset-0 opacity-40 bg-gradient-to-b from-white to-transparent pointer-events-none" />
+                  <div className={`absolute inset-0 ${style.bg} pointer-events-none`} />
+                  <div className="relative z-10">
+                    <div className={`text-xs font-black ${style.text}`}>{label}</div>
+                    <div className="mt-2 text-2xl font-black text-ink tracking-tight">{value}</div>
+                  </div>
+                  {/* Bottom solid colored bar */}
+                  <div className={`absolute bottom-0 left-0 right-0 h-[4px] ${style.bar}`} />
+                </div>
+              </div>
+
+              {/* Connector (Arrow + Conversion Rate) */}
+              {index < pipelineStages.length - 1 && (
+                <div className="flex flex-col items-center justify-center shrink-0 w-full md:w-auto my-2 md:my-0 px-1 min-w-[60px]">
+                  <ArrowRight className="text-slate-400 rotate-90 md:rotate-0" size={16} />
+                  {rate && (
+                    <div className="mt-1 text-center text-[10px] font-extrabold text-[#405082] leading-tight">
+                      <div>{rate}</div>
+                      <div className="text-[9px] font-medium text-muted whitespace-nowrap">conversion rate</div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </React.Fragment>
+          );
+        })}
       </div>
 
       <div className="mt-5 grid grid-cols-1 overflow-hidden rounded-xl border border-slate-200 bg-white md:grid-cols-3">
         {pipelineMetrics.map(([label, value, delta, Icon, tone]) => (
           <div key={label} className="flex items-center gap-4 border-slate-100 px-4 py-3 first:border-l-0 md:border-l">
-            <span className={`grid h-10 w-10 place-items-center rounded-full border ${toneClasses(tone)}`}>
+            <span className={`grid h-10 w-10 place-items-center rounded-full ${tone === 'blue' ? 'bg-blue-50 text-blue-600' : tone === 'purple' ? 'bg-violetSoft text-primary' : 'bg-rose-50 text-rose-500'}`}>
               <Icon size={19} />
             </span>
             <div>
               <div className="text-xs font-medium text-muted">{label}</div>
               <div className="mt-0.5 text-lg font-black text-ink">{value}</div>
-              <div className="text-xs font-bold text-emerald-600">+ {delta}</div>
+              <div className="text-xs font-bold text-emerald-600">{delta}</div>
             </div>
           </div>
         ))}

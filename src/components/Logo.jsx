@@ -1,8 +1,21 @@
+import { Link, useLocation } from 'react-router-dom';
 import logoImg from './logo.png';
 
 export default function Logo({ compact = false }) {
+  const location = useLocation();
+  const currentPath = location.pathname;
+
+  let targetPath = '/';
+  if (currentPath.startsWith('/employer')) {
+    targetPath = '/employer/dashboard';
+  } else if (currentPath.startsWith('/university')) {
+    targetPath = '/university/cohort-analytics';
+  } else if (currentPath.startsWith('/student')) {
+    targetPath = '/student/readiness-profile';
+  }
+
   return (
-    <div className="flex items-center gap-3">
+    <Link to={targetPath} className="flex items-center gap-3 focus:outline-none hover:opacity-90 transition-opacity">
       {compact ? (
         // 紧凑模式：裁剪只保留最左侧的图形 Icon，微调大到 h-12 (48px)
         <img
@@ -18,6 +31,6 @@ export default function Logo({ compact = false }) {
           className="h-14 w-auto object-contain shrink-0"
         />
       )}
-    </div>
+    </Link>
   );
 }

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BarChart3,
@@ -483,11 +484,13 @@ export default function TalentSearch() {
             Manage all job roles published by TechNova Solutions and track your hiring pipeline.
           </p>
         </div>
-        <Button className="rounded-xl px-5 py-3">
-          <Plus size={18} />
-          Create New Role
-          <ChevronDown size={16} />
-        </Button>
+        <Link to="/employer/jobs">
+          <Button className="rounded-xl px-5 py-3">
+            <Plus size={18} />
+            Create New Role
+            <ChevronDown size={16} />
+          </Button>
+        </Link>
       </div>
 
       <div className="grid gap-4 xl:grid-cols-5">

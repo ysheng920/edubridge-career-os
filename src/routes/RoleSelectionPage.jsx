@@ -6,8 +6,8 @@ import Logo from '../components/Logo.jsx';
 
 const roles = [
   { title: 'Candidate / Student', icon: UserRound, description: 'Build evidence-backed readiness profiles and discover opportunities.', to: '/student/readiness-profile' },
-  { title: 'Employer', icon: Building2, description: 'Find job-ready talent with AI match explanations and evidence highlights.', to: '/employer/smart-matching' },
-  { title: 'University', icon: GraduationCap, description: 'Compare syllabus coverage with market demand and prioritize updates.', to: '/university/alignment-overview' },
+  { title: 'Employer', icon: Building2, description: 'Find job-ready talent with AI match explanations and evidence highlights.', to: '/employer/dashboard' },
+  { title: 'University', icon: GraduationCap, description: 'Compare syllabus coverage with market demand and prioritize updates.', to: '/university/cohort-analytics' },
 ];
 
 export default function RoleSelectionPage() {
