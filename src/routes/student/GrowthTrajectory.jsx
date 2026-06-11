@@ -393,11 +393,17 @@ function TimelineMilestone({ milestone, active, onClick }) {
           </div>
         ) : null}
       </div>
-      <div className={`relative z-10 mx-auto grid h-14 w-14 place-items-center rounded-full border-2 bg-white shadow-sm transition ${active ? 'border-primary text-primary ring-4 ring-primary/15' : 'border-slate-200 text-[#405082]'}`}>
-        <span className={`absolute -top-1 -right-1 h-3 w-3 rounded-full ${styles.dot}`} />
+      <div className={`relative z-10 mx-auto grid h-14 w-14 place-items-center rounded-full border-2 shadow-sm transition ${
+        active
+          ? 'border-primary bg-primary text-white shadow-primary/25 ring-4 ring-primary/20'
+          : 'border-slate-200 bg-white text-[#405082]'
+      }`}>
+        <span className={`absolute -top-1 -right-1 h-3.5 w-3.5 rounded-full border-2 border-white ${active ? 'bg-primary' : styles.dot}`} />
         <Icon size={26} />
       </div>
-      <h3 className={`mx-auto mt-4 min-h-[58px] max-w-[150px] text-sm font-black leading-5 transition ${active ? 'text-primary' : 'text-ink'}`}>{milestone.title}</h3>
+      <h3 className={`mx-auto mt-4 min-h-[58px] max-w-[160px] rounded-xl px-2 py-1.5 text-sm font-black leading-5 transition ${
+        active ? 'bg-violetSoft text-primary ring-1 ring-primary/20' : 'text-ink'
+      }`}>{milestone.title}</h3>
       <div className="mt-2 text-xs font-bold text-[#405082]">{milestone.date}</div>
       <p className="mx-auto mt-4 min-h-[72px] max-w-[150px] text-xs font-medium leading-5 text-[#405082]">{milestone.summary}</p>
       <Badge tone={styles.badge} className="mt-3">{milestone.tag}</Badge>

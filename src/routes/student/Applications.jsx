@@ -104,6 +104,29 @@ const applications = [
   },
 ];
 
+const nextStepToneStyles = {
+  purple: {
+    card: 'bg-violetSoft/45 border-primary/20 text-primary',
+    label: 'text-primary',
+  },
+  blue: {
+    card: 'bg-blue-50/70 border-blue-200 text-blue-700',
+    label: 'text-blue-700',
+  },
+  orange: {
+    card: 'bg-orange-50/70 border-orange-200 text-orange-600',
+    label: 'text-orange-600',
+  },
+  gray: {
+    card: 'bg-slate-50 border-slate-200 text-slate-600',
+    label: 'text-slate-600',
+  },
+  red: {
+    card: 'bg-rose-50/70 border-rose-200 text-rose-600',
+    label: 'text-rose-600',
+  },
+};
+
 const tabs = ['Overview', 'Evidence Alignment', 'AI Prep & Coach', 'Messages'];
 
 const timeline = [
@@ -265,13 +288,9 @@ function StatTile({ label, value, meta, icon, tone }) {
 
 function ApplicationCard({ application, active, onClick }) {
   const isOutcome = !!application.outcome;
-  const nextTone = isOutcome ? 'bg-rose-50 text-rose-600' : 'bg-violetSoft text-primary';
   const labelText = isOutcome ? 'Outcome' : 'Next Step';
   const detailText = isOutcome ? application.outcome : application.nextTitle;
-
-  const nextStepBg = isOutcome 
-    ? 'bg-rose-50/50 border-rose-100/80 text-rose-700' 
-    : 'bg-violetSoft/40 border-primary/10 text-primary';
+  const nextStepTone = nextStepToneStyles[application.statusTone] || nextStepToneStyles.purple;
 
   return (
     <button
@@ -298,8 +317,8 @@ function ApplicationCard({ application, active, onClick }) {
         </div>
 
         <div className="flex justify-start">
-          <div className={`rounded-xl border p-4 ${nextStepBg} w-full max-w-[210px]`}>
-            <div className={`text-[10px] font-black uppercase tracking-wider ${isOutcome ? 'text-rose-500' : 'text-primary'}`}>
+          <div className={`w-full max-w-[210px] rounded-xl border p-4 ${nextStepTone.card}`}>
+            <div className={`text-[10px] font-black uppercase tracking-wider ${nextStepTone.label}`}>
               {labelText}
             </div>
             <div className="mt-1.5 text-sm font-black text-ink leading-tight">

@@ -126,20 +126,23 @@ export default function EvidenceHub() {
       <div className="grid grid-cols-1 gap-7 xl:grid-cols-[minmax(0,1.45fr)_minmax(400px,0.72fr)] 2xl:grid-cols-[minmax(0,1.55fr)_minmax(430px,0.72fr)]">
         <Card>
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div>
+            <div className="min-w-0">
               <h2 className="text-2xl font-black tracking-[-0.02em] text-[#400094]">All Evidence Items (28)</h2>
-              <div className="mt-4 flex max-w-full gap-2 overflow-x-auto pb-2 custom-scroll">
-                {['All', 'Projects', 'Assignments', 'Posts', 'Achievements', 'Internships'].map((tab, index) => (
-                  <button key={tab} className={`shrink-0 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-bold ${index === 0 ? 'bg-violetSoft text-primary' : 'bg-slate-100 text-[#405082]'}`}>{tab}</button>
-                ))}
+              <div className="relative mt-4">
+                <div className="flex max-w-full gap-2 overflow-x-auto pb-2 pr-8 custom-scroll">
+                  {['All', 'Projects', 'Assignments', 'Posts', 'Achievements', 'Internships'].map((tab, index) => (
+                    <button key={tab} className={`shrink-0 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-bold ${index === 0 ? 'bg-violetSoft text-primary' : 'bg-slate-100 text-[#405082]'}`}>{tab}</button>
+                  ))}
+                </div>
+                <div className="pointer-events-none absolute bottom-2 right-0 top-0 w-12 bg-gradient-to-l from-white to-transparent" />
               </div>
             </div>
-            <div className="flex gap-3 lg:self-end lg:pb-2">
-              <label className="flex h-11 w-72 items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 text-muted shadow-sm">
+            <div className="flex min-w-0 shrink-0 gap-3 lg:mt-10">
+              <label className="flex h-11 w-56 items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 text-muted shadow-sm 2xl:w-64">
                 <Search size={17} />
                 <input className="w-full bg-transparent text-sm outline-none" placeholder="Search evidence..." />
               </label>
-              <Button variant="outline" className="h-11 px-4 py-0 text-sm"><Filter size={16} />Filter</Button>
+              <Button variant="outline" className="h-11 shrink-0 px-4 py-0 text-sm"><Filter size={16} />Filter</Button>
             </div>
           </div>
           <div className="mt-5 overflow-x-auto">
