@@ -211,6 +211,21 @@ export default function GrowthTrajectory() {
     });
   };
 
+  const handleMilestoneClick = (index) => {
+    setSelectedIndex(index);
+    setStartIndex((prev) => {
+      const maxStart = milestones.length - visibleItems;
+      const isRightEdgeItem = index >= prev + visibleItems - 1;
+      const hasMoreAfterSelection = index < milestones.length - 1;
+
+      if (isRightEdgeItem && hasMoreAfterSelection && prev < maxStart) {
+        return prev + 1;
+      }
+
+      return prev;
+    });
+  };
+
   return (
     <div className="space-y-7">
       <div className="grid grid-cols-1 gap-7 xl:grid-cols-[minmax(0,1fr)_390px]">
@@ -276,7 +291,7 @@ export default function GrowthTrajectory() {
                       <TimelineMilestone
                         milestone={milestone}
                         active={selectedIndex === index}
-                        onClick={() => setSelectedIndex(index)}
+                        onClick={() => handleMilestoneClick(index)}
                       />
                     </div>
                   ))}

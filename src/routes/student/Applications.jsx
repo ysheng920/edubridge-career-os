@@ -283,15 +283,15 @@ function ApplicationCard({ application, active, onClick }) {
       <div className="grid grid-cols-[80px_1fr_220px_140px] gap-6 items-center">
         <LogoBox logo={application.logo} />
         
-        <div className="min-w-0">
-          <div className="flex items-center gap-3 whitespace-nowrap">
-            <h3 className="text-xl font-black text-ink whitespace-nowrap">{application.company}</h3>
+        <div className="min-w-0 overflow-hidden">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+            <h3 className="min-w-0 max-w-full truncate text-xl font-black text-ink">{application.company}</h3>
             <Badge tone={application.statusTone} className="shrink-0">{application.status}</Badge>
           </div>
           
-          <div className="mt-2 text-base font-black text-ink">{application.role}</div>
+          <div className="mt-1 truncate text-base font-black text-ink">{application.role}</div>
           
-          <div className="mt-4 flex flex-wrap gap-5 text-sm font-semibold text-[#405082]">
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-[#405082]">
             <span className="flex items-center gap-1.5"><CalendarDays size={14} />Applied: {application.applied}</span>
             <span className="flex items-center gap-1.5"><Clock3 size={14} />Updated: {application.updated}</span>
           </div>
