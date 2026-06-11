@@ -7,10 +7,10 @@ import TopHeader from '../components/TopHeader.jsx';
 const items = [
   ['Student Cohort Analytics', Users, '/university/cohort-analytics'],
   ['Future-State Curriculum', BookOpenCheck, '/university/future-state-curriculum'],
-  ['Settings', Settings, '/university/settings'],
+  ['Settings', Settings, '/university/settings', true],
   ['Help & Support', HelpCircle, '/university/help'],
   ['Log Out', LogOut, '/login'],
-].map(([label, icon, to]) => ({ label, icon, to }));
+].map(([label, icon, to, dividerBefore]) => ({ label, icon, to, dividerBefore }));
 
 const routeInfo = {
   '/university/cohort-analytics': {
@@ -56,7 +56,7 @@ export default function UniversityLayout() {
           title={currentRoute.title}
           subtitle={currentRoute.subtitle}
         />
-        <div className="p-4 sm:p-6 lg:p-8">
+        <div className="px-4 py-4 sm:px-6 sm:py-6 lg:px-24 lg:py-8 2xl:px-40">
           <Outlet />
         </div>
       </main>

@@ -157,40 +157,40 @@ function CommandBullet({ icon: Icon, text }) {
 
 function PipelineHealth() {
   return (
-    <Card>
+    <Card className="p-5">
       <div className="flex items-start justify-between gap-4">
         <div>
           <h2 className="text-xl font-black text-ink">Pipeline Health <span className="ml-1 text-sm text-muted">ⓘ</span></h2>
           <p className="mt-2 text-sm font-medium text-[#405082]">Track your talent pipeline performance.</p>
         </div>
-        <button className="inline-flex h-11 items-center gap-8 rounded-xl border border-slate-200 bg-white px-4 text-sm font-black text-[#24366f]">
+        <button className="inline-flex h-10 items-center gap-8 rounded-lg border border-slate-200 bg-white px-4 text-sm font-black text-[#24366f]">
           All Jobs
           <ChevronDown size={15} />
         </button>
       </div>
 
-      <div className="mt-8 grid grid-cols-1 items-start gap-4 md:grid-cols-5">
+      <div className="mt-6 grid grid-cols-1 items-start gap-4 md:grid-cols-5">
         {pipelineStages.map(([label, value, rate, tone], index) => (
           <div key={label} className="relative">
-            <div className={`rounded-xl border p-4 text-center shadow-sm ${stageColor(tone)}`}>
-              <div className="text-sm font-black">{label}</div>
-              <div className="mt-2 text-2xl font-black text-ink">{value}</div>
+            <div className={`rounded-lg border px-3 py-3 text-center shadow-sm ${stageColor(tone)}`}>
+              <div className="text-xs font-black">{label}</div>
+              <div className="mt-1.5 text-2xl font-black text-ink">{value}</div>
             </div>
-            {rate ? <div className="mt-3 text-center text-xs font-bold text-[#405082]">{rate}<br /><span className="font-medium text-muted">conversion rate</span></div> : null}
-            {index < pipelineStages.length - 1 ? <ArrowRight className="absolute right-[-18px] top-9 hidden text-[#405082] md:block" size={18} /> : null}
+            {rate ? <div className="mt-2 text-center text-xs font-bold text-[#405082]">{rate}<br /><span className="font-medium text-muted">conversion rate</span></div> : null}
+            {index < pipelineStages.length - 1 ? <ArrowRight className="absolute right-[-18px] top-7 hidden text-[#405082] md:block" size={18} /> : null}
           </div>
         ))}
       </div>
 
-      <div className="mt-6 grid grid-cols-1 overflow-hidden rounded-xl border border-slate-200 bg-white md:grid-cols-3">
+      <div className="mt-5 grid grid-cols-1 overflow-hidden rounded-xl border border-slate-200 bg-white md:grid-cols-3">
         {pipelineMetrics.map(([label, value, delta, Icon, tone]) => (
-          <div key={label} className="flex items-center gap-4 border-slate-100 p-4 first:border-l-0 md:border-l">
-            <span className={`grid h-11 w-11 place-items-center rounded-full border ${toneClasses(tone)}`}>
-              <Icon size={20} />
+          <div key={label} className="flex items-center gap-4 border-slate-100 px-4 py-3 first:border-l-0 md:border-l">
+            <span className={`grid h-10 w-10 place-items-center rounded-full border ${toneClasses(tone)}`}>
+              <Icon size={19} />
             </span>
             <div>
               <div className="text-xs font-medium text-muted">{label}</div>
-              <div className="mt-1 text-lg font-black text-ink">{value}</div>
+              <div className="mt-0.5 text-lg font-black text-ink">{value}</div>
               <div className="text-xs font-bold text-emerald-600">+ {delta}</div>
             </div>
           </div>
