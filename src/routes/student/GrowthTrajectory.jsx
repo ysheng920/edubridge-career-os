@@ -2,7 +2,6 @@ import {
   ArrowRight,
   Brain,
   BriefcaseBusiness,
-  Check,
   ChevronLeft,
   ChevronRight,
   Cloud,
@@ -18,6 +17,7 @@ import {
   Sparkles,
   Star,
   Target,
+  TriangleAlert,
   Trophy,
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -127,31 +127,19 @@ const analysisCards = [
     title: 'Trajectory Signal',
     icon: LineChart,
     tone: 'purple',
-    text: 'Clear transition from programming foundation to full-stack system building and AI application development.',
-    badge: 'Strong Progress',
+    text: 'Clear progression from programming fundamentals to full-stack and AI projects.',
   },
   {
-    title: 'Strength Pattern',
+    title: 'Evidence Pattern',
     icon: Star,
     tone: 'green',
-    items: [
-      'Consistent project-based learning',
-      'Strong hands-on builder profile',
-      'Connects frontend, backend, cloud, and AI tools',
-      'Good internship exposure in real-world analytics',
-    ],
-    badge: 'Strong Foundation',
+    text: 'Strong evidence from projects, GitHub repositories, FYP and internship work in AI and data applications.',
   },
   {
-    title: 'Next Risk Flag',
-    icon: Target,
+    title: 'Current Gap / Risk',
+    icon: TriangleAlert,
     tone: 'orange',
-    items: [
-      'AI model evaluation & metrics',
-      'Cloud deployment & DevOps',
-      'System design and scalability experience',
-    ],
-    badge: 'Needs Focus',
+    text: 'To advance into AI roles, you need stronger evidence in model evaluation, cloud deployment and system design.',
   },
 ];
 
@@ -187,7 +175,7 @@ const toneStyles = {
 export default function GrowthTrajectory() {
   const [selectedIndex, setSelectedIndex] = useState(6);
   const selected = milestones[selectedIndex];
-  const [startIndex, setStartIndex] = useState(0);
+  const [startIndex, setStartIndex] = useState(4);
   const visibleItems = 4;
 
   const handleNext = () => {
@@ -215,10 +203,16 @@ export default function GrowthTrajectory() {
     setStartIndex((prev) => {
       const maxStart = milestones.length - visibleItems;
       const isRightEdgeItem = index >= prev + visibleItems - 1;
+      const isLeftEdgeItem = index <= prev;
       const hasMoreAfterSelection = index < milestones.length - 1;
+      const hasMoreBeforeSelection = index > 0;
 
       if (isRightEdgeItem && hasMoreAfterSelection && prev < maxStart) {
         return prev + 1;
+      }
+
+      if (isLeftEdgeItem && hasMoreBeforeSelection && prev > 0) {
+        return prev - 1;
       }
 
       return prev;
@@ -352,16 +346,7 @@ export default function GrowthTrajectory() {
           </Card>
 
           <div className="grid grid-cols-1 gap-7 2xl:grid-cols-[1.05fr_0.95fr]">
-            <Card>
-              <h2 className="text-xl font-black text-ink">AI Trajectory Analysis</h2>
-              <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
-                {analysisCards.map((card) => <AnalysisCard key={card.title} card={card} />)}
-              </div>
-              <Button variant="outline" className="mx-auto mt-6 flex w-full max-w-[340px] justify-center py-3">
-                View Skill Gaps & 90-Day Plan
-                <ArrowRight size={17} />
-              </Button>
-            </Card>
+            <TrajectoryRecommendationCard />
 
             <Card>
               <div className="flex items-center justify-between gap-4">
@@ -519,32 +504,40 @@ function SelectedMilestonePanel({ milestone }) {
   );
 }
 
-function AnalysisCard({ card }) {
-  const Icon = card.icon;
-  const styles = toneStyles[card.tone];
-
+function TrajectoryRecommendationCard() {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-      <div className="flex items-center gap-3">
-        <span className={`grid h-11 w-11 place-items-center rounded-lg border ${styles.icon}`}>
-          <Icon size={22} />
-        </span>
-        <h3 className="font-black text-ink">{card.title}</h3>
+    <Card>
+      <h2 className="flex items-center gap-3 text-xl font-black text-ink">
+        <Brain size={22} className="text-primary" />
+        Why AI Recommends This Direction
+      </h2>
+
+      <div className="mt-5 space-y-3">
+        {analysisCards.map((card) => {
+          const Icon = card.icon;
+          const styles = toneStyles[card.tone];
+          return (
+            <div key={card.title} className="grid grid-cols-[58px_1fr] gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <span className={`grid h-14 w-14 place-items-center rounded-xl border ${styles.icon}`}>
+                <Icon size={27} />
+              </span>
+              <div>
+                <h3 className="text-base font-black text-ink">{card.title}</h3>
+                <p className="mt-1.5 text-sm font-medium leading-6 text-[#405082]">{card.text}</p>
+              </div>
+            </div>
+          );
+        })}
       </div>
-      {card.items ? (
-        <ul className="mt-5 space-y-2 text-sm font-medium leading-6 text-[#405082]">
-          {card.items.map((item) => (
-            <li key={item} className="flex items-start gap-2">
-              <Check size={15} className="mt-1 shrink-0 text-emerald-600" />
-              {item}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="mt-5 text-sm font-medium leading-7 text-[#405082]">{card.text}</p>
-      )}
-      <Badge tone={styles.badge} className="mt-5">{card.badge}</Badge>
-    </div>
+
+      <div className="mt-4 flex items-center justify-between gap-4 rounded-xl bg-violetSoft p-4">
+        <div>
+          <div className="text-base font-black text-primary">AI Confidence in This Direction</div>
+          <p className="mt-1 text-sm font-medium leading-5 text-[#405082]">Based on your skills, evidence quality, and growth consistency.</p>
+        </div>
+        <div className="text-4xl font-black text-primary">86%</div>
+      </div>
+    </Card>
   );
 }
 

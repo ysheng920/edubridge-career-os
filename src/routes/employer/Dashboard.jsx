@@ -3,13 +3,15 @@ import {
   BriefcaseBusiness,
   CalendarDays,
   CheckCheck,
-  Cloud,
+  ChevronDown,
   Download,
-  Lightbulb,
-  LineChart,
-  MapPin,
-  ShieldCheck,
+  Eye,
+  MoreVertical,
+  Send,
+  Sparkles,
   Star,
+  Timer,
+  TrendingUp,
   UsersRound,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -17,333 +19,373 @@ import Avatar from '../../components/Avatar.jsx';
 import Badge from '../../components/Badge.jsx';
 import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
+import ProgressBar from '../../components/ProgressBar.jsx';
 import { useEmployerPortal } from '../../context/EmployerPortalContext.jsx';
 
-const kpis = [
+const commandStats = [
   ['Active Jobs', '18', '12%', BriefcaseBusiness, 'purple'],
-  ['Total Applicants', '1,248', '18%', BriefcaseBusiness, 'green'],
-  ['Shortlisted', '256', '15%', ShieldCheck, 'blue'],
+  ['Candidates', '1,248', '18%', UsersRound, 'green'],
   ['Interviews', '72', '8%', UsersRound, 'orange'],
   ['Hired', '14', '27%', CheckCheck, 'teal'],
 ];
 
-const topJobs = [
-  ['AI Application Developer (Intern)', 'Internship • Kuala Lumpur', 342, '2.3%', 'purple'],
-  ['Data Analyst (Intern)', 'Internship • Remote', 275, '1.8%', 'blue'],
-  ['Software Engineer', 'Full-time • Petaling Jaya', 198, '1.5%', 'green'],
-  ['Cloud Engineer', 'Full-time • Kuala Lumpur', 143, '1.2%', 'orange'],
-  ['Product Analyst', 'Full-time • Remote', 98, '1.1%', 'pink'],
+const pipelineStages = [
+  ['Applicants', '1,248', '20.5%', 'purple'],
+  ['Shortlisted', '256', '28.1%', 'blue'],
+  ['Interviews', '72', '38.9%', 'orange'],
+  ['Offers', '28', '50.0%', 'green'],
+  ['Hired', '14', '', 'teal'],
 ];
 
-const recentApplications = [
-  ['cand-101', 'Vianne Chong', 'AI Application Developer (Intern)', 'Applied 2 hours ago', 96],
-  ['cand-102', 'Tan Wei Ming', 'AI Application Developer (Intern)', 'Applied 5 hours ago', 89],
-  ['cand-103', 'Nur Aina Binti', 'Data Analyst (Intern)', 'Today', 82],
-  ['cand-104', 'Lim Jun Jie', 'Software Engineer', 'Today', 78],
-  ['cand-105', 'Ong Jia Yi', 'Data Analyst (Intern)', 'Yesterday', 72],
+const pipelineMetrics = [
+  ['Avg. Time to Hire', '28 days', '4 days vs last week', Timer, 'blue'],
+  ['Pipeline Conversion Rate', '1.1%', '0.3pp vs last week', TrendingUp, 'purple'],
+  ['Offer Acceptance Rate', '82%', '5pp vs last week', CheckCheck, 'pink'],
 ];
 
-const matchingHighlights = [
-  ['cand-101', 'Vianne Chong', 'AI Application Developer (Intern)', ['Python', 'LLM', 'RAG', 'FastAPI'], 96, 'orange'],
-  ['cand-102', 'Tan Wei Ming', 'AI Application Developer (Intern)', ['Python', 'AWS', 'Docker', 'SQL'], 89, 'green'],
-  ['cand-103', 'Nur Aina Binti', 'Data Analyst (Intern)', ['Python', 'SQL', 'ML', 'Power BI'], 82, 'pink'],
-  ['cand-104', 'Lim Jun Jie', 'Software Engineer', ['Java', 'Spring', 'AWS', 'MySQL'], 78, 'blue'],
+const roleRows = [
+  ['AI Engineer Intern', 4, 342, 86, 12, '3.5%', 'purple'],
+  ['Data Analyst Intern', 3, 275, 78, 8, '2.9%', 'blue'],
+  ['Software Engineer Intern', 5, 198, 75, 6, '3.0%', 'green'],
+  ['Cloud Engineer Intern', 2, 143, 74, 4, '2.8%', 'orange'],
+  ['Product Intern', 4, 98, 71, 3, '3.1%', 'pink'],
 ];
 
-const upcomingInterviews = [
-  ['cand-101', 'Vianne Chong', 'AI Application Developer (Intern)', '20 May 2025', '10:00 AM'],
-  ['cand-102', 'Tan Wei Ming', 'AI Application Developer (Intern)', '20 May 2025', '02:00 PM'],
-  ['cand-103', 'Nur Aina Binti', 'Data Analyst (Intern)', '21 May 2025', '11:00 AM'],
+const actionItems = [
+  ['cand-101', 'Schedule interview with Vianne Chong', 'AI Engineer Intern - 96% match', 'Schedule', 'primary'],
+  ['review', 'Review 8 new high-potential candidates', 'Strong LLM/RAG and Python evidence', 'Review', 'outline'],
+  ['offers', 'Follow up with 3 pending offers', 'Response pending for 4+ days', 'View', 'outline'],
 ];
 
-function iconTone(tone) {
+const activities = [
+  ['NK', 'New candidate Nur Aina applied for AI Engineer Intern', '2 minutes ago', 'purple'],
+  ['TW', 'Tan Wei Ming moved to Interview stage', '1 hour ago', 'purple'],
+  ['check', 'Alicia Wong hired for Data Analyst Intern', '3 hours ago', 'green'],
+];
+
+function toneClasses(tone) {
   const tones = {
-    purple: 'bg-violetSoft text-primary',
-    green: 'bg-emerald-50 text-emerald-600',
-    blue: 'bg-blue-50 text-blue-600',
-    orange: 'bg-orange-50 text-orange-500',
-    teal: 'bg-teal-50 text-teal-600',
-    pink: 'bg-rose-50 text-rose-500',
+    purple: 'bg-violetSoft text-primary border-primary/15',
+    green: 'bg-emerald-50 text-emerald-600 border-emerald-100',
+    blue: 'bg-blue-50 text-blue-600 border-blue-100',
+    orange: 'bg-orange-50 text-orange-500 border-orange-100',
+    teal: 'bg-teal-50 text-teal-600 border-teal-100',
+    pink: 'bg-rose-50 text-rose-500 border-rose-100',
   };
   return tones[tone] || tones.purple;
 }
 
-function KpiCard({ label, value, delta, icon: Icon, tone }) {
-  return (
-    <Card className="rounded-2xl p-6">
-      <div className="flex items-center gap-5">
-        <div className={`grid h-16 w-16 place-items-center rounded-full ${iconTone(tone)}`}>
-          <Icon size={28} />
-        </div>
-        <div>
-          <p className="text-sm font-black text-ink">{label}</p>
-          <p className="mt-2 text-3xl font-black text-ink">{value}</p>
-          <p className="mt-3 text-xs font-bold text-emerald-600">↑ {delta} <span className="text-muted">vs last week</span></p>
-        </div>
-      </div>
-    </Card>
-  );
+function stageColor(tone) {
+  const tones = {
+    purple: 'border-primary bg-violetSoft text-primary',
+    blue: 'border-blue-400 bg-blue-50 text-blue-600',
+    orange: 'border-orange-400 bg-orange-50 text-orange-600',
+    green: 'border-emerald-400 bg-emerald-50 text-emerald-600',
+    teal: 'border-teal-400 bg-teal-50 text-teal-600',
+    pink: 'border-rose-400 bg-rose-50 text-rose-600',
+  };
+  return tones[tone] || tones.purple;
 }
 
-function PipelineFunnel() {
-  const stages = [
-    ['Applicants', '1,248', '', 'bg-primary'],
-    ['Shortlisted', '256', '(20.5%)', 'bg-blue-400'],
-    ['Interviews', '72', '(5.8%)', 'bg-orange-400'],
-    ['Offers', '28', '(2.2%)', 'bg-amber-400'],
-    ['Hired', '14', '(1.1%)', 'bg-emerald-500'],
-  ];
-
+function CommandStat({ item }) {
+  const [label, value, delta, Icon, tone] = item;
   return (
-    <Card className="rounded-2xl p-6">
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg font-black text-ink">Pipeline Overview</h2>
-        <button className="focus-ring inline-flex h-10 items-center gap-8 rounded-lg border border-slate-200 px-4 text-sm font-bold text-ink">
-          All Jobs
-          <ArrowRight size={14} className="rotate-90" />
-        </button>
+    <div className="flex items-center gap-4 border-slate-100 px-5 py-3 first:border-l-0 lg:border-l">
+      <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-full border ${toneClasses(tone)}`}>
+        <Icon size={24} />
+      </span>
+      <div>
+        <div className="text-2xl font-black text-ink">{value}</div>
+        <div className="mt-1 text-xs font-black text-[#405082]">{label}</div>
+        <div className="mt-2 text-xs font-bold text-emerald-600">+ {delta} <span className="text-muted">vs last week</span></div>
       </div>
-      <div className="mt-8 grid gap-7 xl:grid-cols-[190px_1fr_150px]">
-        <div className="space-y-7">
-          {stages.map(([label, value, pct, color]) => (
-            <div key={label} className="grid grid-cols-[18px_1fr_auto] items-center gap-3 text-sm">
-              <span className={`h-2.5 w-2.5 rounded-full ${color}`} />
-              <span className="font-medium text-[#24366f]">{label}</span>
-              <span className="font-black text-ink">{value} <span className="ml-1 font-medium text-muted">{pct}</span></span>
-            </div>
-          ))}
-        </div>
-        <div className="flex flex-col items-center justify-center gap-1">
-          {[
-            ['w-[230px]', 'h-14', 'bg-gradient-to-b from-violet-300 to-violet-500'],
-            ['w-[205px]', 'h-14', 'bg-gradient-to-b from-blue-300 to-blue-500'],
-            ['w-[160px]', 'h-14', 'bg-gradient-to-b from-teal-300 to-teal-500'],
-            ['w-[110px]', 'h-14', 'bg-gradient-to-b from-amber-300 to-orange-500'],
-            ['w-[58px]', 'h-12', 'bg-gradient-to-b from-emerald-300 to-emerald-600'],
-          ].map(([width, height, color], index) => (
-            <div key={index} className={`${width} ${height} ${color} rounded-b-[18px] rounded-t-md`} />
-          ))}
-        </div>
-        <div className="space-y-4 border-l border-slate-200 pl-5">
-          <MiniMetric label="Conversion Rate" value="1.1%" delta="+0.3pp vs last week" />
-          <MiniMetric label="Avg. Time to Hire" value="28 days" delta="-4 days vs last week" />
-        </div>
-      </div>
-    </Card>
-  );
-}
-
-function MiniMetric({ label, value, delta }) {
-  return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4">
-      <p className="text-xs font-black text-muted">{label}</p>
-      <p className="mt-3 text-2xl font-black text-ink">{value}</p>
-      <p className="mt-3 text-xs font-bold text-emerald-600">↓ {delta}</p>
     </div>
   );
 }
 
-function ApplicationsTrend() {
-  const points = '20,175 55,145 86,120 120,103 156,100 188,78 222,94 254,112 288,98 322,82 354,50 388,70 420,58 455,76 488,58';
+function CommandCenter() {
   return (
-    <Card className="rounded-2xl p-6">
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg font-black text-ink">Applications Trend</h2>
-        <button className="focus-ring inline-flex h-10 items-center gap-4 rounded-lg border border-slate-200 px-4 text-sm font-bold text-ink">Last 30 Days <ArrowRight size={14} className="rotate-90" /></button>
-      </div>
-      <div className="mt-6 h-[275px]">
-        <svg viewBox="0 0 520 240" className="h-full w-full overflow-visible">
-          {[0, 1, 2, 3, 4].map((line) => (
-            <line key={line} x1="40" x2="500" y1={30 + line * 42} y2={30 + line * 42} stroke="#edf0f8" />
-          ))}
-          {[40, 150, 260, 370, 480].map((x) => (
-            <line key={x} x1={x} x2={x} y1="22" y2="198" stroke="#f1f3f9" />
-          ))}
-          <path d={`M ${points} L 488 198 L 20 198 Z`} fill="url(#trendFill)" opacity="0.85" />
-          <polyline points={points} fill="none" stroke="#5f33e1" strokeWidth="3" />
-          {points.split(' ').map((point) => {
-            const [x, y] = point.split(',');
-            return <circle key={point} cx={x} cy={y} r="4" fill="#5f33e1" stroke="#fff" strokeWidth="2" />;
-          })}
-          <rect x="300" y="55" width="120" height="58" rx="8" fill="white" stroke="#dfe3f2" />
-          <text x="314" y="78" className="fill-ink text-[12px] font-bold">10 May 2025</text>
-          <text x="314" y="99" className="fill-primary text-[11px]">Applications: 186</text>
-          <text x="40" y="226" className="fill-muted text-[11px]">19 Apr</text>
-          <text x="150" y="226" className="fill-muted text-[11px]">26 Apr</text>
-          <text x="260" y="226" className="fill-muted text-[11px]">3 May</text>
-          <text x="370" y="226" className="fill-muted text-[11px]">10 May</text>
-          <text x="472" y="226" className="fill-muted text-[11px]">17 May</text>
-          <defs>
-            <linearGradient id="trendFill" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor="#a78bfa" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#fff" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-      <div className="grid grid-cols-2 gap-8 border-t border-slate-100 pt-4">
-        <div>
-          <p className="text-xs font-medium text-muted">Total Applications</p>
-          <p className="mt-1 text-xl font-black text-ink">1,248</p>
-          <p className="mt-1 text-xs font-bold text-emerald-600">↑ 18% <span className="text-muted">vs last 30 days</span></p>
+    <Card className="overflow-hidden border-primary/15 bg-gradient-to-r from-white via-violetSoft/55 to-white p-0 shadow-lg shadow-primary/5">
+      <div className="relative grid gap-5 px-7 py-5 xl:grid-cols-[1fr_0.95fr]">
+        <div className="relative z-10">
+          <div className="flex items-center gap-2 text-base font-black text-ink">
+            <Sparkles size={19} className="text-primary" />
+            AI Hiring Command Center
+          </div>
+          <h2 className="mt-3 text-3xl font-black tracking-[-0.03em] text-ink">Good morning, TechNova Solutions!</h2>
+          <p className="mt-2 text-base font-medium text-[#405082]">Here&apos;s what AI suggests you focus on today.</p>
+
+          <div className="mt-4 space-y-3">
+            <CommandBullet icon={CalendarDays} text={<><strong>3</strong> candidates are ready for <strong>interview scheduling</strong>.</>} />
+            <CommandBullet icon={Star} text={<><strong>2 high-potential candidates</strong> should be contacted within 48 hours.</>} />
+            <CommandBullet icon={TrendingUp} text={<><strong>AI Engineer Intern</strong> has the strongest candidate pool this week.</>} />
+          </div>
         </div>
-        <div>
-          <p className="text-xs font-medium text-muted">Daily Average</p>
-          <p className="mt-1 text-xl font-black text-ink">41.6</p>
-          <p className="mt-1 text-xs font-bold text-emerald-600">↑ 18% <span className="text-muted">vs last 30 days</span></p>
+
+        <div className="relative z-10 flex flex-col justify-between gap-5">
+          <div className="flex justify-end gap-3">
+            <button className="inline-flex h-11 items-center gap-3 rounded-xl border border-primary/20 bg-white px-4 text-sm font-black text-[#24366f] shadow-sm">
+              <CalendarDays size={16} className="text-primary" />
+              12 May - 18 May 2025
+              <ChevronDown size={15} />
+            </button>
+            <Button variant="outline" className="h-11 rounded-xl px-5 text-sm">
+              <Download size={16} />
+              Export Dashboard
+            </Button>
+          </div>
+          <div className="grid overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg shadow-primary/5 sm:grid-cols-2 lg:grid-cols-4">
+            {commandStats.map((item) => <CommandStat key={item[0]} item={item} />)}
+          </div>
         </div>
+        <div className="pointer-events-none absolute right-[19%] top-10 h-20 w-20 rounded-full bg-primary/20 blur-xl" />
       </div>
     </Card>
   );
 }
 
-function TopJobs() {
+function CommandBullet({ icon: Icon, text }) {
   return (
-    <Card className="rounded-2xl p-6">
-      <div className="mb-6 flex items-center justify-between">
-        <h2 className="text-lg font-black text-ink">Top Performing Jobs</h2>
-        <Link to="/employer/talent-search" className="text-sm font-black text-primary">View all jobs</Link>
+    <div className="flex items-center gap-3 text-sm font-medium text-[#24366f]">
+      <span className="grid h-8 w-8 place-items-center rounded-full bg-violetSoft text-primary">
+        <Icon size={16} />
+      </span>
+      <span className="[&_strong]:font-black [&_strong]:text-primary">{text}</span>
+    </div>
+  );
+}
+
+function PipelineHealth() {
+  return (
+    <Card>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-black text-ink">Pipeline Health <span className="ml-1 text-sm text-muted">ⓘ</span></h2>
+          <p className="mt-2 text-sm font-medium text-[#405082]">Track your talent pipeline performance.</p>
+        </div>
+        <button className="inline-flex h-11 items-center gap-8 rounded-xl border border-slate-200 bg-white px-4 text-sm font-black text-[#24366f]">
+          All Jobs
+          <ChevronDown size={15} />
+        </button>
       </div>
-      <div className="space-y-6">
-        {topJobs.map(([title, meta, applications, conversion, tone]) => (
-          <div key={title} className="grid grid-cols-[50px_1fr_74px_74px] items-center gap-3">
-            <div className={`grid h-11 w-11 place-items-center rounded-xl ${iconTone(tone)}`}>
-              <BriefcaseBusiness size={21} />
+
+      <div className="mt-8 grid grid-cols-1 items-start gap-4 md:grid-cols-5">
+        {pipelineStages.map(([label, value, rate, tone], index) => (
+          <div key={label} className="relative">
+            <div className={`rounded-xl border p-4 text-center shadow-sm ${stageColor(tone)}`}>
+              <div className="text-sm font-black">{label}</div>
+              <div className="mt-2 text-2xl font-black text-ink">{value}</div>
             </div>
-            <div className="min-w-0">
-              <p className="truncate font-black text-ink">{title}</p>
-              <p className="mt-1 text-xs font-medium text-muted">{meta}</p>
-            </div>
+            {rate ? <div className="mt-3 text-center text-xs font-bold text-[#405082]">{rate}<br /><span className="font-medium text-muted">conversion rate</span></div> : null}
+            {index < pipelineStages.length - 1 ? <ArrowRight className="absolute right-[-18px] top-9 hidden text-[#405082] md:block" size={18} /> : null}
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-6 grid grid-cols-1 overflow-hidden rounded-xl border border-slate-200 bg-white md:grid-cols-3">
+        {pipelineMetrics.map(([label, value, delta, Icon, tone]) => (
+          <div key={label} className="flex items-center gap-4 border-slate-100 p-4 first:border-l-0 md:border-l">
+            <span className={`grid h-11 w-11 place-items-center rounded-full border ${toneClasses(tone)}`}>
+              <Icon size={20} />
+            </span>
             <div>
-              <p className="text-xs font-medium text-muted">Applications</p>
-              <p className="mt-1 text-lg font-black text-ink">{applications}</p>
-              <div className="mt-2 h-1.5 rounded-full bg-slate-100"><div className="h-full w-4/5 rounded-full bg-emerald-500" /></div>
-            </div>
-            <div>
-              <p className="text-xs font-medium text-muted">Conversion</p>
-              <p className="mt-1 text-lg font-black text-ink">{conversion}</p>
+              <div className="text-xs font-medium text-muted">{label}</div>
+              <div className="mt-1 text-lg font-black text-ink">{value}</div>
+              <div className="text-xs font-bold text-emerald-600">+ {delta}</div>
             </div>
           </div>
         ))}
       </div>
-      <Link to="/employer/talent-search" className="mt-7 inline-flex items-center gap-2 text-sm font-black text-primary">
-        View all jobs
-        <ArrowRight size={15} />
-      </Link>
     </Card>
   );
 }
 
-function RecentApplications({ talentById }) {
+function RecommendedActions({ talentById }) {
   return (
-    <Card className="rounded-2xl p-6">
-      <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-lg font-black text-ink">Recent Applications</h2>
-        <Link to="/employer/hiring-pipeline" className="text-sm font-black text-primary">View all</Link>
-      </div>
-      <div className="divide-y divide-slate-100">
-        {recentApplications.map(([id, name, role, time, score]) => {
-          const candidate = talentById[id];
-          return (
-            <div key={name} className="grid grid-cols-[44px_1fr_120px_74px] items-center gap-4 py-3">
-              <Avatar src={candidate?.avatar} name={name} size="sm" className="ring-2" />
-              <div>
-                <p className="font-black text-ink">{name}</p>
-                <p className="mt-1 text-xs font-medium text-muted">{role}</p>
-              </div>
-              <p className="text-xs font-medium text-muted">{time}</p>
-              <p className="text-right text-lg font-black text-emerald-600">{score}%<span className="block text-xs font-medium text-muted">Match</span></p>
-            </div>
-          );
-        })}
-      </div>
-      <Link to="/employer/hiring-pipeline" className="mt-5 inline-flex items-center gap-2 text-sm font-black text-primary">
-        View all applications
-        <ArrowRight size={15} />
-      </Link>
-    </Card>
-  );
-}
-
-function MatchingHighlights({ talentById }) {
-  return (
-    <Card className="rounded-2xl p-6">
-      <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-lg font-black text-ink">Smart Matching Highlights</h2>
-        <Link to="/employer/smart-matching" className="text-sm font-black text-primary">View all matches</Link>
-      </div>
-      <div className="divide-y divide-slate-100">
-        {matchingHighlights.map(([id, name, role, tags, score, tone]) => {
-          const candidate = talentById[id];
-          return (
-            <div key={name} className="grid grid-cols-[44px_1fr_auto] items-center gap-4 py-3">
-              <div className={`grid h-10 w-10 place-items-center rounded-full ${iconTone(tone)}`}>
-                <Star size={20} />
-              </div>
-              <div>
-                <p className="font-black text-ink">{name}</p>
-                <p className="mt-1 text-xs font-medium text-muted">{candidate?.workPreferences?.[0] || role}</p>
-                <div className="mt-2 flex flex-wrap gap-2">{tags.map((tag) => <Badge key={tag}>{tag}</Badge>)}</div>
-              </div>
-              <Badge tone="green">{score}% Match</Badge>
-            </div>
-          );
-        })}
-      </div>
-      <Link to="/employer/smart-matching" className="mt-5 inline-flex items-center gap-2 text-sm font-black text-primary">
-        Explore more talent
-        <ArrowRight size={15} />
-      </Link>
-    </Card>
-  );
-}
-
-function UpcomingInterviews({ talentById }) {
-  return (
-    <Card className="rounded-2xl p-6">
-      <div className="mb-5 flex items-center justify-between">
-        <h2 className="text-lg font-black text-ink">Upcoming Interviews</h2>
-        <Link to="/employer/hiring-pipeline" className="text-sm font-black text-primary">View calendar</Link>
-      </div>
-      <div className="space-y-5">
-        {upcomingInterviews.map(([id, name, role, date, time]) => {
-          const candidate = talentById[id];
-          return (
-            <div key={name} className="grid grid-cols-[44px_1fr_100px] items-center gap-3">
-              <Avatar src={candidate?.avatar} name={name} size="sm" className="ring-2" />
-              <div>
-                <p className="font-black text-ink">{name}</p>
-                <p className="mt-1 text-xs font-medium text-muted">{role}</p>
-              </div>
-              <p className="text-right text-xs font-medium text-[#24366f]"><CalendarDays size={14} className="mr-1 inline text-primary" />{date}<br />{time}</p>
-            </div>
-          );
-        })}
-      </div>
-      <Link to="/employer/hiring-pipeline" className="mt-6 inline-flex items-center gap-2 text-sm font-black text-primary">
-        View all interviews
-        <ArrowRight size={15} />
-      </Link>
-    </Card>
-  );
-}
-
-function EarlyEngagementCard() {
-  return (
-    <Card className="rounded-2xl p-6">
-      <div className="flex items-center justify-between gap-4">
-        <div className="grid h-16 w-16 place-items-center rounded-full bg-violetSoft text-primary">
-          <UsersRound size={31} />
+    <Card>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-black text-ink">AI Recommended Actions</h2>
+          <p className="mt-2 text-sm font-medium text-[#405082]">Personalized actions to optimize your hiring.</p>
         </div>
-        <Link to="/employer/early-engagement" className="self-start text-sm font-black text-primary">View campaigns</Link>
+        <Link to="/employer/smart-matching" className="inline-flex items-center gap-2 text-sm font-black text-primary">
+          View all actions
+          <ArrowRight size={15} />
+        </Link>
       </div>
-      <div className="mt-4">
-        <p className="text-sm font-black text-ink">Early Engagement Status</p>
-        <p className="mt-2 text-3xl font-black text-ink">128</p>
-        <div className="flex items-center justify-between">
-          <p className="text-xs font-medium text-muted">Engaged Talent in Pipeline</p>
-          <p className="text-xs font-bold text-emerald-600">↑ 20% <span className="text-muted">vs last week</span></p>
+
+      <div className="mt-5 space-y-3">
+        {actionItems.map(([id, title, text, action, variant], index) => {
+          const candidate = talentById[id];
+          const Icon = index === 1 ? UsersRound : index === 2 ? BriefcaseBusiness : null;
+          return (
+            <div key={title} className="grid grid-cols-[52px_1fr_auto_28px] items-center gap-4 rounded-xl border border-slate-200 bg-white p-4">
+              {candidate ? (
+                <Avatar src={candidate.avatar} name={candidate.name} size="md" />
+              ) : (
+                <span className={`grid h-12 w-12 place-items-center rounded-full border ${toneClasses(index === 1 ? 'blue' : 'orange')}`}>
+                  <Icon size={23} />
+                </span>
+              )}
+              <div>
+                <div className="font-black text-ink">{title}</div>
+                <div className="mt-1 text-sm font-medium text-[#405082]">{text}</div>
+              </div>
+              <Button variant={variant === 'primary' ? 'solid' : 'outline'} className="h-10 rounded-lg px-5 text-sm">
+                {action}
+              </Button>
+              <button className="text-[#405082]">
+                <MoreVertical size={18} />
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    </Card>
+  );
+}
+
+function RolePerformance() {
+  return (
+    <Card>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-end gap-4">
+          <h2 className="text-xl font-black text-ink">Role Performance</h2>
+          <p className="text-sm font-medium text-[#405082]">Overview of your job roles and hiring performance.</p>
         </div>
+        <Link to="/employer/talent-search" className="inline-flex items-center gap-2 text-sm font-black text-primary">
+          View all jobs
+          <ArrowRight size={15} />
+        </Link>
+      </div>
+
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[960px] border-collapse text-left">
+          <thead>
+            <tr className="border-y border-slate-100 text-xs font-black text-muted">
+              <th className="py-3 pl-4">Role</th>
+              <th className="py-3">Active Jobs</th>
+              <th className="py-3">Candidates</th>
+              <th className="py-3">Avg. Match Score</th>
+              <th className="py-3">Interviews</th>
+              <th className="py-3">Conversion Rate</th>
+              <th className="py-3">Trend (vs last 30 days)</th>
+              <th className="py-3">Action</th>
+              <th className="py-3"></th>
+            </tr>
+          </thead>
+          <tbody>
+            {roleRows.map((row) => <RoleRow key={row[0]} row={row} />)}
+          </tbody>
+        </table>
+      </div>
+    </Card>
+  );
+}
+
+function RoleRow({ row }) {
+  const [role, jobs, candidates, score, interviews, conversion, tone] = row;
+  return (
+    <tr className="border-b border-slate-100 text-sm">
+      <td className="py-3 pl-4">
+        <div className="flex items-center gap-3">
+          <span className={`grid h-8 w-8 place-items-center rounded-lg border ${toneClasses(tone)}`}>
+            <BriefcaseBusiness size={16} />
+          </span>
+          <span className="font-black text-[#24366f]">{role}</span>
+        </div>
+      </td>
+      <td className="font-bold text-[#24366f]">{jobs}</td>
+      <td className="font-bold text-[#24366f]">{candidates}</td>
+      <td>
+        <div className="flex items-center gap-3">
+          <span className="font-bold text-[#24366f]">{score}%</span>
+          <ProgressBar value={score} className="h-2 w-24" />
+        </div>
+      </td>
+      <td className="font-bold text-[#24366f]">{interviews}</td>
+      <td>
+        <div className="flex items-center gap-3">
+          <span className="font-bold text-[#24366f]">{conversion}</span>
+          <ProgressBar value={Number(conversion.replace('%', '')) * 20} className="h-2 w-20" />
+        </div>
+      </td>
+      <td><Sparkline /></td>
+      <td>
+        <Button variant="outline" className="h-9 rounded-lg px-4 py-0 text-xs">View Candidates</Button>
+      </td>
+      <td><MoreVertical size={18} className="text-[#405082]" /></td>
+    </tr>
+  );
+}
+
+function Sparkline() {
+  const points = '0,18 22,14 44,20 66,26 88,13 110,22 132,17 154,10';
+  return (
+    <svg viewBox="0 0 154 34" className="h-8 w-36">
+      <polyline points={points} fill="none" stroke="#5f33e1" strokeWidth="2" />
+      {points.split(' ').map((point) => {
+        const [x, y] = point.split(',');
+        return <circle key={point} cx={x} cy={y} r="2.4" fill="#5f33e1" />;
+      })}
+    </svg>
+  );
+}
+
+function RecentActivity() {
+  return (
+    <Card>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-black text-ink">Recent Activity</h2>
+          <p className="mt-2 text-sm font-medium text-[#405082]">What happened in your pipeline recently.</p>
+        </div>
+        <Link to="/employer/hiring-pipeline" className="inline-flex items-center gap-2 text-sm font-black text-primary">
+          View all activity
+          <ArrowRight size={15} />
+        </Link>
+      </div>
+      <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+        {activities.map(([initial, text, time, tone]) => (
+          <div key={text} className="flex items-center gap-4 border-slate-100 md:border-l md:first:border-l-0 md:first:pl-0 md:pl-5">
+            <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border text-sm font-black ${toneClasses(tone)}`}>
+              {initial === 'check' ? <CheckCheck size={20} /> : initial}
+            </span>
+            <div>
+              <div className="text-sm font-black text-[#24366f]">{text}</div>
+              <div className="mt-1 text-xs font-medium text-muted">{time}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Card>
+  );
+}
+
+function TalentAlerts() {
+  return (
+    <Card>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-black text-ink">Talent Alerts</h2>
+          <p className="mt-2 text-sm font-medium text-[#405082]">AI-powered insights and opportunities.</p>
+        </div>
+        <Link to="/employer/smart-matching" className="inline-flex items-center gap-2 text-sm font-black text-primary">
+          View all alerts
+          <ArrowRight size={15} />
+        </Link>
+      </div>
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4">
+        <div className="flex items-center gap-4">
+          <span className="grid h-12 w-12 place-items-center rounded-full bg-orange-50 text-orange-500">
+            <Star size={23} />
+          </span>
+          <div>
+            <div className="font-black text-ink">High match talent found</div>
+            <div className="mt-1 text-sm font-medium text-[#405082]">12 new candidates match AI Engineer Intern with 85%+ score</div>
+          </div>
+        </div>
+        <Button variant="outline" className="rounded-lg px-5 py-2.5">Review Now</Button>
       </div>
     </Card>
   );
@@ -355,65 +397,19 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-black tracking-[-0.03em] text-ink">Good morning, TechNova Solutions!</h1>
-          <p className="mt-3 text-[15px] font-medium text-[#24366f]">Here&apos;s what&apos;s happening with your talent pipeline today.</p>
-        </div>
-        <div className="flex gap-3">
-          <button className="focus-ring inline-flex h-11 items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-ink">
-            <CalendarDays size={16} />
-            12 May - 18 May 2025
-            <ArrowRight size={14} className="rotate-90" />
-          </button>
-          <Button variant="outline" className="rounded-xl px-5 py-3">
-            <Download size={16} />
-            Export Dashboard
-          </Button>
-        </div>
+      <CommandCenter />
+
+      <div className="grid grid-cols-1 gap-6 2xl:grid-cols-[1.28fr_0.82fr]">
+        <PipelineHealth />
+        <RecommendedActions talentById={talentById} />
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-5">
-        {kpis.map(([label, value, delta, Icon, tone]) => <KpiCard key={label} label={label} value={value} delta={delta} icon={Icon} tone={tone} />)}
-      </div>
+      <RolePerformance />
 
-      <div className="grid gap-6 2xl:grid-cols-[1.2fr_0.95fr_1fr]">
-        <PipelineFunnel />
-        <ApplicationsTrend />
-        <TopJobs />
+      <div className="grid grid-cols-1 gap-6 2xl:grid-cols-[1fr_1fr]">
+        <RecentActivity />
+        <TalentAlerts />
       </div>
-
-      <div className="grid gap-6 2xl:grid-cols-[1.15fr_0.95fr_1fr]">
-        <RecentApplications talentById={talentById} />
-        <MatchingHighlights talentById={talentById} />
-        <div className="space-y-6">
-          <UpcomingInterviews talentById={talentById} />
-          <EarlyEngagementCard />
-        </div>
-      </div>
-
-      <Card className="rounded-2xl bg-violetSoft/60 p-6">
-        <div className="flex flex-wrap items-center justify-between gap-5">
-          <div className="flex items-center gap-4">
-            <div className="grid h-14 w-14 place-items-center rounded-full bg-white text-primary">
-              <Lightbulb size={28} />
-            </div>
-            <div>
-              <h2 className="text-lg font-black text-ink">AI Insight</h2>
-              <p className="mt-2 text-sm font-medium leading-6 text-[#24366f]">
-                Your job <strong>AI Application Developer (Intern)</strong> has high visibility and strong match quality.
-                Consider increasing outreach to top-matched students.
-              </p>
-            </div>
-          </div>
-          <Link to="/employer/smart-matching">
-            <Button variant="outline" className="rounded-xl px-7 py-3">
-              View Recommendations
-              <ArrowRight size={16} />
-            </Button>
-          </Link>
-        </div>
-      </Card>
     </div>
   );
 }
