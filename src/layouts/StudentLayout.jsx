@@ -13,10 +13,10 @@ const items = [
   ['Skill Gaps & Plan', Target, '/student/skill-gaps-plan'],
   ['Opportunities', BriefcaseBusiness, '/student/opportunities'],
   ['Applications & Invitations', BarChart3, '/student/applications'],
-  ['Settings', Settings, '/student/settings'],
+  ['Settings', Settings, '/student/settings', true],
   ['Help & Support', HelpCircle, '/student/help'],
   ['Log Out', LogOut, '/login'],
-].map(([label, icon, to]) => ({ label, icon, to }));
+].map(([label, icon, to, dividerBefore]) => ({ label, icon, to, dividerBefore }));
 
 const routeInfo = {
   '/student/evidence-hub': {

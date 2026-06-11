@@ -14,7 +14,6 @@ import {
   HelpCircle,
   LineChart,
   PlayCircle,
-  RefreshCw,
   Rocket,
   Sparkles,
   Star,
@@ -228,26 +227,54 @@ export default function GrowthTrajectory() {
 
   return (
     <div className="space-y-7">
-      <Card className="border-primary/15 bg-gradient-to-r from-white via-violetSoft/45 to-white shadow-lg shadow-primary/5">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="flex items-center gap-3 text-xl font-black text-ink">
-            <Sparkles size={20} className="text-primary" />
-            AI Trajectory Summary
-          </h2>
-          <div className="flex items-center gap-2 text-sm font-black text-[#405082]">
-            Last updated: 30 May 2026, 2:30 PM
-            <RefreshCw size={15} className="text-primary" />
+      <Card className="overflow-hidden border-primary/15 bg-white shadow-lg shadow-primary/5" padded={false}>
+        <div className="grid grid-cols-1 gap-6 p-6 lg:grid-cols-[0.78fr_1.22fr] lg:p-7">
+          <div className="flex flex-col justify-between gap-5">
+            <div>
+              <Badge tone="purple" className="gap-2 px-3 py-2 text-sm">
+                <Sparkles size={15} />
+                AI Growth Direction
+              </Badge>
+              <h2 className="mt-5 text-2xl font-black leading-tight tracking-[-0.03em] text-ink lg:text-3xl">
+                You are transitioning from
+                <span className="mt-1 block">Full-stack Developer</span>
+                <span className="mt-2 block text-base font-black text-ink lg:text-xl">toward</span>
+                <span className="mt-1 block text-primary">AI Application Developer</span>
+              </h2>
+              <p className="mt-4 max-w-md text-sm font-medium leading-6 text-[#405082]">
+                Your evidence shows a clear shift from building full-stack systems to creating AI-powered applications.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-4">
+              <Button className="rounded-xl px-5 py-3 text-sm">
+                View Skill Gaps & 90-Day Plan
+                <ArrowRight size={16} />
+              </Button>
+              <button className="flex items-center gap-1.5 text-sm font-black text-primary">
+                Why this focus?
+                <HelpCircle size={15} />
+              </button>
+            </div>
           </div>
-        </div>
 
-        <div className="mt-5 rounded-xl border border-primary/10 bg-white/80 p-6">
-          <p className="text-xl font-black text-ink">
-            You are transitioning from <span className="text-primary">Full-stack Developer</span> toward <span className="text-primary">AI Application Developer</span>.
-          </p>
-          <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
-            <SummarySignal icon={LineChart} label="Trajectory Strength" value="Strong" text="Your growth shows consistent progress and clear direction." tone="purple" />
-            <SummarySignal icon={Target} label="Direction Clarity" value="High" text="AI is confident about your current career direction." tone="green" />
-            <SummarySignal icon={Rocket} label="Next Focus Area" value="AI Model Evaluation Cloud Deployment" text="Strengthen these areas to accelerate your career growth." tone="purple" />
+          <div className="grid grid-cols-1 gap-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <CompactSignalCard icon={Sparkles} label="Trajectory Strength" value="Strong" tone="purple" />
+              <CompactSignalCard icon={Target} label="Direction Clarity" value="High" tone="green" />
+            </div>
+
+            <div className="rounded-xl border border-primary/25 bg-gradient-to-r from-violetSoft/70 via-white to-violetSoft/40 p-5">
+              <div className="grid grid-cols-[64px_1fr] gap-4">
+                <span className="grid h-16 w-16 place-items-center rounded-xl bg-violetSoft text-primary">
+                  <Rocket size={34} />
+                </span>
+                <div>
+                  <div className="text-sm font-black text-[#405082]">Recommended Next Focus</div>
+                  <div className="mt-2 text-2xl font-black leading-tight text-primary">AI Model Evaluation + Cloud Deployment</div>
+                  <p className="mt-3 text-sm font-medium text-[#405082]">Key missing skills before you are job-ready.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </Card>
@@ -363,17 +390,27 @@ export default function GrowthTrajectory() {
   );
 }
 
-function SummarySignal({ icon: Icon, label, value, text, tone }) {
+function CompactSignalCard({ icon: Icon, label, value, tone }) {
   const styles = toneStyles[tone];
+  const isGreen = tone === 'green';
+
   return (
-    <div className="grid grid-cols-[64px_1fr] gap-4">
-      <span className={`grid h-16 w-16 place-items-center rounded-xl border ${styles.icon}`}>
-        <Icon size={30} />
+    <div className="grid grid-cols-[58px_1fr_auto] items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <span className={`grid h-14 w-14 place-items-center rounded-xl border ${styles.icon}`}>
+        <Icon size={28} />
       </span>
       <div>
         <div className="text-sm font-black text-[#405082]">{label}</div>
-        <div className={`mt-2 text-lg font-black ${tone === 'green' ? 'text-emerald-600' : 'text-primary'}`}>{value}</div>
-        <p className="mt-2 text-sm font-medium leading-6 text-[#405082]">{text}</p>
+        <div className={`mt-1 text-2xl font-black ${isGreen ? 'text-emerald-600' : 'text-primary'}`}>{value}</div>
+      </div>
+      <div className="flex items-end gap-1">
+        {[10, 14, 18, 22, 28, 34].map((height, index) => (
+          <span
+            key={height}
+            className={`w-2 rounded-full ${isGreen ? 'bg-emerald-500' : 'bg-primary'} ${index < 2 ? 'opacity-55' : index < 4 ? 'opacity-75' : 'opacity-100'}`}
+            style={{ height }}
+          />
+        ))}
       </div>
     </div>
   );

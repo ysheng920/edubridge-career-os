@@ -6,26 +6,28 @@ import ProgressBar from './ProgressBar.jsx';
 function SidebarNav({ items, onClose }) {
   return (
     <nav className="mt-5 flex-1 space-y-1 overflow-y-auto custom-scroll pr-1">
-      {items.map(({ label: itemLabel, icon: Icon, to, badge }) => (
-        <NavLink
-          key={itemLabel}
-          to={to}
-          onClick={onClose}
-          className={({ isActive }) =>
-            `relative flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-bold transition ${
-              isActive ? 'bg-violetSoft text-primary shadow-sm' : 'text-ink/75 hover:bg-slate-50 hover:text-primary'
-            }`
-          }
-        >
-          {({ isActive }) => (
-            <>
-              {isActive ? <div className="absolute left-0 top-0 bottom-0 w-1 rounded-l-lg bg-primary" /> : null}
-              <Icon size={18} />
-              <span className="flex-1">{itemLabel}</span>
-              {badge ? <span className="rounded-md bg-primary px-2 py-0.5 text-[10px] text-white">{badge}</span> : null}
-            </>
-          )}
-        </NavLink>
+      {items.map(({ label: itemLabel, icon: Icon, to, badge, dividerBefore }) => (
+        <div key={itemLabel}>
+          {dividerBefore ? <div className="mx-2 my-3 h-px bg-slate-200/80" /> : null}
+          <NavLink
+            to={to}
+            onClick={onClose}
+            className={({ isActive }) =>
+              `relative flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-bold transition ${
+                isActive ? 'bg-violetSoft text-primary shadow-sm' : 'text-ink/75 hover:bg-slate-50 hover:text-primary'
+              }`
+            }
+          >
+            {({ isActive }) => (
+              <>
+                {isActive ? <div className="absolute left-0 top-0 bottom-0 w-1 rounded-l-lg bg-primary" /> : null}
+                <Icon size={18} />
+                <span className="flex-1">{itemLabel}</span>
+                {badge ? <span className="rounded-md bg-primary px-2 py-0.5 text-[10px] text-white">{badge}</span> : null}
+              </>
+            )}
+          </NavLink>
+        </div>
       ))}
     </nav>
   );
