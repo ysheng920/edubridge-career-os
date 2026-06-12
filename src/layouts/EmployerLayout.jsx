@@ -1,6 +1,21 @@
 import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { ArrowRight, Briefcase, BriefcaseBusiness, Home, LogOut, Search, Settings, Sparkles, Users, X } from 'lucide-react';
+import {
+  ArrowRight,
+  Briefcase,
+  BriefcaseBusiness,
+  Home,
+  LogOut,
+  Search,
+  Settings,
+  Sparkles,
+  Users,
+  X,
+  Megaphone,
+  Calendar,
+  MessageSquare,
+  LineChart,
+} from 'lucide-react';
 import Button from '../components/Button.jsx';
 import Sidebar from '../components/Sidebar.jsx';
 import TopHeader from '../components/TopHeader.jsx';
@@ -14,14 +29,18 @@ const sections = [
       ['My Job Roles', Briefcase, '/employer/talent-search'],
       ['Smart Matching', Sparkles, '/employer/smart-matching'],
       ['Hiring Pipeline', BriefcaseBusiness, '/employer/hiring-pipeline'],
+      ['Talent Pool', Users, '/employer/talent-pool'],
+      ['Talent Lock-In', LockIcon, '/employer/early-engagement', 'New'],
     ].map(([label, icon, to, badge]) => ({ label, icon, to, badge })),
   },
   {
     label: 'Engagement',
     items: [
-      ['Talent Pool', Users, '/employer/talent-pool'],
-      ['Talent Lock-In', LockIcon, '/employer/early-engagement', 'New'],
-    ].map(([label, icon, to, badge]) => ({ label, icon, to, badge })),
+      ['Campaigns', Megaphone, '/employer/campaigns'],
+      ['Events', Calendar, '/employer/events'],
+      ['Communication', MessageSquare, '/employer/communication'],
+      ['Analytics', LineChart, '/employer/analytics'],
+    ].map(([label, icon, to]) => ({ label, icon, to })),
   },
   {
     label: 'Account',
@@ -112,6 +131,14 @@ export default function EmployerLayout() {
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
         showDefaultFooter={false}
+        footer={
+          <div className="rounded-2xl bg-violetSoft/70 p-4 border border-primary/5 flex flex-col gap-1 shadow-sm">
+            <span className="text-xs font-bold text-ink">Need help?</span>
+            <a href="#help" className="text-xs font-black text-primary hover:underline flex items-center justify-between">
+              Visit our Help Center <ArrowRight size={13} />
+            </a>
+          </div>
+        }
       />
       <main className="min-h-screen transition-all duration-300 lg:ml-64">
         <TopHeader
@@ -123,7 +150,7 @@ export default function EmployerLayout() {
           actions={actions}
           notificationCount={isJobsPage || isSmartMatchingPage ? 3 : 2}
         />
-        <div className="px-4 py-4 sm:px-6 sm:py-6 lg:px-24 lg:py-8 2xl:px-40">
+        <div className="px-4 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8 2xl:px-8">
           {headerMessage ? (
             <div className="mb-4 rounded-2xl border border-primary/15 bg-violetSoft px-4 py-3 text-sm font-medium text-primary">
               {headerMessage}

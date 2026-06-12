@@ -27,6 +27,7 @@ import {
   ChevronRight,
   MoreHorizontal,
   User,
+  Folder,
 } from 'lucide-react';
 import Avatar from '../../components/Avatar.jsx';
 import Badge from '../../components/Badge.jsx';
@@ -311,7 +312,7 @@ function CandidateRow({ candidate, selected, onSelect }) {
   return (
     <div
       onClick={() => onSelect(candidate.id)}
-      className={`focus-ring grid w-full grid-cols-[24px_2fr_80px_1fr_1fr_130px_20px] items-center gap-4 rounded-2xl border bg-white p-5 text-left transition hover:border-primary/40 hover:shadow-card cursor-pointer ${
+      className={`focus-ring grid w-full grid-cols-[24px_2.2fr_100px_1.2fr_1.2fr_140px_20px] items-center gap-4 rounded-2xl border bg-white p-5 text-left transition hover:border-primary/40 hover:shadow-card cursor-pointer ${
         selected ? 'border-primary ring-1 ring-primary/20 shadow-card bg-violetSoft/5' : 'border-slate-200'
       }`}
     >
@@ -327,15 +328,15 @@ function CandidateRow({ candidate, selected, onSelect }) {
         <Avatar src={candidate.avatar} name={candidate.name} size="lg" className="ring-2 ring-white shadow-sm shrink-0" />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <h3 className="truncate text-base font-black text-ink">{candidate.name}</h3>
+            <h3 className="text-base font-black text-ink">{candidate.name}</h3>
             <span className={`inline-flex items-center rounded px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
               meta.labelTone === 'green' ? 'bg-emerald-50 text-emerald-700' : 'bg-orange-50 text-orange-700'
             }`}>
               {meta.label}
             </span>
           </div>
-          <p className="mt-1 text-xs font-black text-primary truncate">{meta.career}</p>
-          <p className="mt-0.5 text-xs font-semibold text-muted truncate">{candidate.university.split('(')[0].trim()}</p>
+          <p className="mt-1 text-xs font-black text-primary">{meta.career}</p>
+          <p className="mt-0.5 text-xs font-semibold text-muted">{candidate.university.split('(')[0].trim()}</p>
           <p className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-muted">
             <MapPin size={11} /> {candidate.location}
           </p>
@@ -392,23 +393,25 @@ function CandidateRow({ candidate, selected, onSelect }) {
       {/* Column 6: Action Buttons */}
       <div className="flex flex-col gap-1.5 pl-2 w-full shrink-0" onClick={handleActionClick}>
         {meta.actionType === 'start_engagement' && (
-          <button className="flex items-center justify-center rounded-lg border border-primary/35 bg-white px-1 py-1 text-[9px] font-black text-primary hover:bg-violetSoft transition h-7 w-full cursor-pointer whitespace-nowrap">
+          <button className="flex items-center justify-center rounded-lg border border-primary/35 bg-white px-2 py-1 text-[9px] font-black text-primary hover:bg-violetSoft transition h-7 w-full cursor-pointer whitespace-nowrap">
             Start Engagement
           </button>
         )}
         {meta.actionType === 'send_message' && (
-          <button className="flex items-center justify-center rounded-lg border border-primary/35 bg-white px-1 py-1 text-[9px] font-black text-primary hover:bg-violetSoft transition h-7 w-full cursor-pointer whitespace-nowrap">
+          <button className="flex items-center justify-center rounded-lg border border-primary/35 bg-white px-2 py-1 text-[9px] font-black text-primary hover:bg-violetSoft transition h-7 w-full cursor-pointer whitespace-nowrap">
             Send Message
           </button>
         )}
         {meta.actionType === 'follow_up' && (
-          <button className="flex items-center justify-center rounded-lg border border-primary/35 bg-white px-1 py-1 text-[9px] font-black text-primary hover:bg-violetSoft transition h-7 w-full cursor-pointer whitespace-nowrap">
+          <button className="flex items-center justify-center rounded-lg border border-primary/35 bg-white px-2 py-1 text-[9px] font-black text-primary hover:bg-violetSoft transition h-7 w-full cursor-pointer whitespace-nowrap">
             Follow Up
           </button>
         )}
-        <button className="flex items-center justify-center rounded-lg border border-slate-200 bg-white px-1 py-1 text-[9px] font-black text-slate-500 hover:border-primary/35 hover:text-primary transition h-7 w-full cursor-pointer whitespace-nowrap">
-          Move to Pipeline
-        </button>
+        {meta.actionType !== 'follow_up' && (
+          <button className="flex items-center justify-center rounded-lg border border-primary/35 bg-white px-2 py-1 text-[9px] font-black text-primary hover:bg-violetSoft transition h-7 w-full cursor-pointer whitespace-nowrap">
+            Move to Pipeline
+          </button>
+        )}
       </div>
 
       {/* Column 7: More vertical menu */}
@@ -499,76 +502,71 @@ function DetailPanel({ candidate, onClose }) {
         ))}
       </div>
 
-      <div className="p-6 space-y-6">
+      <div className="p-6">
         {activeTab === 'Engagement' && (
-          <div className="space-y-6">
-            <div>
-              <h4 className="text-xs font-bold text-muted uppercase tracking-wider mb-3">Engagement Status</h4>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-xl border border-slate-100 bg-white p-3.5 flex items-center gap-3 shadow-xs">
-                  <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg shrink-0">
-                    <Mail size={16} />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[10px] font-bold text-muted uppercase">Stage</p>
-                    <p className="text-xs font-black text-ink mt-0.5 truncate">{meta.engagementStatus.stage}</p>
-                  </div>
-                </div>
-                <div className="rounded-xl border border-slate-100 bg-white p-3.5 flex items-center gap-3 shadow-xs">
-                  <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg shrink-0">
-                    <Check size={16} />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[10px] font-bold text-muted uppercase">Priority</p>
-                    <p className="text-xs font-black text-emerald-600 mt-0.5 truncate">{meta.engagementStatus.priority}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-slate-100 bg-white p-5 shadow-sm space-y-4">
+          <div className="grid grid-cols-2 gap-6">
+            {/* Left Column: Engagement Status & Recommended Next Step */}
+            <div className="space-y-6">
               <div>
-                <p className="text-[10px] font-bold text-muted uppercase tracking-wider">Recommended Next Step</p>
-                <h4 className="text-sm font-black text-ink mt-1">{meta.nextStepDetails.title}</h4>
-                <p className="text-xs font-medium text-muted mt-1 leading-relaxed">{meta.nextStepDetails.description}</p>
+                <h4 className="text-xs font-bold text-muted uppercase tracking-wide mb-3">Engagement Status</h4>
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="rounded-xl border border-slate-100 bg-white p-3.5 flex items-center gap-3 shadow-xs">
+                    <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg shrink-0">
+                      <Mail size={16} />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-bold text-muted uppercase leading-none">Stage</p>
+                      <p className="text-[11px] font-black text-ink mt-1 truncate">{meta.engagementStatus.stage}</p>
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-slate-100 bg-white p-3.5 flex items-center gap-3 shadow-xs">
+                    <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg shrink-0">
+                      <Check size={16} />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-bold text-muted uppercase leading-none">Priority</p>
+                      <p className="text-[11px] font-black text-emerald-600 mt-1 truncate">{meta.engagementStatus.priority}</p>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <Button className="w-full justify-center py-2 text-xs rounded-lg">{meta.nextStepDetails.buttonText}</Button>
-              <div className="grid grid-cols-2 gap-3 pt-1">
-                <Button variant="outline" className="py-2 text-xs rounded-lg h-9 border-slate-200 text-slate-600 hover:text-primary"><Mail size={13} /> Send Message</Button>
-                <Button variant="outline" className="py-2 text-xs rounded-lg h-9 border-slate-200 text-slate-600 hover:text-primary"><Plus size={13} /> Add Note</Button>
+
+              <div className="rounded-xl border border-slate-100 bg-white p-5 shadow-sm space-y-4">
+                <div>
+                  <p className="text-[10px] font-bold text-muted uppercase tracking-wider">Recommended Next Step</p>
+                  <h4 className="text-sm font-black text-ink mt-1">{meta.nextStepDetails.title}</h4>
+                  <p className="text-xs font-medium text-muted mt-1 leading-relaxed">{meta.nextStepDetails.description}</p>
+                </div>
+                <Button className="w-full justify-center py-2 text-xs rounded-lg">{meta.nextStepDetails.buttonText}</Button>
+                <div className="grid grid-cols-2 gap-3 pt-1">
+                  <Button variant="outline" className="py-2 text-xs rounded-lg h-9 border-primary/35 text-primary hover:bg-violetSoft justify-center"><Mail size={13} /> Send Message</Button>
+                  <Button variant="outline" className="py-2 text-xs rounded-lg h-9 border-primary/35 text-primary hover:bg-violetSoft justify-center"><Plus size={13} /> Add Note</Button>
+                </div>
               </div>
             </div>
 
+            {/* Right Column: Engagement Timeline */}
             <div>
               <h4 className="text-xs font-bold text-muted uppercase tracking-wider mb-4">Engagement Timeline</h4>
-              <div className="relative border-l border-slate-200 ml-2.5 pl-5 space-y-5">
+              <div className="relative border-l border-slate-200 ml-2.5 pl-5 space-y-6">
                 {meta.timeline.map((step, index) => {
                   let dotColor = 'border-slate-300 bg-white';
                   let textColor = 'text-muted';
-                  let iconElement = null;
 
-                  if (step.type === 'completed') {
-                    dotColor = 'border-emerald-500 bg-emerald-500 text-white';
-                    textColor = 'text-slate-700';
-                    iconElement = <Check size={10} className="stroke-[3]" />;
-                  } else if (step.type === 'active') {
-                    dotColor = 'border-indigo-600 bg-indigo-600 text-white';
-                    textColor = 'text-indigo-950 font-bold';
-                  } else if (step.type === 'viewed') {
-                    dotColor = 'border-indigo-500 bg-white text-indigo-500';
-                    textColor = 'text-slate-600';
+                  if (step.type === 'completed' || step.type === 'active') {
+                    dotColor = 'border-indigo-600 bg-indigo-600';
+                    textColor = 'text-slate-700 font-semibold';
                   }
 
                   return (
-                    <div key={index} className="relative group">
-                      <span className={`absolute -left-[27px] top-0.5 grid h-3.5 w-3.5 place-items-center rounded-full border-2 transition-colors ${dotColor}`}>
-                        {iconElement}
-                      </span>
+                    <div key={index} className="relative">
+                      <span className={`absolute -left-[26px] top-1 h-3 w-3 rounded-full border-2 transition-colors ${dotColor}`} />
                       <div className="text-xs leading-normal">
-                        {step.date && <span className="font-bold text-indigo-900 block mb-0.5">{step.date}</span>}
-                        <p className={`${textColor} font-semibold`}>
-                          {step.text} <span className="font-medium text-muted">{step.author}</span>
+                        {step.date && <span className="font-bold text-[#400094] block mb-0.5">{step.date}</span>}
+                        <p className={`${textColor}`}>
+                          {step.text}
                         </p>
+                        {step.author && <p className="text-[10px] font-medium text-muted mt-0.5">{step.author}</p>}
                       </div>
                     </div>
                   );
@@ -638,11 +636,22 @@ function DetailPanel({ candidate, onClose }) {
 
       <div className="border-t border-slate-200 p-5 bg-slate-50/50 space-y-3">
         <h4 className="text-xs font-bold text-muted uppercase tracking-wider">Quick Actions</h4>
-        <div className="grid grid-cols-2 gap-2 text-xs">
-          <Button variant="outline" className="py-2 text-xs rounded-lg h-9 border-slate-200 text-slate-700 hover:text-primary justify-center font-bold">Move to Pipeline</Button>
-          <Button variant="outline" className="py-2 text-xs rounded-lg h-9 border-slate-200 text-slate-700 hover:text-primary justify-center font-bold">Add to Campaign</Button>
-          <Button variant="outline" className="py-2 text-xs rounded-lg h-9 border-slate-200 text-slate-700 hover:text-primary justify-center font-bold">Schedule Event</Button>
-          <Button variant="outline" className="py-2 text-xs rounded-lg h-9 border-slate-200 text-slate-700 hover:text-primary justify-center font-bold">More</Button>
+        <div className="flex gap-2">
+          <button className="flex-1 flex items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white py-2 px-1 text-[9px] font-black text-slate-600 hover:border-primary hover:text-primary transition cursor-pointer min-w-0">
+            <Folder size={11} className="text-slate-400 shrink-0" />
+            <span className="truncate">Move to Pipeline</span>
+          </button>
+          <button className="flex-1 flex items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white py-2 px-1 text-[9px] font-black text-slate-600 hover:border-primary hover:text-primary transition cursor-pointer min-w-0">
+            <Plus size={11} className="text-slate-400 shrink-0" />
+            <span className="truncate">Add to Campaign</span>
+          </button>
+          <button className="flex-1 flex items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white py-2 px-1 text-[9px] font-black text-slate-600 hover:border-primary hover:text-primary transition cursor-pointer min-w-0">
+            <Calendar size={11} className="text-slate-400 shrink-0" />
+            <span className="truncate">Schedule Event Invite</span>
+          </button>
+          <button className="flex-initial flex items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white py-2 px-2.5 text-[9px] font-black text-slate-600 hover:border-primary hover:text-primary transition cursor-pointer min-w-0">
+            <span className="truncate">More</span>
+          </button>
         </div>
       </div>
     </aside>
@@ -707,116 +716,74 @@ export default function TalentPool() {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-6 lg:grid-cols-[4fr_1.8fr]">
-        <Card className="rounded-2xl p-5 border border-slate-200/80 shadow-sm bg-white">
-          <div className="flex items-center gap-2 mb-4">
-            <Sparkles size={18} className="text-primary" />
-            <h3 className="text-sm font-black text-ink">AI Engagement Insights</h3>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-3.5 flex items-start gap-3">
-              <div className="grid h-9 w-9 place-items-center rounded-lg bg-violetSoft text-primary shrink-0 animate-pulse">
-                <Users size={16} />
-              </div>
-              <div className="min-w-0 leading-tight">
-                <p className="text-xs font-bold text-ink">
-                  <span className="font-black">12 candidates</span> ready to move to pipeline
-                </p>
-                <button className="mt-2 text-[10px] font-black text-primary hover:underline flex items-center gap-0.5">
-                  View now <ArrowRight size={10} />
-                </button>
-              </div>
+      <Card className="rounded-2xl p-5 border border-slate-200/80 shadow-sm bg-white w-full">
+        <div className="flex items-center gap-2 mb-4">
+          <Sparkles size={18} className="text-primary" />
+          <h3 className="text-sm font-black text-ink">AI Engagement Insights</h3>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-3.5 flex items-start gap-3">
+            <div className="grid h-9 w-9 place-items-center rounded-lg bg-violetSoft text-primary shrink-0 animate-pulse">
+              <Users size={16} />
             </div>
-
-            <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-3.5 flex items-start gap-3">
-              <div className="grid h-9 w-9 place-items-center rounded-lg bg-emerald-50 text-emerald-600 shrink-0">
-                <MessageSquare size={16} />
-              </div>
-              <div className="min-w-0 leading-tight">
-                <p className="text-xs font-bold text-ink">
-                  <span className="font-black">8 high-potential</span> candidates not contacted yet
-                </p>
-                <button className="mt-2 text-[10px] font-black text-primary hover:underline flex items-center gap-0.5">
-                  Start engagement <ArrowRight size={10} />
-                </button>
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-3.5 flex items-start gap-3">
-              <div className="grid h-9 w-9 place-items-center rounded-lg bg-orange-50 text-orange-500 shrink-0">
-                <Calendar size={16} />
-              </div>
-              <div className="min-w-0 leading-tight">
-                <p className="text-xs font-bold text-ink">
-                  <span className="font-black">5 follow-ups due</span> this week
-                </p>
-                <button className="mt-2 text-[10px] font-black text-primary hover:underline flex items-center gap-0.5">
-                  Review now <ArrowRight size={10} />
-                </button>
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-3.5 flex items-start gap-3">
-              <div className="grid h-9 w-9 place-items-center rounded-lg bg-blue-50 text-blue-500 shrink-0">
-                <Rocket size={16} />
-              </div>
-              <div className="min-w-0 leading-tight">
-                <p className="text-xs font-bold text-ink">
-                  AI suggests launching <span className="font-black">"AI Internship Early Access"</span>
-                </p>
-                <button className="mt-2 text-[10px] font-black text-primary hover:underline flex items-center gap-0.5">
-                  View campaign <ArrowRight size={10} />
-                </button>
-              </div>
+            <div className="min-w-0 leading-tight">
+              <p className="text-xs font-bold text-ink">
+                <span className="font-black">12 candidates</span> ready to move to pipeline
+              </p>
+              <button className="mt-2 text-[10px] font-black text-primary hover:underline flex items-center gap-0.5">
+                View now <ArrowRight size={10} />
+              </button>
             </div>
           </div>
-        </Card>
 
-        <Card className="rounded-2xl p-5 border border-slate-200/80 shadow-sm bg-white">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-black text-ink">Talent Pool Overview</h3>
-            <span className="text-[11px] font-bold text-muted uppercase">Total 348</span>
-          </div>
-          <div className="grid grid-cols-4 gap-2">
-            <div className="rounded-xl border border-slate-100 bg-slate-50/30 p-2.5 flex flex-col justify-between h-[88px] min-w-0 shadow-xs">
-              <Star size={14} className="text-amber-500 fill-amber-500" />
-              <div>
-                <p className="text-[10px] font-bold text-muted leading-tight truncate">High Potential</p>
-                <p className="text-lg font-black text-ink leading-tight mt-0.5">92</p>
-              </div>
+          <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-3.5 flex items-start gap-3">
+            <div className="grid h-9 w-9 place-items-center rounded-lg bg-emerald-50 text-emerald-600 shrink-0">
+              <MessageSquare size={16} />
             </div>
-
-            <div className="rounded-xl border border-slate-100 bg-slate-50/30 p-2.5 flex flex-col justify-between h-[88px] min-w-0 shadow-xs">
-              <Users size={14} className="text-emerald-500" />
-              <div>
-                <p className="text-[10px] font-bold text-muted leading-tight truncate">Engaged</p>
-                <p className="text-lg font-black text-ink leading-tight mt-0.5">76</p>
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-slate-100 bg-slate-50/30 p-2.5 flex flex-col justify-between h-[88px] min-w-0 shadow-xs">
-              <Mail size={14} className="text-indigo-500" />
-              <div>
-                <p className="text-[10px] font-bold text-muted leading-tight truncate">Not Contacted</p>
-                <p className="text-lg font-black text-ink leading-tight mt-0.5">98</p>
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-slate-100 bg-slate-50/30 p-2.5 flex flex-col justify-between h-[88px] min-w-0 shadow-xs">
-              <Rocket size={14} className="text-purple-500" />
-              <div>
-                <p className="text-[10px] font-bold text-muted leading-tight truncate">Ready to Move</p>
-                <p className="text-lg font-black text-ink leading-tight mt-0.5">12</p>
-              </div>
+            <div className="min-w-0 leading-tight">
+              <p className="text-xs font-bold text-ink">
+                <span className="font-black">8 high-potential</span> candidates not contacted yet
+              </p>
+              <button className="mt-2 text-[10px] font-black text-primary hover:underline flex items-center gap-0.5">
+                Start engagement <ArrowRight size={10} />
+              </button>
             </div>
           </div>
-        </Card>
-      </div>
 
-      <div className="grid gap-6 2xl:grid-cols-[minmax(820px,1fr)_480px]">
+          <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-3.5 flex items-start gap-3">
+            <div className="grid h-9 w-9 place-items-center rounded-lg bg-orange-50 text-orange-500 shrink-0">
+              <Calendar size={16} />
+            </div>
+            <div className="min-w-0 leading-tight">
+              <p className="text-xs font-bold text-ink">
+                <span className="font-black">5 follow-ups due</span> this week
+              </p>
+              <button className="mt-2 text-[10px] font-black text-primary hover:underline flex items-center gap-0.5">
+                Review now <ArrowRight size={10} />
+              </button>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-3.5 flex items-start gap-3">
+            <div className="grid h-9 w-9 place-items-center rounded-lg bg-blue-50 text-blue-500 shrink-0">
+              <Rocket size={16} />
+            </div>
+            <div className="min-w-0 leading-tight">
+              <p className="text-xs font-bold text-ink">
+                AI suggests launching <span className="font-black">"AI Internship Early Access"</span>
+              </p>
+              <button className="mt-2 text-[10px] font-black text-primary hover:underline flex items-center gap-0.5">
+                View campaign <ArrowRight size={10} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </Card>
+
+      <div className="grid gap-6 xl:grid-cols-[1fr_500px] 2xl:grid-cols-[1fr_560px]">
         <div className="min-w-0 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-transparent">
-            <div className="flex gap-1 overflow-x-auto custom-scroll pb-1">
+            <div className="flex gap-6 overflow-x-auto custom-scroll pb-0">
               {[
                 ['All Talent', 348],
                 ['High Potential', 92],
@@ -831,31 +798,28 @@ export default function TalentPool() {
                   <button
                     key={label}
                     onClick={() => setActiveTab(label)}
-                    className={`focus-ring px-4 py-3 text-xs font-black rounded-t-xl transition relative flex items-center gap-1.5 shrink-0 ${
+                    className={`focus-ring relative flex shrink-0 items-center gap-1.5 pb-4 pt-2 px-1 text-xs font-black transition border-b-2 -mb-[2px] ${
                       isActive
-                        ? 'text-primary bg-white border-t border-x border-slate-200'
-                        : 'text-muted hover:text-primary hover:bg-slate-50/50'
+                        ? 'border-primary text-primary'
+                        : 'border-transparent text-muted hover:text-primary'
                     }`}
                   >
                     <span>{label}</span>
-                    <span className={`inline-flex items-center justify-center px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
+                    <span className={`inline-flex items-center justify-center rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
                       isActive ? 'bg-violetSoft text-primary' : 'bg-slate-100 text-slate-500'
                     }`}>
                       {count}
                     </span>
-                    {isActive && (
-                      <span className="absolute -bottom-[1px] left-0 right-0 h-[1px] bg-white z-10" />
-                    )}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-3 items-center justify-between bg-white/50 p-2.5 rounded-2xl border border-slate-100">
-            <div className="flex flex-wrap gap-2.5 items-center flex-1 min-w-0">
-              <label className="flex h-10 w-[240px] items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 text-xs text-muted shadow-sm focus-within:border-primary/50 transition">
-                <Search size={15} />
+          <div className="flex flex-wrap gap-2 items-center justify-between bg-white/50 p-2 rounded-2xl border border-slate-100/80 shadow-xs">
+            <div className="flex flex-wrap gap-2 items-center flex-1 min-w-0">
+              <label className="flex h-9 w-[220px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs text-muted shadow-sm focus-within:border-primary/50 transition shrink-0">
+                <Search size={14} />
                 <input
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
@@ -864,24 +828,24 @@ export default function TalentPool() {
                 />
               </label>
 
-              <button className="focus-ring inline-flex h-10 items-center justify-between rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 gap-1.5 hover:bg-slate-50">
+              <button className="focus-ring inline-flex h-9 items-center justify-between rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50 gap-1 hover:text-primary transition shrink-0">
                 Career Interest <ChevronDown size={13} className="text-slate-400" />
               </button>
 
-              <button className="focus-ring inline-flex h-10 items-center justify-between rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 gap-1.5 hover:bg-slate-50">
+              <button className="focus-ring inline-flex h-9 items-center justify-between rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50 gap-1 hover:text-primary transition shrink-0">
                 Availability <ChevronDown size={13} className="text-slate-400" />
               </button>
 
-              <button className="focus-ring inline-flex h-10 items-center justify-between rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 gap-1.5 hover:bg-slate-50">
+              <button className="focus-ring inline-flex h-9 items-center justify-between rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50 gap-1 hover:text-primary transition shrink-0">
                 Engagement Owner <ChevronDown size={13} className="text-slate-400" />
               </button>
 
-              <button className="focus-ring inline-flex h-10 items-center justify-between rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 gap-1.5 hover:bg-slate-50">
+              <button className="focus-ring inline-flex h-9 items-center justify-between rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50 gap-1 hover:text-primary transition shrink-0">
                 <SlidersHorizontal size={13} className="text-slate-400" /> More Filters
               </button>
             </div>
 
-            <button className="focus-ring inline-flex h-10 items-center justify-between rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 gap-1.5 hover:bg-slate-50 shrink-0">
+            <button className="focus-ring inline-flex h-9 items-center justify-between rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50 gap-1 hover:text-primary transition shrink-0">
               Sort: Last Added <ChevronDown size={13} className="text-slate-400" />
             </button>
           </div>
