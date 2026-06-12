@@ -355,11 +355,6 @@ export default function CourseAlignmentDetail() {
         </div>
       ),
       subtitle: null,
-      user: {
-        name: 'TechNova University',
-        subtitle: 'Career Office',
-        avatar: 'https://images.unsplash.com/photo-1594824813573-246434de83fb?auto=format&fit=crop&w=240&q=80'
-      },
       actions: (
         <div className="flex items-center gap-3">
           <div className="relative hidden sm:block">
