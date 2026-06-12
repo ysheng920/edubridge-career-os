@@ -90,7 +90,7 @@ export default function StudentCohortAnalytics() {
               <CohortMeta icon={UsersRound} label="Cohort Size" value="186" helper="Students" />
               <CohortMeta icon={CalendarDays} label="Course Duration" value="3 Years" />
               <CohortMeta icon={GraduationCap} label="Year of Study" value="Final Year" />
-              <CohortMeta icon={CalendarDays} label="Data as of" value="30 May 2026" />
+              <CohortMeta icon={CalendarDays} label="Data as of" value="30 May" helper="2026" />
             </div>
           </div>
 

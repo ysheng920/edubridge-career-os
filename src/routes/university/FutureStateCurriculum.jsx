@@ -212,9 +212,9 @@ export default function FutureStateCurriculum() {
 
             <div className="mt-8 grid grid-cols-2 gap-5 lg:grid-cols-4">
               <ProgrammeMeta icon={UsersRound} label="Market Data Source" value="10,000+" helper="Job Postings Analyzed" />
-              <ProgrammeMeta icon={RefreshCw} label="Last Updated" value="30 May 2026" />
+              <ProgrammeMeta icon={RefreshCw} label="Last Updated" value="30 May" helper="2026" />
               <ProgrammeMeta icon={CalendarDays} label="Curriculum Version" value="2025.1" />
-              <ProgrammeMeta icon={BarChart3} label="Compared To" value="2024 Cohort" />
+              <ProgrammeMeta icon={BarChart3} label="Compared To" value="2024" helper="Cohort" />
             </div>
           </div>
 
@@ -407,7 +407,7 @@ export default function FutureStateCurriculum() {
                   <BookOpenCheck size={20} />
                 </span>
                 <div className="min-w-0">
-                  <h3 className="font-black text-ink text-sm leading-snug truncate w-48" title={selectedCourse.title}>
+                  <h3 className="font-black text-ink text-sm leading-snug" title={selectedCourse.title}>
                     {selectedCourse.title}
                   </h3>
                   <p className="text-[11px] font-semibold text-muted mt-0.5">
