@@ -476,7 +476,7 @@ export default function FutureStateCurriculum() {
               </div>
 
               <div className="pt-2">
-                <Link to="/student/skill-gaps-plan" className="block w-full">
+                <Link to={`/university/future-state-curriculum/${selectedCourse.id}`} className="block w-full">
                   <Button className="w-full rounded-xl py-3 text-xs justify-center gap-2">
                     View Full Improvement Plan <ArrowRight size={14} />
                   </Button>

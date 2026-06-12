@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { BookOpenCheck, HelpCircle, LogOut, Settings, ShieldCheck, Users } from 'lucide-react';
 import Sidebar from '../components/Sidebar.jsx';
@@ -33,8 +33,17 @@ const routeInfo = {
 
 export default function UniversityLayout() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [headerConfig, setHeaderConfig] = useState(null);
+  const [headerMessage, setHeaderMessage] = useState('');
   const location = useLocation();
   const currentPath = location.pathname;
+
+  useEffect(() => {
+    if (!headerMessage) return;
+    const timer = setTimeout(() => setHeaderMessage(''), 1800);
+    return () => clearTimeout(timer);
+  }, [headerMessage]);
+
   const currentRoute = routeInfo[currentPath] || { title: 'University Portal', subtitle: 'Career OS' };
 
   return (
@@ -50,14 +59,20 @@ export default function UniversityLayout() {
       />
       <main className="lg:ml-64 min-h-screen transition-all duration-300">
         <TopHeader
-          user={{ name: 'Dr. Elaine Tan', subtitle: 'Programme Lead', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=240&q=80' }}
-          actionLabel="Export"
+          user={headerConfig?.user || { name: 'Dr. Elaine Tan', subtitle: 'Programme Lead', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=240&q=80' }}
+          actionLabel={headerConfig ? undefined : "Export"}
           onMenuClick={() => setIsSidebarOpen(true)}
-          title={currentRoute.title}
-          subtitle={currentRoute.subtitle}
+          title={headerConfig?.title !== undefined ? headerConfig.title : currentRoute.title}
+          subtitle={headerConfig?.subtitle !== undefined ? headerConfig.subtitle : currentRoute.subtitle}
+          actions={headerConfig?.actions || null}
         />
         <div className="px-4 py-4 sm:px-6 sm:py-6 lg:px-24 lg:py-8 2xl:px-40">
-          <Outlet />
+          {headerMessage && (
+            <div className="mb-4 rounded-2xl border border-primary/15 bg-violetSoft px-4 py-3 text-sm font-medium text-primary">
+              {headerMessage}
+            </div>
+          )}
+          <Outlet context={{ setHeaderConfig, setHeaderMessage }} />
         </div>
       </main>
     </div>
