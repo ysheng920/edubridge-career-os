@@ -463,8 +463,8 @@ export default function HiringPipeline() {
           />
 
           <div className="relative overflow-hidden">
-            <div className="pointer-events-none absolute bottom-5 left-0 top-0 z-10 w-20 bg-gradient-to-r from-[#f3f0ff] via-[#f3f0ff]/85 to-transparent" />
-            <div className="pointer-events-none absolute bottom-5 right-0 top-0 z-10 w-20 bg-gradient-to-l from-[#f3f0ff] via-[#f3f0ff]/85 to-transparent" />
+            <div className="pointer-events-none absolute bottom-5 left-0 top-0 z-10 w-32 bg-gradient-to-r from-[#dbdaef] via-[#dbdaef]/85 to-transparent" />
+            <div className="pointer-events-none absolute bottom-5 right-0 top-0 z-10 w-32 bg-gradient-to-l from-[#dbdaef] via-[#dbdaef]/85 to-transparent" />
             <div ref={pipelineScrollRef} className="overflow-x-scroll pb-5 custom-scroll pipeline-scroll">
               <div className="flex w-max gap-4 px-14">
                 {stages.map((stage) => (
