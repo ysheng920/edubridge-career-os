@@ -208,7 +208,7 @@ function PipelineHealth() {
   };
 
   return (
-    <Card className="p-5">
+    <Card className="p-5 h-full flex flex-col">
       <div className="flex items-start justify-between gap-4">
         <div>
           <h2 className="text-xl font-black text-ink">Pipeline Health <span className="ml-1 text-sm text-muted">ⓘ</span></h2>
@@ -220,7 +220,7 @@ function PipelineHealth() {
         </button>
       </div>
 
-      <div className="mt-6 flex items-start justify-between gap-0">
+      <div className="mt-6 flex items-start justify-between gap-0 px-4">
         {pipelineStages.map(([label, value, rate, tone], index) => {
           const style = getStageStyle(tone);
           return (
@@ -276,7 +276,7 @@ function PipelineHealth() {
 
 function RecommendedActions({ talentById }) {
   return (
-    <Card>
+    <Card className="h-full flex flex-col">
       <div className="flex items-start justify-between gap-4">
         <div>
           <h2 className="text-xl font-black text-ink">AI Recommended Actions</h2>
@@ -288,7 +288,7 @@ function RecommendedActions({ talentById }) {
         </Link>
       </div>
 
-      <div className="mt-5 space-y-3">
+      <div className="mt-5 flex-1 flex flex-col justify-between gap-3">
         {actionItems.map(([id, title, text, action], index) => {
           const candidate = talentById[id];
           const Icon = index === 1 ? UsersRound : index === 2 ? BriefcaseBusiness : null;
@@ -473,7 +473,7 @@ export default function Dashboard() {
     <div className="space-y-6">
       <CommandCenter />
 
-      <div className="grid grid-cols-1 gap-6 2xl:grid-cols-[1.28fr_0.82fr]">
+      <div className="grid grid-cols-1 gap-6 2xl:grid-cols-[1fr_1fr]">
         <PipelineHealth />
         <RecommendedActions talentById={talentById} />
       </div>
