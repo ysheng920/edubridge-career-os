@@ -397,11 +397,11 @@ export default function CourseAlignmentDetail() {
             <div>
               <div className="flex items-center gap-2.5 flex-wrap">
                 <h2 className="text-xl sm:text-2xl font-black text-ink tracking-tight leading-none mt-1">{activeCourse.title}</h2>
-                <Badge tone={activeCourse.priority === 'Very High' ? 'red' : activeCourse.priority === 'High' ? 'orange' : 'purple'} className="font-bold py-0.5 px-2 text-[10px]">
+                <Badge tone={activeCourse.priority === 'Very High' ? 'red' : activeCourse.priority === 'High' ? 'orange' : 'purple'} className="font-bold py-0.5 px-2 text-xs">
                   {activeCourse.priority} Priority
                 </Badge>
               </div>
-              <p className="text-[11px] font-bold text-[#405082] mt-1">{activeCourse.code} &bull; {activeCourse.year} &bull; {activeCourse.credits}</p>
+              <p className="text-xs font-bold text-[#405082] mt-1">{activeCourse.code} &bull; {activeCourse.year} &bull; {activeCourse.credits}</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -533,8 +533,8 @@ export default function CourseAlignmentDetail() {
                 </p>
               </div>
               <div className="mt-6 border-t border-slate-100 pt-4">
-                <span className="inline-flex items-center gap-2 text-xs font-bold text-muted">
-                  <Info size={13} /> Analyzed against 12 active job requirements
+                <span className="inline-flex items-center gap-2 text-sm font-semibold text-muted">
+                  <Info size={14} /> Analyzed against 12 active job requirements
                 </span>
               </div>
             </Card>
@@ -551,13 +551,13 @@ export default function CourseAlignmentDetail() {
               <div className="grid grid-cols-1 gap-5 mt-5 sm:grid-cols-2">
                 {/* Covered */}
                 <div className="space-y-3 bg-slate-50/50 rounded-2xl p-4 border border-slate-100">
-                  <h4 className="text-xs font-black text-emerald-700 uppercase tracking-wider flex items-center gap-1.5">
+                  <h4 className="text-sm font-black text-emerald-700 uppercase tracking-wider flex items-center gap-1.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
                     Currently Covered
                   </h4>
                   <ul className="space-y-2">
                     {activeCourse.coveredSkills.map((skill, index) => (
-                      <li key={index} className="flex items-start gap-2 text-[11px] font-semibold text-[#24366f] leading-relaxed">
+                      <li key={index} className="flex items-start gap-2 text-xs font-semibold text-[#24366f] leading-relaxed">
                         <Check size={13} className="text-emerald-500 mt-0.5 shrink-0" />
                         <span>{skill}</span>
                       </li>
@@ -567,13 +567,13 @@ export default function CourseAlignmentDetail() {
 
                 {/* Missing */}
                 <div className="space-y-3 bg-rose-50/30 rounded-2xl p-4 border border-rose-100/40">
-                  <h4 className="text-xs font-black text-rose-700 uppercase tracking-wider flex items-center gap-1.5">
+                  <h4 className="text-sm font-black text-rose-700 uppercase tracking-wider flex items-center gap-1.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-rose-600" />
                     Missing Market Skills
                   </h4>
                   <ul className="space-y-2">
                     {activeCourse.missingSkills.map((skill, index) => (
-                      <li key={index} className="flex items-start gap-2 text-[11px] font-semibold text-rose-950 leading-relaxed">
+                      <li key={index} className="flex items-start gap-2 text-xs font-semibold text-rose-950 leading-relaxed">
                         <AlertTriangle size={13} className="text-rose-500 mt-0.5 shrink-0" />
                         <span>{skill}</span>
                       </li>
@@ -595,12 +595,12 @@ export default function CourseAlignmentDetail() {
                 </span>
                 <h3 className="text-base font-black text-ink">Recommended Syllabus Update</h3>
               </div>
-              <p className="mt-2.5 text-xs font-black text-primary bg-violetSoft/40 px-3 py-1.5 rounded-lg inline-block">
+              <p className="mt-2.5 text-sm font-black text-primary bg-violetSoft/40 px-3 py-1.5 rounded-lg inline-block">
                 {activeCourse.syllabusModule}
               </p>
 
               <div className="mt-4 border border-slate-150 rounded-xl overflow-hidden shadow-sm">
-                <table className="w-full text-left text-xs">
+                <table className="w-full text-left text-sm">
                   <thead className="bg-slate-50 text-[#405082] font-black border-b border-slate-150">
                     <tr>
                       <th className="px-4 py-2.5">Week</th>
@@ -631,9 +631,9 @@ export default function CourseAlignmentDetail() {
                 
                 <div className="mt-4 bg-slate-50 border border-slate-150 rounded-xl p-4 flex gap-4 items-center">
                   <div className="min-w-0 flex-1">
-                    <div className="text-[10px] font-black uppercase tracking-wider text-muted">Assessment format</div>
-                    <div className="text-xs font-black text-ink mt-0.5">{activeCourse.assessmentTitle}</div>
-                    <div className="text-[11px] font-semibold text-[#24366f] mt-1 leading-normal">
+                    <div className="text-xs font-black uppercase tracking-wider text-muted">Assessment format</div>
+                    <div className="text-sm font-black text-ink mt-0.5">{activeCourse.assessmentTitle}</div>
+                    <div className="text-xs font-semibold text-[#24366f] mt-1 leading-normal">
                       {activeCourse.assessmentDesc}
                     </div>
                   </div>
@@ -650,10 +650,10 @@ export default function CourseAlignmentDetail() {
                 </div>
 
                 <div className="mt-5 space-y-2">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-muted block">Students must submit:</span>
+                  <span className="text-xs font-black uppercase tracking-wider text-muted block">Students must submit:</span>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {activeCourse.assessmentSubmissions.map((item, index) => (
-                      <div key={index} className="flex items-start gap-1.5 text-[10px] font-bold text-[#405082]">
+                      <div key={index} className="flex items-start gap-1.5 text-xs font-bold text-[#405082]">
                         <Check size={12} className="text-emerald-500 mt-0.5 shrink-0" />
                         <span className="leading-snug">{item}</span>
                       </div>
@@ -664,7 +664,7 @@ export default function CourseAlignmentDetail() {
 
               <div className="mt-5 border-t border-slate-100 pt-4 bg-violetSoft/35 border border-primary/5 rounded-xl p-3 flex gap-2 items-start">
                 <Info size={14} className="text-primary shrink-0 mt-0.5" />
-                <p className="text-[10px] font-bold text-primary leading-normal">{activeCourse.assessmentNote}</p>
+                <p className="text-xs font-bold text-primary leading-normal">{activeCourse.assessmentNote}</p>
               </div>
             </Card>
           </div>
@@ -682,7 +682,7 @@ export default function CourseAlignmentDetail() {
               </div>
               
               <div className="mt-5 space-y-4">
-                <div className="grid grid-cols-[130px_70px_1fr] text-[10px] font-black text-muted uppercase tracking-wider border-b border-slate-100 pb-2">
+                <div className="grid grid-cols-[130px_70px_1fr] text-xs font-black text-muted uppercase tracking-wider border-b border-slate-100 pb-2">
                   <span>Market Skills</span>
                   <span>Demand</span>
                   <div className="flex justify-between px-2">
@@ -692,16 +692,16 @@ export default function CourseAlignmentDetail() {
                 </div>
 
                 {activeCourse.marketSkills.map((skill, index) => (
-                  <div key={index} className="grid grid-cols-[130px_70px_1fr] items-center gap-1.5 text-xs font-bold">
+                  <div key={index} className="grid grid-cols-[130px_70px_1fr] items-center gap-1.5 text-sm font-bold">
                     <span className="text-ink truncate font-black">{skill.name}</span>
                     <div>
-                      <Badge tone={skill.demand === 'Very High' ? 'red' : skill.demand === 'High' ? 'orange' : 'gray'} className="text-[9px] py-0 px-1.5">
+                      <Badge tone={skill.demand === 'Very High' ? 'red' : skill.demand === 'High' ? 'orange' : 'gray'} className="text-[10px] py-0 px-1.5">
                         {skill.demand}
                       </Badge>
                     </div>
                     <div className="flex items-center gap-3 px-2">
                       <div className="flex-1 flex gap-1 items-center">
-                        <span className="text-[9px] text-muted font-bold min-w-[20px]">{skill.current}%</span>
+                        <span className="text-[10px] text-muted font-bold min-w-[20px]">{skill.current}%</span>
                         <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
                           <div className="h-full bg-rose-500" style={{ width: `${skill.current}%` }} />
                         </div>
@@ -711,7 +711,7 @@ export default function CourseAlignmentDetail() {
                         <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
                           <div className="h-full bg-emerald-500" style={{ width: `${skill.after}%` }} />
                         </div>
-                        <span className="text-[9px] text-emerald-600 font-black min-w-[32px]">{skill.after}% ↑</span>
+                        <span className="text-[10px] text-emerald-600 font-black min-w-[32px]">{skill.after}% ↑</span>
                       </div>
                     </div>
                   </div>
@@ -730,25 +730,25 @@ export default function CourseAlignmentDetail() {
                   </span>
                   <h3 className="text-sm font-black text-ink">Graduate Readiness Impact</h3>
                 </div>
-                <p className="mt-1.5 text-[10px] font-bold text-muted uppercase tracking-wider">After implementing this update, expected improvement:</p>
+                <p className="mt-1.5 text-xs font-bold text-muted uppercase tracking-wider">After implementing this update, expected improvement:</p>
                 
                 <div className="grid grid-cols-3 gap-3 mt-4 text-center">
                   {activeCourse.readinessImpact.map((item, index) => (
                     <div key={index} className="bg-slate-50 border border-slate-100 rounded-xl p-3 flex flex-col justify-between">
-                      <div className="text-[9px] font-bold text-[#405082] leading-tight min-h-[24px] flex items-center justify-center">
+                      <div className="text-[10px] font-bold text-[#405082] leading-tight min-h-[24px] flex items-center justify-center">
                         {item.label} <br/> {item.role}
                       </div>
-                      <div className="text-base font-black text-emerald-600 mt-2">{item.value}</div>
-                      <div className="text-[8px] font-bold text-muted mt-1 leading-none">{item.subtitle}</div>
+                      <div className="text-lg font-black text-emerald-600 mt-2">{item.value}</div>
+                      <div className="text-[10px] font-bold text-muted mt-1 leading-none">{item.subtitle}</div>
                     </div>
                   ))}
                 </div>
 
                 <div className="mt-4 border-t border-slate-100 pt-3">
-                  <div className="text-[9px] font-black text-[#405082] uppercase tracking-wider mb-2">Top Roles Supported:</div>
+                  <div className="text-xs font-black text-[#405082] uppercase tracking-wider mb-2">Top Roles Supported:</div>
                   <div className="flex flex-wrap gap-1.5">
                     {activeCourse.topRoles.map((role, idx) => (
-                      <span key={idx} className="bg-slate-100 border border-slate-200/50 rounded-lg px-2 py-0.5 text-[9px] font-bold text-[#405082] hover:bg-slate-200 transition">
+                      <span key={idx} className="bg-slate-100 border border-slate-200/50 rounded-lg px-2 py-0.5 text-[10px] font-bold text-[#405082] hover:bg-slate-200 transition">
                         {role}
                       </span>
                     ))}
@@ -767,10 +767,10 @@ export default function CourseAlignmentDetail() {
                 
                 <div className="mt-4 space-y-3 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[1.5px] before:bg-slate-150 pl-7">
                   {activeCourse.implementationPlan.map((step, idx) => (
-                    <div key={idx} className="relative text-[11px] font-bold text-[#24366f] leading-snug">
-                      <span className="absolute -left-[20px] top-1 h-2 w-2 rounded-full bg-primary border-2 border-white ring-4 ring-slate-100" />
+                    <div key={idx} className="relative text-xs font-bold text-[#24366f] leading-snug">
+                      <span className="absolute -left-[20px] top-1.5 h-2 w-2 rounded-full bg-primary border-2 border-white ring-4 ring-slate-100" />
                       <div className="text-ink font-black">{step.phase}</div>
-                      <div className="text-[10px] text-[#405082] mt-0.5">{step.desc}</div>
+                      <div className="text-xs text-[#405082] mt-0.5">{step.desc}</div>
                     </div>
                   ))}
                 </div>
@@ -791,8 +791,8 @@ export default function CourseAlignmentDetail() {
               </h3>
               
               <div className="mt-4 bg-slate-50 border border-slate-150 rounded-xl p-4 text-center">
-                <div className="text-[10px] font-bold text-[#405082]">{activeCourse.code} &bull; {activeCourse.year}</div>
-                <div className="text-sm font-black text-ink mt-1">{activeCourse.title}</div>
+                <div className="text-xs font-bold text-[#405082]">{activeCourse.code} &bull; {activeCourse.year}</div>
+                <div className="text-base font-black text-ink mt-1">{activeCourse.title}</div>
               </div>
 
               <div className="mt-5 space-y-4">
@@ -807,7 +807,7 @@ export default function CourseAlignmentDetail() {
                       style={{ width: `${activeCourse.alignment}%` }} 
                     />
                   </div>
-                  <div className="flex justify-between text-[8px] font-bold text-muted mt-1">
+                  <div className="flex justify-between text-[10px] font-bold text-muted mt-1">
                     <span>0%</span>
                     <span>50%</span>
                     <span>100%</span>
@@ -816,17 +816,17 @@ export default function CourseAlignmentDetail() {
 
                 <div className="grid grid-cols-2 gap-4 pt-3 border-t border-slate-100 text-xs">
                   <div>
-                    <div className="text-[9px] font-bold text-muted uppercase tracking-wider">Market Demand</div>
+                    <div className="text-xs font-bold text-muted uppercase tracking-wider">Market Demand</div>
                     <div className={`mt-1 font-black ${activeCourse.marketDemand === 'Very High' ? 'text-rose-600' : 'text-orange-500'}`}>{activeCourse.marketDemand}</div>
                   </div>
                   <div>
-                    <div className="text-[9px] font-bold text-muted uppercase tracking-wider">Priority Level</div>
+                    <div className="text-xs font-bold text-muted uppercase tracking-wider">Priority Level</div>
                     <div className="mt-1 font-black text-primary">{activeCourse.priority}</div>
                   </div>
                 </div>
 
                 <div className="pt-3 border-t border-slate-100">
-                  <div className="text-[9px] font-bold text-muted uppercase tracking-wider">Gap Severity</div>
+                  <div className="text-xs font-bold text-muted uppercase tracking-wider">Gap Severity</div>
                   <div className="mt-1.5 flex items-center gap-1.5 text-xs font-black text-rose-600">
                     <AlertTriangle size={14} className="text-rose-500 shrink-0" />
                     <span>{activeCourse.gapSeverity}</span>
@@ -908,13 +908,13 @@ export default function CourseAlignmentDetail() {
               <div className="mt-5 pt-4 border-t border-slate-100 space-y-3 text-xs font-bold text-[#24366f]">
                 <div className="flex justify-between items-center">
                   <span className="text-muted font-semibold">Implementation Effort</span>
-                  <span className="text-orange-500 bg-orange-50 border border-orange-100/40 rounded-lg px-2 py-0.5 text-[10px] font-black uppercase">
+                  <span className="text-orange-500 bg-orange-50 border border-orange-100/40 rounded-lg px-2.5 py-0.5 text-xs font-black uppercase">
                     {activeCourse.effort}
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-muted font-semibold">Suggested Rollout</span>
-                  <span className="text-emerald-600 bg-emerald-50 border border-emerald-100/40 rounded-lg px-2 py-0.5 text-[10px] font-black uppercase">
+                  <span className="text-emerald-600 bg-emerald-50 border border-emerald-100/40 rounded-lg px-2.5 py-0.5 text-xs font-black uppercase">
                     {activeCourse.rollout}
                   </span>
                 </div>
