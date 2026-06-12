@@ -4,15 +4,23 @@ import {
   BarChart3,
   BookOpenCheck,
   CalendarDays,
+  ChevronLeft,
+  ChevronRight,
+  Clipboard,
   Cloud,
   Code2,
+  FileText,
   GraduationCap,
   Info,
+  MessageSquare,
   MoreVertical,
   ShieldCheck,
   Sparkles,
+  User,
+  Users,
   UsersRound,
 } from 'lucide-react';
+import { useState } from 'react';
 import {
   Cell,
   Pie,
@@ -52,11 +60,19 @@ const heatmapRows = [
 ];
 
 const supportStudents = [
-  ['AF', 'Aiman Farhan', 'ID: 21ACB1234', 46, 'Cloud & Deployment', 'Cloud Bootcamp', 'High'],
-  ['NM', 'Nur Izzati', 'ID: 21ACB1287', 49, 'Interview Readiness', 'Mock Interview Program', 'High'],
-  ['TY', 'Tan Yi Xuan', 'ID: 21ACE1350', 52, 'Project Evidence', 'GitHub Portfolio Clinic', 'Medium'],
-  ['JL', 'Jason Lee', 'ID: 21ACB1102', 54, 'Testing & CI/CD', 'Testing Workshop', 'Medium'],
-  ['SR', 'Sarah Raj', 'ID: 21ACB1401', 56, 'AI / Data Skills', 'AI Mini Project Challenge', 'Medium'],
+  { initials: 'AF', name: 'Aiman Farhan', id: 'ID: 21ACB1234', score: 46, gap: 'Cloud Deployment', gapIcon: Cloud, evidence: 'No deployed project evidence found.', support: 'Cloud Bootcamp', owner: 'Career Team', risk: 'High' },
+  { initials: 'NI', name: 'Nur Izzati', id: 'ID: 21ACB1287', score: 49, gap: 'Interview Readiness', gapIcon: User, evidence: 'Low interview confidence score.', support: 'Mock Interview Program', owner: 'Advisor', risk: 'High' },
+  { initials: 'TY', name: 'Tan Yi Xuan', id: 'ID: 21ACB1350', score: 52, gap: 'Project Evidence', gapIcon: Clipboard, evidence: 'Projects lack proper documentation.', support: 'GitHub Portfolio Clinic', owner: 'Lecturer', risk: 'Medium' },
+  { initials: 'JL', name: 'Jason Lee', id: 'ID: 21ACB1102', score: 54, gap: 'Testing & CI/CD', gapIcon: FileText, evidence: 'No testing or CI/CD evidence.', support: 'Testing Workshop', owner: 'Lecturer', risk: 'Medium' },
+  { initials: 'SR', name: 'Sarah Raj', id: 'ID: 21ACB1401', score: 56, gap: 'AI / Data Skills', gapIcon: Sparkles, evidence: 'Weak applied AI project evidence.', support: 'AI Mini Project Challenge', owner: 'Career Team', risk: 'Medium' },
+];
+
+const supportSummaryStats = [
+  { icon: Users, label: 'Students Need Support', value: '31', sub: '17% of cohort', color: 'bg-violet-50 text-primary' },
+  { icon: AlertTriangle, label: 'High Risk Students', value: '12', sub: 'Require immediate attention', color: 'bg-rose-50 text-rose-500' },
+  { icon: Cloud, label: 'Need Cloud Bootcamp', value: '8', sub: 'Most common gap', color: 'bg-blue-50 text-blue-500' },
+  { icon: User, label: 'Need Mock Interview', value: '6', sub: 'Low interview readiness', color: 'bg-emerald-50 text-emerald-600' },
+  { icon: Code2, label: 'Need Portfolio Clinic', value: '5', sub: 'Weak project documentation', color: 'bg-orange-50 text-orange-500' },
 ];
 
 const recommendations = [
@@ -247,49 +263,7 @@ export default function StudentCohortAnalytics() {
         </Card>
       </div>
 
-      <Card>
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h2 className="text-lg font-black text-ink">Students Needing Support</h2>
-              <p className="mt-1 text-xs font-semibold text-muted">Students who may benefit from targeted interventions.</p>
-            </div>
-            <button className="inline-flex items-center gap-2 text-sm font-black text-primary">View All (31) <ArrowRight size={14} /></button>
-          </div>
-          <div className="mt-5 overflow-x-auto">
-            <table className="w-full min-w-[920px] text-left text-sm">
-              <thead>
-                <tr className="border-b border-slate-100 text-xs font-black text-[#405082]">
-                  <th className="pb-3">Student</th>
-                  <th className="pb-3 text-center">Readiness Score</th>
-                  <th className="pb-3">Main Gap</th>
-                  <th className="pb-3">Recommended Support</th>
-                  <th className="pb-3 text-center">Risk Level</th>
-                  <th className="pb-3" />
-                </tr>
-              </thead>
-              <tbody>
-                {supportStudents.map(([initials, name, id, score, gap, support, risk]) => (
-                  <tr key={id} className="border-b border-slate-100 last:border-0">
-                    <td className="py-3">
-                      <div className="flex items-center gap-3">
-                        <span className="grid h-9 w-9 place-items-center rounded-full bg-violetSoft text-sm font-black text-primary">{initials}</span>
-                        <div>
-                          <div className="font-black text-ink">{name}</div>
-                          <div className="text-xs font-semibold text-muted">{id}</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="py-3 text-center"><Badge tone="red" className="min-w-16 justify-center">{score}%</Badge></td>
-                    <td className="py-3 font-semibold text-[#24366f]">{gap}</td>
-                    <td className="py-3 font-semibold text-[#24366f]">{support}</td>
-                    <td className="py-3 text-center"><Badge tone={risk === 'High' ? 'red' : 'orange'}>{risk}</Badge></td>
-                    <td className="py-3 text-right text-muted"><MoreVertical size={16} /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-      </Card>
+      <StudentsNeedingSupport />
     </div>
   );
 }
@@ -358,5 +332,175 @@ function LegendDot({ color, label }) {
       <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: color }} />
       {label}
     </span>
+  );
+}
+
+function StudentsNeedingSupport() {
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalStudents = 31;
+  const perPage = 5;
+  const totalPages = 7;
+
+  return (
+    <Card>
+      {/* Header */}
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h2 className="text-lg font-black text-ink">Students Needing Support</h2>
+          <p className="mt-1 text-xs font-semibold text-muted">Priority students who may benefit from targeted interventions.</p>
+        </div>
+        <div className="flex items-center gap-3">
+          <button className="inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-white px-4 py-2 text-sm font-black text-primary hover:bg-violetSoft/40 transition-colors">
+            Create Intervention Plan
+          </button>
+          <button className="inline-flex items-center gap-1.5 text-sm font-black text-primary hover:underline">
+            View All ({totalStudents}) <ArrowRight size={14} />
+          </button>
+        </div>
+      </div>
+
+      {/* Summary stat cards */}
+      <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        {supportSummaryStats.map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <div key={stat.label} className="flex items-start gap-3 rounded-xl border border-slate-100 bg-white p-4">
+              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${stat.color}`}>
+                <Icon size={20} />
+              </span>
+              <div className="min-w-0">
+                <div className="text-2xl font-black text-ink leading-none">{stat.value}</div>
+                <div className="mt-1 text-xs font-bold text-[#24366f] leading-tight">{stat.label}</div>
+                <div className="mt-0.5 text-[10px] font-semibold text-muted leading-tight">{stat.sub}</div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Table */}
+      <div className="mt-6 overflow-x-auto">
+        <table className="w-full min-w-[1100px] text-left text-sm">
+          <thead>
+            <tr className="border-b border-slate-100 text-xs font-black text-[#405082]">
+              <th className="pb-3">Student</th>
+              <th className="pb-3">Readiness Score</th>
+              <th className="pb-3">Main Gap</th>
+              <th className="pb-3">Evidence Issue</th>
+              <th className="pb-3">Recommended Support</th>
+              <th className="pb-3">Owner</th>
+              <th className="pb-3">Status</th>
+              <th className="pb-3">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {supportStudents.map((s) => {
+              const GapIcon = s.gapIcon;
+              return (
+                <tr key={s.id} className="border-b border-slate-100 last:border-0 hover:bg-slate-50/40 transition-colors">
+                  <td className="py-3.5">
+                    <div className="flex items-center gap-3">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-violetSoft text-sm font-black text-primary">{s.initials}</span>
+                      <div>
+                        <div className="font-black text-ink leading-snug">{s.name}</div>
+                        <div className="text-xs font-semibold text-muted">{s.id}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="py-3.5">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-black text-ink">{s.score}%</span>
+                      <div className="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div
+                          className={`h-full rounded-full ${s.score < 50 ? 'bg-rose-500' : 'bg-orange-400'}`}
+                          style={{ width: `${s.score}%` }}
+                        />
+                      </div>
+                    </div>
+                  </td>
+                  <td className="py-3.5">
+                    <div className="flex items-center gap-2">
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-slate-100 text-[#405082]">
+                        <GapIcon size={14} />
+                      </span>
+                      <span className="font-semibold text-[#24366f]">{s.gap}</span>
+                    </div>
+                  </td>
+                  <td className="py-3.5">
+                    <span className="text-sm font-medium text-[#405082] leading-snug">{s.evidence}</span>
+                  </td>
+                  <td className="py-3.5">
+                    <span className="inline-flex items-center rounded-lg bg-blue-50 border border-blue-100/50 px-2.5 py-1 text-xs font-bold text-blue-700">{s.support}</span>
+                  </td>
+                  <td className="py-3.5">
+                    <span className="text-sm font-semibold text-[#24366f]">{s.owner}</span>
+                  </td>
+                  <td className="py-3.5">
+                    <Badge tone={s.risk === 'High' ? 'red' : 'orange'} className="text-xs">{s.risk} Risk</Badge>
+                  </td>
+                  <td className="py-3.5">
+                    <div className="flex items-center gap-2">
+                      <button className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-black text-[#24366f] hover:bg-slate-50 shadow-sm transition-colors">
+                        Create Plan
+                      </button>
+                      <button className="text-muted hover:text-[#24366f] transition-colors">
+                        <MoreVertical size={16} />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Pagination */}
+      <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+        <div className="text-sm font-semibold text-muted">
+          Showing {(currentPage - 1) * perPage + 1} to {Math.min(currentPage * perPage, totalStudents)} of {totalStudents} students
+        </div>
+        <div className="flex items-center gap-1">
+          <button
+            onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
+            disabled={currentPage === 1}
+            className="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 bg-white text-[#405082] hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          >
+            <ChevronLeft size={16} />
+          </button>
+          {[1, 2, 3, 4, 5].map((p) => (
+            <button
+              key={p}
+              onClick={() => setCurrentPage(p)}
+              className={`grid h-8 w-8 place-items-center rounded-lg text-sm font-bold transition-colors ${
+                currentPage === p
+                  ? 'border-2 border-primary bg-violetSoft text-primary'
+                  : 'border border-slate-200 bg-white text-[#405082] hover:bg-slate-50'
+              }`}
+            >
+              {p}
+            </button>
+          ))}
+          <span className="px-1 text-sm font-bold text-muted">…</span>
+          <button
+            onClick={() => setCurrentPage(totalPages)}
+            className={`grid h-8 w-8 place-items-center rounded-lg text-sm font-bold transition-colors ${
+              currentPage === totalPages
+                ? 'border-2 border-primary bg-violetSoft text-primary'
+                : 'border border-slate-200 bg-white text-[#405082] hover:bg-slate-50'
+            }`}
+          >
+            {totalPages}
+          </button>
+          <button
+            onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
+            disabled={currentPage === totalPages}
+            className="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 bg-white text-[#405082] hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          >
+            <ChevronRight size={16} />
+          </button>
+        </div>
+      </div>
+    </Card>
   );
 }
