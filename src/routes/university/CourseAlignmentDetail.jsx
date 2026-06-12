@@ -19,7 +19,8 @@ import {
   Send,
   Bookmark,
   Share2,
-  PlayCircle
+  PlayCircle,
+  Database
 } from 'lucide-react';
 import Badge from '../../components/Badge.jsx';
 import Button from '../../components/Button.jsx';
@@ -337,21 +338,12 @@ export default function CourseAlignmentDetail() {
   useEffect(() => {
     setHeaderConfig({
       title: (
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-1 text-[11px] font-black text-muted uppercase tracking-wider">
-            <Link to="/university/future-state-curriculum" className="hover:text-primary transition">Future-State Curriculum</Link>
-            <ChevronRight size={10} className="text-slate-350" />
-            <span>Course Alignment</span>
-            <ChevronRight size={10} className="text-slate-350" />
-            <span className="text-primary">{activeCourse.title}</span>
-          </div>
-          <div className="flex items-center gap-2.5 mt-1">
-            <h1 className="text-xl sm:text-2xl font-black tracking-[-0.02em] text-ink">{activeCourse.title}</h1>
-            <Badge tone={activeCourse.priority === 'Very High' ? 'red' : activeCourse.priority === 'High' ? 'orange' : 'purple'} className="font-bold py-0.5 px-2 text-[10px]">
-              {activeCourse.priority} Priority
-            </Badge>
-          </div>
-          <p className="text-[11px] font-bold text-[#405082]">{activeCourse.code} &bull; {activeCourse.year} &bull; {activeCourse.credits}</p>
+        <div className="flex flex-wrap items-center gap-1 text-[11px] font-black text-muted uppercase tracking-wider">
+          <Link to="/university/future-state-curriculum" className="hover:text-primary transition">Future-State Curriculum</Link>
+          <ChevronRight size={10} className="text-slate-350" />
+          <span>Course Alignment</span>
+          <ChevronRight size={10} className="text-slate-350" />
+          <span className="text-primary">{activeCourse.title}</span>
         </div>
       ),
       subtitle: null,
@@ -385,111 +377,146 @@ export default function CourseAlignmentDetail() {
     setHeaderMessage(`Action "${actionName}" triggered successfully.`);
   };
 
+  // Calculate dynamic sparkline coordinates
+  const sparkPoints = activeCourse.sparklineData || [35, 42, 38, 48, 54, 62, 70];
+  const minSparkVal = Math.min(...sparkPoints);
+  const maxSparkVal = Math.max(...sparkPoints);
+  const sparkRange = maxSparkVal - minSparkVal || 1;
+  const sparkYCoords = sparkPoints.map(val => 25 - ((val - minSparkVal) / sparkRange) * 20);
+
   return (
     <div className="space-y-6">
-      {/* Navigation and Top Actions Bar */}
-      <div className="flex items-center justify-between gap-4">
-        <div>{/* Empty container for layout balance */}</div>
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => navigate('/university/future-state-curriculum')}
-            className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-black text-[#405082] hover:bg-slate-50 hover:border-slate-300 transition-all flex items-center gap-1.5 shadow-sm"
-          >
-            <ArrowLeft size={14} />
-            Back to Course List
-          </button>
-          <button
-            onClick={handleMarkPlanned}
-            className={`rounded-xl px-4 py-2 text-xs font-black flex items-center gap-1.5 shadow-md shadow-primary/10 transition-all ${
-              isMarkedPlanned 
-                ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                : 'bg-primary hover:bg-primary/95 text-white'
-            }`}
-          >
-            <Bookmark size={14} fill={isMarkedPlanned ? 'currentColor' : 'none'} />
-            {isMarkedPlanned ? 'Marked as Planned' : 'Mark as Planned'}
-          </button>
+      {/* Master Card containing course name, details and combined metrics */}
+      <Card className="p-6 bg-white border border-slate-200 rounded-[24px] shadow-sm hover:shadow transition-shadow">
+        {/* Top Header Row within the card */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-150">
+          <div className="flex items-start gap-4">
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[#f5f3ff] text-[#8b5cf6] border border-violet-100">
+              <Database size={26} />
+            </span>
+            <div>
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <h2 className="text-xl sm:text-2xl font-black text-ink tracking-tight leading-none mt-1">{activeCourse.title}</h2>
+                <Badge tone={activeCourse.priority === 'Very High' ? 'red' : activeCourse.priority === 'High' ? 'orange' : 'purple'} className="font-bold py-0.5 px-2 text-[10px]">
+                  {activeCourse.priority} Priority
+                </Badge>
+              </div>
+              <p className="text-[11px] font-bold text-[#405082] mt-1">{activeCourse.code} &bull; {activeCourse.year} &bull; {activeCourse.credits}</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => navigate('/university/future-state-curriculum')}
+              className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-black text-[#405082] hover:bg-slate-50 hover:border-slate-350 transition-all flex items-center gap-1.5 shadow-sm"
+            >
+              <ArrowLeft size={14} />
+              Back to Course List
+            </button>
+            <button
+              onClick={handleMarkPlanned}
+              className={`rounded-xl px-4 py-2.5 text-xs font-black flex items-center gap-1.5 shadow-md shadow-primary/10 transition-all ${
+                isMarkedPlanned 
+                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                  : 'bg-primary hover:bg-primary/95 text-white'
+              }`}
+            >
+              <Bookmark size={14} fill={isMarkedPlanned ? 'currentColor' : 'none'} />
+              {isMarkedPlanned ? 'Marked as Planned' : 'Mark as Planned'}
+            </button>
+          </div>
         </div>
-      </div>
+
+        {/* Bottom Metrics Row within the card */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-150 pt-5">
+          {/* Market Demand */}
+          <div className="pb-4 lg:pb-0 lg:pr-6 flex items-center gap-3.5">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-rose-50 text-rose-500 border border-rose-100">
+              <TrendingUp size={24} />
+            </span>
+            <div>
+              <span className="text-xs font-bold text-[#405082] block">Market Demand</span>
+              <span className={`text-xl font-black block mt-0.5 ${activeCourse.marketDemand === 'Very High' ? 'text-rose-600' : 'text-orange-500'}`}>
+                {activeCourse.marketDemand}
+              </span>
+            </div>
+          </div>
+
+          {/* Current Alignment */}
+          <div className="py-4 lg:py-0 lg:px-6 flex flex-col justify-center">
+            <span className="text-xs font-bold text-[#405082]">Current Alignment</span>
+            <span className="text-xl font-black text-ink mt-0.5">{activeCourse.alignment}%</span>
+            <div className="mt-2 h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+              <div 
+                className="h-full rounded-full bg-rose-500" 
+                style={{ width: `${activeCourse.alignment}%` }} 
+              />
+            </div>
+          </div>
+
+          {/* Gap Severity */}
+          <div className="py-4 lg:py-0 lg:px-6 flex flex-col justify-center">
+            <span className="text-xs font-bold text-[#405082]">Gap Severity</span>
+            <div className="flex items-center gap-2 mt-1.5">
+              <span className={`text-xl font-black ${activeCourse.gapSeverity === 'Critical' ? 'text-rose-600' : 'text-orange-500'}`}>
+                {activeCourse.gapSeverity}
+              </span>
+              <span className="grid h-7 w-7 place-items-center rounded-lg bg-rose-50 text-rose-500 border border-rose-100">
+                <AlertTriangle size={15} />
+              </span>
+            </div>
+          </div>
+
+          {/* Industry Demand Trend */}
+          <div className="pt-4 lg:pt-0 lg:pl-6 flex items-center justify-between gap-4">
+            <div>
+              <span className="text-xs font-bold text-[#405082] block">Industry Demand Trend</span>
+              <span className="text-sm font-black text-emerald-600 block mt-1">{activeCourse.demandTrend}</span>
+            </div>
+            <div className="w-24 h-12 flex items-end">
+              <svg viewBox="0 0 70 30" className="w-full h-full text-emerald-500">
+                <defs>
+                  <linearGradient id="sparkline-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#10b981" stopOpacity="0.25" />
+                    <stop offset="100%" stopColor="#10b981" stopOpacity="0.0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  fill="url(#sparkline-grad)"
+                  d={`M 5 30 
+                     L 5 ${sparkYCoords[0]} 
+                     L 15 ${sparkYCoords[1]} 
+                     L 25 ${sparkYCoords[2]} 
+                     L 35 ${sparkYCoords[3]} 
+                     L 45 ${sparkYCoords[4]} 
+                     L 55 ${sparkYCoords[5]} 
+                     L 65 ${sparkYCoords[6]} 
+                     L 65 30 Z`}
+                />
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d={`M 5 ${sparkYCoords[0]} L 15 ${sparkYCoords[1]} L 25 ${sparkYCoords[2]} L 35 ${sparkYCoords[3]} L 45 ${sparkYCoords[4]} L 55 ${sparkYCoords[5]} L 65 ${sparkYCoords[6]}`}
+                />
+                <circle cx="5" cy={sparkYCoords[0]} r="2" className="fill-white stroke-emerald-500" strokeWidth="1.5" />
+                <circle cx="15" cy={sparkYCoords[1]} r="2" className="fill-white stroke-emerald-500" strokeWidth="1.5" />
+                <circle cx="25" cy={sparkYCoords[2]} r="2" className="fill-white stroke-emerald-500" strokeWidth="1.5" />
+                <circle cx="35" cy={sparkYCoords[3]} r="2" className="fill-white stroke-emerald-500" strokeWidth="1.5" />
+                <circle cx="45" cy={sparkYCoords[4]} r="2" className="fill-white stroke-emerald-500" strokeWidth="1.5" />
+                <circle cx="55" cy={sparkYCoords[5]} r="2" className="fill-white stroke-emerald-500" strokeWidth="1.5" />
+                <circle cx="65" cy={sparkYCoords[6]} r="2.5" className="fill-emerald-500" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </Card>
 
       {/* Main Grid: Left major section, Right course sidebar summary */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_360px]">
         {/* Left Side Components */}
         <div className="space-y-6 min-w-0">
-          
-          {/* Key Metric Tiles Row */}
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <Card padded={false} className="p-5 flex flex-col justify-between h-[112px] border border-slate-150 relative overflow-hidden bg-white shadow-sm hover:shadow transition-shadow">
-              <span className="text-[11px] font-black text-[#405082] uppercase tracking-wider leading-none">Market Demand</span>
-              <div className="flex items-baseline gap-2 mt-2">
-                <span className={`text-2xl font-black ${activeCourse.marketDemand === 'Very High' ? 'text-rose-600' : 'text-orange-500'}`}>{activeCourse.marketDemand}</span>
-              </div>
-              <div className="absolute right-4 bottom-4 h-12 w-12 rounded-xl bg-rose-50 flex items-center justify-center text-rose-500">
-                <TrendingUp size={22} />
-              </div>
-            </Card>
-
-            <Card padded={false} className="p-5 flex flex-col justify-between h-[112px] border border-slate-150 relative overflow-hidden bg-white shadow-sm hover:shadow transition-shadow">
-              <span className="text-[11px] font-black text-[#405082] uppercase tracking-wider leading-none">Current Alignment</span>
-              <div className="flex items-center gap-4 mt-2">
-                <span className="text-3xl font-black text-ink">{activeCourse.alignment}%</span>
-                {/* SVG Progress Arc Mini */}
-                <div className="relative h-12 w-12 shrink-0">
-                  <svg className="h-full w-full -rotate-90" viewBox="0 0 36 36">
-                    <path className="text-slate-100" strokeWidth="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                    <path 
-                      className={activeCourse.alignment < 40 ? 'text-rose-500' : activeCourse.alignment < 70 ? 'text-orange-500' : 'text-emerald-500'} 
-                      strokeWidth="3.8" 
-                      strokeDasharray={`${activeCourse.alignment}, 100`} 
-                      strokeLinecap="round" 
-                      stroke="currentColor" 
-                      fill="none" 
-                      d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" 
-                    />
-                  </svg>
-                </div>
-              </div>
-            </Card>
-
-            <Card padded={false} className="p-5 flex flex-col justify-between h-[112px] border border-slate-150 relative overflow-hidden bg-white shadow-sm hover:shadow transition-shadow">
-              <span className="text-[11px] font-black text-[#405082] uppercase tracking-wider leading-none">Gap Severity</span>
-              <div className="flex items-baseline gap-2 mt-2">
-                <span className={`text-3xl font-black ${activeCourse.gapSeverity === 'Critical' ? 'text-rose-600' : 'text-orange-500'}`}>{activeCourse.gapSeverity}</span>
-              </div>
-              <div className="absolute right-4 bottom-4 h-12 w-12 rounded-xl bg-orange-50 flex items-center justify-center text-orange-500">
-                <AlertTriangle size={22} />
-              </div>
-            </Card>
-
-            <Card padded={false} className="p-5 flex flex-col justify-between h-[112px] border border-slate-150 relative overflow-hidden bg-white shadow-sm hover:shadow transition-shadow">
-              <span className="text-[11px] font-black text-[#405082] uppercase tracking-wider leading-none">Industry Demand Trend</span>
-              <div className="flex items-center justify-between gap-2 mt-2">
-                <span className="text-sm font-black text-emerald-600">{activeCourse.demandTrend}</span>
-                {/* Embedded Mini Sparkline Chart */}
-                <div className="w-16 h-10 flex items-end">
-                  <svg viewBox="0 0 70 30" className="w-full h-full text-emerald-500">
-                    <path
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d={`M 5 ${activeCourse.sparklineData ? 30 - (activeCourse.sparklineData[0]/2.8) : 25} 
-                         L 15 ${activeCourse.sparklineData ? 30 - (activeCourse.sparklineData[1]/2.8) : 20} 
-                         L 25 ${activeCourse.sparklineData ? 30 - (activeCourse.sparklineData[2]/2.8) : 23} 
-                         L 35 ${activeCourse.sparklineData ? 30 - (activeCourse.sparklineData[3]/2.8) : 18} 
-                         L 45 ${activeCourse.sparklineData ? 30 - (activeCourse.sparklineData[4]/2.8) : 14} 
-                         L 55 ${activeCourse.sparklineData ? 30 - (activeCourse.sparklineData[5]/2.8) : 10} 
-                         L 65 ${activeCourse.sparklineData ? 30 - (activeCourse.sparklineData[6]/2.8) : 5}`}
-                    />
-                    <circle cx="65" cy={activeCourse.sparklineData ? 30 - (activeCourse.sparklineData[6]/2.8) : 5} r="2.5" fill="currentColor" />
-                  </svg>
-                </div>
-              </div>
-            </Card>
-          </div>
-
-          {/* AI Diagnosis and Covered vs Missing Skills */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             
             {/* AI Diagnosis */}
