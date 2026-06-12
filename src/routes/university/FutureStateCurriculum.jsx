@@ -14,7 +14,6 @@ import {
   UsersRound,
 } from 'lucide-react';
 import Badge from '../../components/Badge.jsx';
-import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
 
 const coverageRows = [
@@ -54,7 +53,7 @@ export default function FutureStateCurriculum() {
   return (
     <div className="space-y-6">
       <Card className="p-0">
-        <div className="grid grid-cols-1 overflow-hidden xl:grid-cols-[1.06fr_0.78fr_1.3fr]">
+        <div className="grid grid-cols-1 overflow-hidden xl:grid-cols-[1.08fr_1.42fr]">
           <div className="p-7">
             <div className="flex items-start gap-5">
               <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#5f33e1] to-[#8b5cf6] text-white shadow-lg shadow-primary/20">
@@ -74,18 +73,6 @@ export default function FutureStateCurriculum() {
               <ProgrammeMeta icon={CalendarDays} label="Curriculum Version" value="2025.1" />
               <ProgrammeMeta icon={BarChart3} label="Compared To" value="2024 Cohort" />
             </div>
-          </div>
-
-          <div className="border-y border-slate-100 p-7 xl:border-x xl:border-y-0">
-            <div className="flex items-center gap-2 text-sm font-black text-primary">
-              <Sparkles size={16} /> AI Insight
-            </div>
-            <p className="mt-4 text-sm font-medium leading-6 text-[#24366f]">
-              The programme has strong coverage in programming, database, and web development. Key gaps exist in applied AI, cloud deployment, DevOps/CI-CD, testing, and production-level practices.
-            </p>
-            <Button variant="outline" className="mt-6 h-11 rounded-lg border-primary/35 px-6 text-primary">
-              View AI Analysis Details
-            </Button>
           </div>
 
           <div className="grid grid-cols-2 divide-x divide-y divide-slate-100 p-0 lg:grid-cols-4 lg:divide-y-0">
