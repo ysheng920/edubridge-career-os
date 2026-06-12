@@ -199,6 +199,14 @@ function CommandBullet({ icon: Icon, text }) {
 }
 
 function PipelineHealth() {
+  const stageBadge = {
+    purple: 'bg-[#5f33e1] text-white',
+    blue: 'bg-blue-600 text-white',
+    orange: 'bg-orange-500 text-white',
+    green: 'bg-emerald-500 text-white',
+    teal: 'bg-teal-500 text-white',
+  };
+
   return (
     <Card className="p-5">
       <div className="flex items-start justify-between gap-4">
@@ -212,34 +220,33 @@ function PipelineHealth() {
         </button>
       </div>
 
-      <div className="mt-6 flex flex-col md:flex-row items-center justify-between gap-2 md:gap-3">
+      <div className="mt-6 flex items-start justify-between gap-0">
         {pipelineStages.map(([label, value, rate, tone], index) => {
           const style = getStageStyle(tone);
           return (
             <React.Fragment key={label}>
-              {/* Card */}
-              <div className="flex-1 w-full md:w-auto">
-                <div className={`relative overflow-hidden rounded-xl border border-slate-100 bg-white ${style.glow} px-3 py-4 text-center h-full flex flex-col justify-between min-h-[96px] shadow-sm`}>
-                  {/* Subtle top or background tint */}
-                  <div className="absolute inset-0 opacity-40 bg-gradient-to-b from-white to-transparent pointer-events-none" />
-                  <div className={`absolute inset-0 ${style.bg} pointer-events-none`} />
-                  <div className="relative z-10">
-                    <div className={`text-xs font-black ${style.text}`}>{label}</div>
-                    <div className="mt-2 text-2xl font-black text-ink tracking-tight">{value}</div>
-                  </div>
-                  {/* Bottom solid colored bar */}
+              {/* Stage card */}
+              <div className="flex flex-1 flex-col items-center">
+                <div className={`relative w-full overflow-hidden rounded-xl border border-slate-100 bg-white px-4 pb-5 pt-4 text-center shadow-sm ${style.glow}`}>
+                  {/* Colored badge */}
+                  <span className={`inline-block rounded-full px-3 py-1 text-[11px] font-black ${stageBadge[tone] || stageBadge.purple}`}>
+                    {label}
+                  </span>
+                  {/* Value */}
+                  <div className="mt-3 text-3xl font-black tracking-tight text-ink">{value}</div>
+                  {/* Bottom bar */}
                   <div className={`absolute bottom-0 left-0 right-0 h-[4px] ${style.bar}`} />
                 </div>
               </div>
 
-              {/* Connector (Arrow + Conversion Rate) */}
+              {/* Arrow + conversion rate */}
               {index < pipelineStages.length - 1 && (
-                <div className="flex flex-col items-center justify-center shrink-0 w-full md:w-auto my-2 md:my-0 px-1 min-w-[60px]">
-                  <ArrowRight className="text-slate-400 rotate-90 md:rotate-0" size={16} />
+                <div className="flex shrink-0 flex-col items-center justify-start px-1 pt-7" style={{ minWidth: 72 }}>
+                  <span className="text-lg text-slate-400">→</span>
                   {rate && (
-                    <div className="mt-1 text-center text-[10px] font-extrabold text-[#405082] leading-tight">
-                      <div>{rate}</div>
-                      <div className="text-[9px] font-medium text-muted whitespace-nowrap">conversion rate</div>
+                    <div className="mt-1 text-center leading-tight">
+                      <div className="text-xs font-extrabold text-[#405082]">{rate}</div>
+                      <div className="text-[10px] font-medium text-muted">conversion rate</div>
                     </div>
                   )}
                 </div>
