@@ -5,6 +5,7 @@ import {
   BookOpenCheck,
   CalendarDays,
   ChevronDown,
+  ChevronRight,
   Cloud,
   Code2,
   Database,
@@ -12,10 +13,12 @@ import {
   Info,
   RefreshCw,
   Sparkles,
+  User,
   UsersRound,
   X,
 } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import Badge from '../../components/Badge.jsx';
 import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
@@ -32,10 +35,10 @@ const coverageRows = [
 ];
 
 const priorityGaps = [
-  ['DevOps / CI-CD', '70%', '30%', '40%', '+40% vs last year', UsersRound],
-  ['Cloud Deployment', '76%', '38%', '38%', '+35% vs last year', Cloud],
-  ['AI / LLM / RAG', '80%', '45%', '35%', '+28% vs last year', Sparkles],
-  ['Testing & QA', '65%', '35%', '30%', '+22% vs last year', Code2],
+  ['DevOps / CI-CD', '70%', '30%', '40%', '↑ 40% vs last year', User],
+  ['Cloud Deployment', '76%', '38%', '38%', '↑ 35% vs last year', Cloud],
+  ['AI / LLM / RAG', '80%', '45%', '35%', '↑ 28% vs last year', Sparkles],
+  ['Testing & QA', '65%', '35%', '30%', '↑ 22% vs last year', Code2],
 ];
 
 const courseAlignmentData = [
@@ -245,34 +248,44 @@ export default function FutureStateCurriculum() {
         <Card>
           <h2 className="flex items-center gap-2 text-lg font-black text-ink">High-Priority Curriculum Gaps <Info size={14} className="text-muted" /></h2>
           <p className="mt-1 text-xs font-semibold text-muted">Top skill areas with the largest gaps between industry demand and curriculum coverage.</p>
-          <div className="mt-5 overflow-hidden rounded-xl border border-slate-200">
+          <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
             {priorityGaps.map(([skill, demand, coverage, gap, trend, Icon]) => (
-              <div key={skill} className="grid grid-cols-[56px_1.2fr_0.95fr_0.72fr_0.72fr_28px] items-center gap-4 border-b border-slate-100 px-4 py-5 last:border-0">
-                <span className="grid h-12 w-12 place-items-center rounded-full bg-violetSoft text-primary">
-                  <Icon size={22} />
+              <div key={skill} className="grid grid-cols-[48px_1.5fr_1px_0.7fr_1px_0.8fr_24px] items-center gap-6 border-b border-slate-100 px-6 py-5 last:border-0 hover:bg-slate-50/20 transition-colors">
+                <span className="grid h-12 w-12 place-items-center rounded-full bg-violetSoft/40 border border-violet-100 text-primary">
+                  <Icon size={20} />
                 </span>
-                <div>
+                <div className="space-y-3">
                   <div className="flex items-center gap-2">
-                    <h3 className="font-black text-ink">{skill}</h3>
-                    <Badge tone="red" className="text-[10px]">High</Badge>
+                    <h3 className="font-black text-ink text-sm leading-none">{skill}</h3>
+                    <Badge tone="red" className="text-[10px] py-0.5 px-1.5 font-bold leading-none">High</Badge>
                   </div>
-                  <div className="mt-3 text-xs font-bold text-muted">Market Demand</div>
-                  <div className="text-lg font-black text-ink">{demand}</div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <div className="text-[11px] font-bold text-muted uppercase tracking-wider">Market Demand</div>
+                      <div className="text-sm font-black text-ink mt-1 leading-none">{demand}</div>
+                    </div>
+                    <div>
+                      <div className="text-[11px] font-bold text-muted uppercase tracking-wider">Current Coverage</div>
+                      <div className="text-sm font-black text-ink mt-1 leading-none">{coverage}</div>
+                    </div>
+                  </div>
                 </div>
-                <div className="border-l border-slate-100 pl-5">
-                  <div className="text-xs font-bold text-muted">Current Coverage</div>
-                  <div className="mt-2 text-lg font-black text-ink">{coverage}</div>
+                <div className="h-10 border-l border-slate-150" />
+                <div className="pl-2">
+                  <div className="text-[11px] font-bold text-muted uppercase tracking-wider">Gap</div>
+                  <div className="text-lg font-black text-rose-600 mt-1 leading-none">{gap}</div>
+                  <div className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5 mt-2">
+                    {trend}
+                  </div>
                 </div>
-                <div className="border-l border-slate-100 pl-5">
-                  <div className="text-xs font-bold text-muted">Gap</div>
-                  <div className="mt-1 text-2xl font-black text-rose-600">{gap}</div>
-                  <div className="text-xs font-bold text-muted">{trend}</div>
+                <div className="h-10 border-l border-slate-150" />
+                <div className="pl-2">
+                  <div className="text-[11px] font-bold text-muted uppercase tracking-wider">Impact on Graduates</div>
+                  <div className="mt-2.5">
+                    <Badge tone="red" className="font-bold py-1 px-3">High</Badge>
+                  </div>
                 </div>
-                <div className="border-l border-slate-100 pl-5">
-                  <div className="text-xs font-bold text-muted">Impact on Graduates</div>
-                  <Badge tone="red" className="mt-2">High</Badge>
-                </div>
-                <ArrowRight size={18} className="text-primary" />
+                <ChevronRight size={18} className="text-primary/70 hover:text-primary cursor-pointer hover:translate-x-0.5 transition-all" />
               </div>
             ))}
           </div>
@@ -463,9 +476,11 @@ export default function FutureStateCurriculum() {
               </div>
 
               <div className="pt-2">
-                <Button className="w-full rounded-xl py-3 text-xs justify-center gap-2">
-                  View Full Improvement Plan <ArrowRight size={14} />
-                </Button>
+                <Link to="/student/skill-gaps-plan" className="block w-full">
+                  <Button className="w-full rounded-xl py-3 text-xs justify-center gap-2">
+                    View Full Improvement Plan <ArrowRight size={14} />
+                  </Button>
+                </Link>
               </div>
             </div>
           </Card>
@@ -498,7 +513,7 @@ function SummaryMetric({ label, value, helper, tone, icon: Icon, progress = fals
   };
 
   return (
-    <div className="p-6 flex flex-col justify-between h-full">
+    <div className="py-8 px-6 flex flex-col justify-center h-full">
       <div>
         <div className="text-xs font-black text-[#24366f] min-h-[32px] flex items-center leading-tight">{label}</div>
         <div className={`mt-4 text-4xl font-black ${tone === 'green' ? 'text-emerald-600' : 'text-ink'}`}>{value}</div>

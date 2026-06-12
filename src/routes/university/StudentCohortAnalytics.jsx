@@ -319,7 +319,7 @@ function OverviewMetric({ label, value, helper, tone, icon: Icon, progress = fal
   };
 
   return (
-    <div className="p-6 flex flex-col justify-between h-full">
+    <div className="py-8 px-6 flex flex-col justify-center h-full">
       <div>
         <div className="text-xs font-black text-[#24366f] min-h-[32px] flex items-center leading-tight">{label}</div>
         <div className={`mt-4 text-4xl font-black ${tone === 'green' ? 'text-emerald-600' : 'text-ink'}`}>{value}</div>
