@@ -509,7 +509,7 @@ function DetailPanel({ candidate, onClose }) {
             <div className="space-y-6">
               <div>
                 <h4 className="text-xs font-bold text-muted uppercase tracking-wide mb-3">Engagement Status</h4>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="flex flex-col gap-2">
                   <div className="rounded-xl border border-slate-100 bg-white p-3.5 flex items-center gap-3 shadow-xs">
                     <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg shrink-0">
                       <Mail size={16} />
@@ -639,15 +639,15 @@ function DetailPanel({ candidate, onClose }) {
         <div className="flex gap-2">
           <button className="flex-1 flex items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white py-2 px-1 text-[9px] font-black text-slate-600 hover:border-primary hover:text-primary transition cursor-pointer min-w-0">
             <Folder size={11} className="text-slate-400 shrink-0" />
-            <span className="truncate">Move to Pipeline</span>
+            <span className="truncate">Pipeline</span>
           </button>
           <button className="flex-1 flex items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white py-2 px-1 text-[9px] font-black text-slate-600 hover:border-primary hover:text-primary transition cursor-pointer min-w-0">
             <Plus size={11} className="text-slate-400 shrink-0" />
-            <span className="truncate">Add to Campaign</span>
+            <span className="truncate">Campaign</span>
           </button>
           <button className="flex-1 flex items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white py-2 px-1 text-[9px] font-black text-slate-600 hover:border-primary hover:text-primary transition cursor-pointer min-w-0">
             <Calendar size={11} className="text-slate-400 shrink-0" />
-            <span className="truncate">Schedule Event Invite</span>
+            <span className="truncate">Schedule Event</span>
           </button>
           <button className="flex-initial flex items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white py-2 px-2.5 text-[9px] font-black text-slate-600 hover:border-primary hover:text-primary transition cursor-pointer min-w-0">
             <span className="truncate">More</span>
@@ -780,7 +780,7 @@ export default function TalentPool() {
         </div>
       </Card>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_500px] 2xl:grid-cols-[1fr_560px]">
+      <div className="grid gap-6 xl:grid-cols-[1fr_420px] 2xl:grid-cols-[1fr_450px]">
         <div className="min-w-0 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-transparent">
             <div className="flex gap-6 overflow-x-auto custom-scroll pb-0">
