@@ -309,9 +309,9 @@ export default function FutureStateCurriculum() {
           </div>
 
           <div className="mt-6 overflow-x-auto">
-            <table className="w-full min-w-[750px] text-left text-base">
+            <table className="w-full min-w-[750px] text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-100 text-base font-black text-[#405082]">
+                <tr className="border-b border-slate-100 text-sm font-black text-[#405082]">
                   <th className="pb-3">Course (Your Curriculum)</th>
                   <th className="pb-3">Market Demand</th>
                   <th className="pb-3">Alignment</th>
@@ -331,8 +331,8 @@ export default function FutureStateCurriculum() {
                       }`}
                     >
                       <td className="py-4 pr-3">
-                        <div className="font-black text-ink text-base sm:text-lg leading-snug">{course.title}</div>
-                        <div className="mt-1 text-sm text-muted font-semibold">
+                        <div className="font-black text-ink text-sm sm:text-base leading-snug">{course.title}</div>
+                        <div className="mt-1 text-xs text-muted font-semibold">
                           {course.code} • {course.year}
                         </div>
                       </td>
@@ -343,14 +343,14 @@ export default function FutureStateCurriculum() {
                               ? 'red'
                               : 'orange'
                           }
-                          className="font-bold text-sm px-3 py-1.5"
+                          className="font-bold text-xs"
                         >
                           {course.marketDemand}
                         </Badge>
                       </td>
                       <td className="py-4">
                         <div className="flex flex-col gap-1.5 justify-center">
-                          <span className="text-base font-black text-ink leading-none">{course.alignment}%</span>
+                          <span className="text-sm font-black text-ink leading-none">{course.alignment}%</span>
                           <div className="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
                             <div
                               className={`h-full ${
@@ -366,11 +366,11 @@ export default function FutureStateCurriculum() {
                         </div>
                       </td>
                       <td className="py-4">
-                        <div className="text-base font-semibold text-[#24366f] leading-relaxed">
+                        <div className="text-sm font-semibold text-[#24366f] leading-relaxed">
                           {course.gaps.join(', ')}
                         </div>
                         {course.extraGapsCount > 0 && (
-                          <div className="text-sm font-bold text-primary mt-1">
+                          <div className="text-xs font-bold text-primary mt-0.5">
                             +{course.extraGapsCount} more
                           </div>
                         )}
@@ -379,10 +379,10 @@ export default function FutureStateCurriculum() {
                         <button
                           type="button"
                           onClick={() => setSelectedCourseId(course.id)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-base font-black text-[#24366f] hover:bg-slate-50 shadow-sm"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-black text-[#24366f] hover:bg-slate-50 shadow-sm"
                         >
                           Review Update
-                          <ChevronDown size={14} />
+                          <ChevronDown size={13} />
                         </button>
                       </td>
                     </tr>
