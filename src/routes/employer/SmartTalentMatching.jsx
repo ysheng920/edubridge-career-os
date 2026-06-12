@@ -21,7 +21,6 @@ import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
 import { useEmployerPortal } from '../../context/EmployerPortalContext.jsx';
 
-const tabs = ['Overview', 'Skills & Evidence', 'Projects', 'Experience', 'Notes'];
 const perPage = 3;
 
 function toneClass(tone) {
@@ -216,7 +215,7 @@ function CandidateCard({ candidate, selected, onSelect, onOpen, onShortlist, app
     </div>
   );
 }
-function CandidatePanel({ selected, tab, setTab, onShortlist, onInvite, onOpen }) {
+function CandidatePanel({ selected, onShortlist, onInvite, onOpen }) {
   return (
     <Card padded={false} className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-hidden rounded-2xl">
       <div className="flex items-center justify-end px-6 pt-5">
@@ -253,22 +252,7 @@ function CandidatePanel({ selected, tab, setTab, onShortlist, onInvite, onOpen }
         </div>
       </div>
 
-      <div className="border-t border-slate-200 px-4">
-        <div className="flex overflow-x-auto custom-scroll">
-          {tabs.map((item) => (
-            <button
-              key={item}
-              type="button"
-              onClick={() => setTab(item)}
-              className={`shrink-0 border-b-2 px-4 py-4 text-sm font-bold ${tab === item ? 'border-primary text-primary' : 'border-transparent text-muted hover:text-primary'}`}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="max-h-[calc(100vh-30rem)] space-y-6 overflow-y-auto px-6 py-6 custom-scroll">
+      <div className="max-h-[calc(100vh-26rem)] space-y-6 overflow-y-auto border-t border-slate-200 px-6 py-6 custom-scroll">
         <section>
           <h3 className="flex items-center gap-2 text-lg font-black text-ink"><Sparkles size={16} className="text-primary" />AI Match Explanation</h3>
           <p className="mt-3 text-sm font-medium leading-7 text-[#405082]">{selected.explanation}</p>
@@ -320,7 +304,6 @@ export default function SmartTalentMatching() {
   const { setHeaderConfig, setHeaderMessage } = useOutletContext();
   const { applications, inviteCandidateToApply, shortlistCandidateForJob, smartMatchingJob, smartMatchingSummary, talent } = useEmployerPortal();
   const [selectedId, setSelectedId] = useState('cand-101');
-  const [tab, setTab] = useState('Overview');
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState('Best Match');
   const [view, setView] = useState('List');
@@ -438,8 +421,6 @@ export default function SmartTalentMatching() {
         {selected ? (
           <CandidatePanel
             selected={selected}
-            tab={tab}
-            setTab={setTab}
             onOpen={() => openCandidate(selected.id)}
             onShortlist={() => handleShortlist(selected.id)}
             onInvite={() => handleInvite(selected.id)}

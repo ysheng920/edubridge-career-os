@@ -297,6 +297,7 @@ function Stars({ score }) {
 
 function CandidateRow({ candidate, selected, onSelect }) {
   const meta = metaFor(candidate);
+  const gradientButtonClass = 'flex h-8 w-full cursor-pointer items-center justify-center whitespace-nowrap rounded-lg border border-primary bg-gradient-to-r from-primary to-[#7c3aed] px-3 py-1 text-[10px] font-black text-white shadow-[0_8px_18px_rgba(95,51,225,0.22)] transition hover:from-[#4b22c8] hover:to-primary';
   
   const handleActionClick = (e) => {
     e.stopPropagation();
@@ -393,22 +394,22 @@ function CandidateRow({ candidate, selected, onSelect }) {
       {/* Column 6: Action Buttons */}
       <div className="flex flex-col gap-1.5 pl-2 w-full shrink-0" onClick={handleActionClick}>
         {meta.actionType === 'start_engagement' && (
-          <button className="flex items-center justify-center rounded-lg border border-primary/35 bg-white px-2 py-1 text-[9px] font-black text-primary hover:bg-violetSoft transition h-7 w-full cursor-pointer whitespace-nowrap">
+          <button className={gradientButtonClass}>
             Start Engagement
           </button>
         )}
         {meta.actionType === 'send_message' && (
-          <button className="flex items-center justify-center rounded-lg border border-primary/35 bg-white px-2 py-1 text-[9px] font-black text-primary hover:bg-violetSoft transition h-7 w-full cursor-pointer whitespace-nowrap">
+          <button className={gradientButtonClass}>
             Send Message
           </button>
         )}
         {meta.actionType === 'follow_up' && (
-          <button className="flex items-center justify-center rounded-lg border border-primary/35 bg-white px-2 py-1 text-[9px] font-black text-primary hover:bg-violetSoft transition h-7 w-full cursor-pointer whitespace-nowrap">
+          <button className={gradientButtonClass}>
             Follow Up
           </button>
         )}
         {meta.actionType !== 'follow_up' && (
-          <button className="flex items-center justify-center rounded-lg border border-primary/35 bg-white px-2 py-1 text-[9px] font-black text-primary hover:bg-violetSoft transition h-7 w-full cursor-pointer whitespace-nowrap">
+          <button className={gradientButtonClass}>
             Move to Pipeline
           </button>
         )}
@@ -427,6 +428,7 @@ function CandidateRow({ candidate, selected, onSelect }) {
 function DetailPanel({ candidate, onClose }) {
   const meta = metaFor(candidate);
   const [activeTab, setActiveTab] = useState('Engagement');
+  const panelGradientButtonClass = 'inline-flex min-h-10 w-full items-center justify-center rounded-lg border border-primary bg-gradient-to-r from-primary to-[#7c3aed] px-3 py-2 text-center text-xs font-black leading-tight text-white shadow-[0_8px_18px_rgba(95,51,225,0.22)] transition hover:from-[#4b22c8] hover:to-primary';
 
   const tabs = ['Engagement', 'Career Interest', 'Timeline', 'Notes & Files'];
 
@@ -537,10 +539,16 @@ function DetailPanel({ candidate, onClose }) {
                   <h4 className="text-sm font-black text-ink mt-1">{meta.nextStepDetails.title}</h4>
                   <p className="text-xs font-medium text-muted mt-1 leading-relaxed">{meta.nextStepDetails.description}</p>
                 </div>
-                <Button className="w-full justify-center py-2 text-xs rounded-lg">{meta.nextStepDetails.buttonText}</Button>
-                <div className="grid grid-cols-2 gap-3 pt-1">
-                  <Button variant="outline" className="py-2 text-xs rounded-lg h-9 border-primary/35 text-primary hover:bg-violetSoft justify-center"><Mail size={13} /> Send Message</Button>
-                  <Button variant="outline" className="py-2 text-xs rounded-lg h-9 border-primary/35 text-primary hover:bg-violetSoft justify-center"><Plus size={13} /> Add Note</Button>
+                <button className={panelGradientButtonClass}>{meta.nextStepDetails.buttonText}</button>
+                <div className="grid gap-2 pt-1 sm:grid-cols-2">
+                  <button className={`${panelGradientButtonClass} min-h-9 px-2 py-1.5 text-[11px]`}>
+                    <Mail size={13} />
+                    Send Message
+                  </button>
+                  <button className={`${panelGradientButtonClass} min-h-9 px-2 py-1.5 text-[11px]`}>
+                    <Plus size={13} />
+                    Add Note
+                  </button>
                 </div>
               </div>
             </div>
@@ -629,7 +637,7 @@ function DetailPanel({ candidate, onClose }) {
               placeholder="Type a new internal note here..."
               className="w-full h-20 p-3 border border-slate-200 rounded-xl text-xs outline-none focus:border-primary/50 transition bg-slate-50/30 resize-none"
             />
-            <Button className="py-2 text-xs rounded-lg w-full justify-center">Add Note</Button>
+            <button className={panelGradientButtonClass}>Add Note</button>
           </div>
         )}
       </div>

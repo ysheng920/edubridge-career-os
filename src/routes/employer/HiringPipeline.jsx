@@ -10,7 +10,6 @@ import {
   FileText,
   Filter,
   Grid3X3,
-  List,
   MapPin,
   MessageSquare,
   MoreHorizontal,
@@ -439,7 +438,7 @@ export default function HiringPipeline() {
 
       <div className="grid gap-6 2xl:grid-cols-[minmax(0,1fr)_430px]">
         <div className="min-w-0 space-y-5">
-          <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_120px_130px_110px_150px_190px]">
+          <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_120px_130px_110px_150px]">
             <label className="flex h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 text-sm text-muted shadow-sm">
               <Search size={18} />
               <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search candidates by name, skills, university..." className="w-full border-0 bg-transparent outline-none" />
@@ -451,10 +450,6 @@ export default function HiringPipeline() {
               <Filter size={16} />
               More Filters
             </button>
-            <div className="inline-flex h-12 rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
-              <button className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-violetSoft px-4 text-sm font-black text-primary"><Grid3X3 size={16} /> Board View</button>
-              <button className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-4 text-sm font-black text-[#405082] hover:bg-slate-50"><List size={16} /> Table View</button>
-            </div>
           </div>
 
           <StageProgress

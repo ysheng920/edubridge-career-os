@@ -1,93 +1,598 @@
+import { useEffect, useMemo, useState } from 'react';
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
-  BadgeCheck,
   Bookmark,
+  Brain,
   BriefcaseBusiness,
-  CalendarDays,
-  CheckCircle2,
-  CircleDot,
-  Link2,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  Cloud,
+  Code2,
+  Cpu,
+  Database,
   Download,
+  Eye,
+  Globe,
+  GraduationCap,
+  Link2,
   Mail,
   MapPin,
-  MoreHorizontal,
+  Radar as RadarIcon,
+  Send,
+  Sparkles,
+  Star,
+  Target,
+  Terminal,
+  Trophy,
+  UserPlus,
+  UserRound,
+  UsersRound,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useOutletContext, useParams } from 'react-router-dom';
+import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, ResponsiveContainer } from 'recharts';
 import Avatar from '../../components/Avatar.jsx';
 import Badge from '../../components/Badge.jsx';
 import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
-import StatusBadge from '../../components/employer/StatusBadge.jsx';
 import ProgressBar from '../../components/ProgressBar.jsx';
 import { useEmployerPortal } from '../../context/EmployerPortalContext.jsx';
+import { skills } from '../../data/mockStudent.js';
 
-const tabs = ['Overview', 'Evidence', 'Projects', 'Experience', 'Education', 'Skills', 'Achievements', 'Activity'];
+const evidenceThumbs = [
+  'bg-[linear-gradient(135deg,#111827,#1e1b4b_50%,#2563eb)]',
+  'bg-[linear-gradient(135deg,#0f172a,#312e81_55%,#0891b2)]',
+  'bg-[linear-gradient(135deg,#450a0a,#1e1b4b_48%,#111827)]',
+];
 
-function toneClass(tone) {
-  return tone === 'orange' ? 'text-orange-500' : tone === 'blue' ? 'text-blue-600' : 'text-emerald-600';
+const universalSkills = [
+  {
+    key: 'domain',
+    name: 'Domain Knowledge',
+    score: 74,
+    badge: 'Moderate',
+    summary: 'The candidate connects academic foundations with applied AI, dashboard, and business analytics contexts across multiple evidence sources.',
+    evidence: [
+      { title: 'Smart Agriculture Dashboard (FYP)', impact: 'High', description: 'Applied domain understanding to IoT monitoring, user workflows, and data interpretation.', tags: ['IoT', 'Analytics', 'Domain'] },
+      { title: 'MNC AI Analytics Intern', impact: 'Medium', description: 'Translated operational data into dashboard insights and reporting views.', tags: ['Business Analytics', 'Reporting'] },
+    ],
+    missing: ['More industry-specific case studies', 'Clearer stakeholder requirement notes'],
+  },
+  {
+    key: 'analytical',
+    name: 'Analytical Thinking',
+    score: 78,
+    badge: 'Strong',
+    summary: 'Projects show structured problem solving, data interpretation, and the ability to break complex systems into workable parts.',
+    evidence: [
+      { title: 'Algorithms Analysis', impact: 'High', description: 'Completed algorithm analysis with complexity reasoning and implementation comparisons.', tags: ['Algorithms', 'C++'] },
+      { title: 'Power BI Internship Dashboard', impact: 'Medium', description: 'Built reporting views to compare trends, identify patterns, and summarize operational metrics.', tags: ['Power BI', 'Data Analysis'] },
+    ],
+    missing: ['More experiment comparison tables', 'Quantified project outcomes'],
+  },
+  {
+    key: 'digital',
+    name: 'Digital & Tool Skills',
+    score: 82,
+    badge: 'Strong',
+    summary: 'Strong tool fluency across GitHub, Firebase, SQL, Power BI, FastAPI, and modern frontend development.',
+    evidence: [
+      { title: 'RAG Assistant (GitHub Project)', impact: 'High', description: 'Integrated LLM tooling, vector retrieval, APIs, and a responsive interface.', tags: ['FastAPI', 'RAG', 'GitHub'] },
+      { title: 'Smart Agriculture Dashboard (FYP)', impact: 'High', description: 'Used Firebase, React, charts, and real-time data flows to build a practical dashboard.', tags: ['React', 'Firebase'] },
+    ],
+    missing: ['More deployment evidence', 'Automated testing tools'],
+  },
+  {
+    key: 'workEvidence',
+    name: 'Project / Work Evidence',
+    score: 80,
+    badge: 'Strong',
+    summary: 'Readiness is supported by visible projects, uploaded work, internship evidence, and public GitHub activity.',
+    evidence: [
+      { title: 'RAG Assistant (GitHub Project)', impact: 'High', description: 'Public project evidence shows implementation detail, code artifacts, and AI application direction.', tags: ['Project Evidence', 'GitHub'] },
+      { title: 'Jabil Internship Dashboard', impact: 'Medium', description: 'Internship work shows workplace exposure and dashboard delivery in an organization.', tags: ['Internship', 'Dashboard'] },
+    ],
+    missing: ['More project README detail', 'Demo links or screenshots'],
+  },
+  {
+    key: 'collaboration',
+    name: 'Communication & Collaboration',
+    score: 70,
+    badge: 'Moderate',
+    summary: 'Hackathon and internship signals show collaboration and presentation ability, with room for stronger leadership documentation.',
+    evidence: [
+      { title: 'Hackathon - Best Practices Award', impact: 'High', description: 'Collaborated in a team setting and presented AI innovation outcomes to judges.', tags: ['Teamwork', 'Presentation'] },
+      { title: 'Internship Collaboration Notes', impact: 'Medium', description: 'Worked with stakeholders on dashboard requirements and reporting needs.', tags: ['Stakeholders', 'Communication'] },
+    ],
+    missing: ['Peer feedback', 'Leadership examples'],
+  },
+  {
+    key: 'career',
+    name: 'Career Readiness',
+    score: 76,
+    badge: 'Strong',
+    summary: 'The profile shows a clear AI application direction and a strong match with internship-level technical roles.',
+    evidence: [
+      { title: 'Career Direction: AI Application Developer', impact: 'High', description: 'Projects and trajectory align with applied AI, full-stack development, and analytics roles.', tags: ['Career Fit', 'AI Application'] },
+      { title: 'Opportunity Match Evidence', impact: 'Medium', description: 'Current evidence supports strong matches for AI engineering internship opportunities.', tags: ['Match Score', 'Internship'] },
+    ],
+    missing: ['More interview preparation evidence', 'Updated portfolio case studies'],
+  },
+];
+
+const requirements = [
+  ['LLM / RAG Experience', 'Work with LLMs, retrieval, and RAG systems', 'High', 'RAG Assistant (GitHub Project)', 'Built retrieval pipeline with LangChain, Vector DB, and FastAPI', 'Strong', 'High', 5],
+  ['API Integration', 'Build and integrate RESTful APIs', 'High', 'FastAPI backend + retrieval pipeline', 'Multiple endpoints, authentication, and integration', 'Strong', 'High', 5],
+  ['Python Programming', 'Strong Python development skills', 'High', 'Coursework + 4 projects on GitHub', 'Consistent Python usage across projects', 'Strong', 'High', 5],
+  ['Cloud / Deployment', 'Deploy and manage applications', 'Medium', 'Firebase + basic cloud project', 'Real-time database and hosting experience', 'Medium', 'Medium', 2],
+  ['Testing / CI-CD', 'Testing, automation, CI/CD practices', 'Medium', 'Limited evidence found', 'No clear CI/CD pipeline or automated testing', 'Needs Review', 'Low', 1],
+];
+
+function scoreTone(score) {
+  return score >= 80 ? 'text-emerald-600' : score >= 65 ? 'text-blue-600' : 'text-orange-500';
 }
 
-function EvidenceIcon({ icon }) {
-  if (icon === 'linkedin') return <BadgeCheck size={18} className="text-[#0a66c2]" />;
-  if (icon === 'briefcase') return <BriefcaseBusiness size={18} className="text-[#c0791b]" />;
-  if (icon === 'file') return <CalendarDays size={18} className="text-rose-500" />;
-  return <Link2 size={18} className="text-ink" />;
+function shortRadarName(key, fallback) {
+  const names = {
+    programming: 'Programming',
+    fullstack: 'Full-stack',
+    aidata: 'AI / Data',
+    cloud: 'Cloud',
+    software: 'Software Eng.',
+    communication: 'Soft Skills',
+    domain: 'Domain',
+    analytical: 'Analytical',
+    digital: 'Digital Tools',
+    workEvidence: 'Evidence',
+    collaboration: 'Collaboration',
+    career: 'Career Ready',
+  };
+  return names[key] || fallback;
 }
 
-function RadialMatch({ score }) {
+function skillIcon(key) {
+  const icons = {
+    programming: Code2,
+    fullstack: Terminal,
+    aidata: Brain,
+    cloud: Cloud,
+    software: Cpu,
+    communication: UserRound,
+    domain: GraduationCap,
+    analytical: Brain,
+    digital: Database,
+    workEvidence: BriefcaseBusiness,
+    collaboration: UsersRound,
+    career: Target,
+  };
+  return icons[key] || Code2;
+}
+
+function ProfileHero({ candidate, job }) {
   return (
-    <div className="relative grid h-36 w-36 place-items-center rounded-full bg-[conic-gradient(#14b86b_0deg, #14b86b_calc(var(--score)*1deg), #e6f6ee_calc(var(--score)*1deg), #e6f6ee_360deg)]" style={{ '--score': score * 3.6 }}>
-      <div className="grid h-24 w-24 place-items-center rounded-full bg-white text-center">
-        <div className="text-[2rem] font-black leading-none text-ink">{score}%</div>
-        <div className="mt-1 text-xs font-medium text-muted">Overall Match</div>
+    <Card className="rounded-2xl p-0">
+      <div className="grid gap-0 lg:grid-cols-[minmax(0,1.25fr)_minmax(360px,0.9fr)_minmax(340px,0.8fr)]">
+        <div className="flex gap-6 border-b border-slate-100 p-6 lg:border-b-0 lg:border-r">
+          <Avatar src={candidate.avatar} name={candidate.name} className="h-28 w-28 ring-4 ring-white" />
+          <div className="min-w-0">
+            <h1 className="text-4xl font-black tracking-[-0.03em] text-ink">{candidate.name}</h1>
+            <p className="mt-2 text-sm font-black text-[#24366f]">{candidate.year} - Computer Science</p>
+            <p className="mt-1 text-sm font-bold text-[#24366f]">{candidate.university}</p>
+            <div className="mt-4 flex flex-wrap gap-4 text-sm font-medium text-[#405082]">
+              <span className="inline-flex items-center gap-1"><MapPin size={15} />{candidate.location}</span>
+              <span>{candidate.preference}</span>
+              <span>Available June 2026</span>
+            </div>
+            <div className="mt-6 flex items-center gap-5 text-[#0b1747]">
+              <span className="text-xl font-black">GH</span>
+              <span className="text-xl font-black text-[#0a66c2]">in</span>
+              <Link2 size={22} />
+            </div>
+          </div>
+        </div>
+
+        <div className="border-b border-slate-100 p-6 lg:border-b-0 lg:border-r">
+          <div className="text-sm font-bold text-muted">Matching Against</div>
+          <div className="mt-2 text-lg font-black text-primary">{job?.title || 'AI Application Developer (Intern)'}</div>
+          <div className="mt-5 text-sm font-bold text-muted">Matching Strategy</div>
+          <div className="mt-2 text-sm font-black text-[#24366f]">
+            Current Skill Fit <span className="text-primary">60%</span>
+            <span className="px-2 text-muted">-</span>
+            Trajectory Fit <span className="text-primary">40%</span>
+          </div>
+          <div className="mt-6 rounded-xl bg-violetSoft p-4">
+            <div className="flex items-center gap-2 text-sm font-black text-primary">
+              <Sparkles size={16} />
+              Recommended Action
+            </div>
+            <p className="mt-2 text-sm font-medium text-[#24366f]">High-potential candidate. Strong technical trajectory.</p>
+          </div>
+        </div>
+
+        <div className="p-6">
+          <div className="text-sm font-bold text-muted">Role Match Score</div>
+          <div className={`mt-2 text-5xl font-black leading-none ${scoreTone(candidate.matchScore)}`}>{candidate.matchScore}%</div>
+          <div className="mt-2 inline-flex rounded-md bg-emerald-50 px-3 py-1 text-sm font-black text-emerald-700">{candidate.matchLabel}</div>
+          <div className="mt-4 flex text-emerald-500">{Array.from({ length: 5 }).map((_, index) => <Star key={index} size={18} fill="currentColor" />)}</div>
+          <div className="mt-5 space-y-3 text-sm">
+            {[
+              ['Current Skill Fit', 60, '60%'],
+              ['Trajectory Fit', 40, '40%'],
+              ['Confidence', 86, 'High'],
+            ].map(([label, value, text]) => (
+              <div key={label} className="grid grid-cols-[130px_1fr_48px] items-center gap-3">
+                <span className="font-medium text-[#24366f]">- {label}</span>
+                <ProgressBar value={value} />
+                <span className="text-right font-black text-[#24366f]">{text}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
+    </Card>
+  );
+}
+
+function RequirementTable() {
+  return (
+    <Card className="rounded-2xl p-0">
+      <div className="px-5 py-4">
+        <h2 className="text-lg font-black text-ink">Requirement vs Evidence <span className="ml-2 text-sm font-medium text-[#405082]">How this candidate meets the key requirements for AI Application Developer (Intern).</span></h2>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[980px] text-left">
+          <thead className="bg-violetSoft/45 text-xs font-black text-[#405082]">
+            <tr>
+              {['Role Requirement', 'Importance', 'Candidate Evidence', 'Strength', 'Confidence'].map((heading) => (
+                <th key={heading} className="px-5 py-3">{heading}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {requirements.map(([role, desc, importance, evidence, detail, strength, confidence, dots]) => (
+              <tr key={role} className="border-b border-slate-100 last:border-b-0">
+                <td className="px-5 py-3">
+                  <div className="font-black text-ink">{role}</div>
+                  <div className="text-xs font-medium text-[#405082]">{desc}</div>
+                </td>
+                <td className="px-5 py-3"><Badge tone={importance === 'High' ? 'red' : 'orange'}>{importance}</Badge></td>
+                <td className="px-5 py-3">
+                  <div className="font-black text-[#24366f]">{evidence}</div>
+                  <div className="text-xs font-medium text-[#405082]">{detail}</div>
+                </td>
+                <td className="px-5 py-3"><Badge tone={strength === 'Strong' ? 'green' : strength === 'Medium' ? 'orange' : 'red'}>{strength}</Badge></td>
+                <td className="px-5 py-3">
+                  <div className="flex items-center gap-3">
+                    <span className="w-14 text-sm font-bold text-[#405082]">{confidence}</span>
+                    <span className="flex gap-1">
+                      {Array.from({ length: 5 }).map((_, index) => (
+                        <span key={index} className={`h-1.5 w-3 rounded-full ${index < dots ? (confidence === 'Low' ? 'bg-rose-500' : confidence === 'Medium' ? 'bg-orange-500' : 'bg-emerald-600') : 'bg-slate-200'}`} />
+                      ))}
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <button className="mx-auto flex items-center gap-2 py-4 text-sm font-black text-primary">
+        View full requirement breakdown
+        <ArrowRight size={15} />
+      </button>
+    </Card>
+  );
+}
+
+function ProfileTabs({ profileView, onChange }) {
+  const tabs = [
+    ['programme', GraduationCap, 'Programme-Specific Ability'],
+    ['universal', Globe, 'Universal Readiness'],
+  ];
+
+  return (
+    <div className="grid gap-3 sm:grid-cols-2">
+      {tabs.map(([key, Icon, label]) => (
+        <button
+          key={key}
+          type="button"
+          onClick={() => onChange(key)}
+          className={`flex h-12 items-center justify-center gap-2 rounded-lg border text-sm font-black transition ${profileView === key ? 'border-primary/25 bg-violetSoft text-primary shadow-sm' : 'border-slate-200 bg-white text-ink hover:border-primary/30 hover:text-primary'}`}
+        >
+          <Icon size={16} />
+          {label}
+        </button>
+      ))}
     </div>
   );
 }
 
-function ReadinessPolygon({ items }) {
-  const points = items
-    .map(([, value], index) => {
-      const angle = (-90 + index * (360 / items.length)) * (Math.PI / 180);
-      const radius = (value / 100) * 90;
-      const x = 120 + Math.cos(angle) * radius;
-      const y = 120 + Math.sin(angle) * radius;
-      return `${x},${y}`;
-    })
-    .join(' ');
+function AbilityRadar({ activeSkills, selectedKey, setSelectedKey, profileView, setProfileView }) {
+  const radarData = activeSkills.map((skill) => ({
+    subject: shortRadarName(skill.key, skill.name),
+    value: skill.score,
+  }));
+
+  function handleProfileViewChange(nextView) {
+    setProfileView(nextView);
+    setSelectedKey(nextView === 'programme' ? 'fullstack' : universalSkills[0].key);
+  }
 
   return (
-    <svg viewBox="0 0 240 240" className="h-60 w-60">
-      {[90, 70, 50, 30].map((radius) => (
-        <polygon
-          key={radius}
-          points={items.map(([,], index) => {
-            const angle = (-90 + index * (360 / items.length)) * (Math.PI / 180);
-            const x = 120 + Math.cos(angle) * radius;
-            const y = 120 + Math.sin(angle) * radius;
-            return `${x},${y}`;
-          }).join(' ')}
-          fill="none"
-          stroke="#e6e8f6"
-        />
-      ))}
-      {items.map(([,], index) => {
-        const angle = (-90 + index * (360 / items.length)) * (Math.PI / 180);
-        const x = 120 + Math.cos(angle) * 90;
-        const y = 120 + Math.sin(angle) * 90;
-        return <line key={index} x1="120" y1="120" x2={x} y2={y} stroke="#e6e8f6" />;
-      })}
-      <polygon points={points} fill="rgba(91,53,245,0.18)" stroke="#5b35f5" strokeWidth="2" />
-      {items.map(([, value], index) => {
-        const angle = (-90 + index * (360 / items.length)) * (Math.PI / 180);
-        const radius = (value / 100) * 90;
-        const x = 120 + Math.cos(angle) * radius;
-        const y = 120 + Math.sin(angle) * radius;
-        return <circle key={index} cx={x} cy={y} r="4" fill="#5b35f5" />;
-      })}
-    </svg>
+    <Card className="rounded-2xl">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h2 className="flex items-center gap-2 text-xl font-black text-ink"><RadarIcon size={18} className="text-primary" />Evidence-backed Readiness Profile</h2>
+          <p className="mt-2 text-sm font-medium text-[#405082]">Click any readiness area to view supporting evidence and missing signals.</p>
+        </div>
+        <button className="flex h-10 items-center gap-2 rounded-lg bg-violetSoft px-4 text-sm font-black text-primary">
+          Computer Science
+          <ChevronDown size={15} />
+        </button>
+      </div>
+      <div className="mt-5"><ProfileTabs profileView={profileView} onChange={handleProfileViewChange} /></div>
+
+      <div className="relative mt-6 h-[420px] overflow-hidden">
+        <ResponsiveContainer>
+          <RadarChart data={radarData} outerRadius={122} className="overflow-visible" style={{ outline: 'none', overflow: 'visible' }}>
+            <PolarGrid stroke="#e3e6f3" />
+            <PolarAngleAxis
+              dataKey="subject"
+              tick={({ payload, x, y, index, textAnchor }) => {
+                const skill = activeSkills[index];
+                if (!skill) return null;
+                const active = selectedKey === skill.key;
+                const Icon = skillIcon(skill.key);
+                const labelLines = {
+                  programming: ['Programming', 'Fundamentals'],
+                  fullstack: ['Full-stack', 'Development'],
+                  aidata: ['AI / Data'],
+                  cloud: ['Cloud & Deployment'],
+                  software: ['Software', 'Engineering'],
+                  communication: ['Communication &', 'Leadership'],
+                  domain: ['Domain', 'Knowledge'],
+                  analytical: ['Analytical', 'Thinking'],
+                  digital: ['Digital &', 'Tool Skills'],
+                  workEvidence: ['Project / Work', 'Evidence'],
+                  collaboration: ['Communication &', 'Collaboration'],
+                  career: ['Career', 'Readiness'],
+                }[skill.key] || [skill.name];
+
+                let labelPositionClass = '';
+                let tailClass = '';
+                if (index === 0) {
+                  labelPositionClass = 'absolute bottom-full mb-3 left-1/2 -translate-x-1/2';
+                  tailClass = 'absolute top-full left-1/2 -translate-x-1/2 -mt-1 h-2 w-2 rotate-45 border-b border-r border-primary/40 bg-violetSoft';
+                } else if (index === 1 || index === 2) {
+                  labelPositionClass = 'absolute left-1/2 ml-9 top-1/2 -translate-y-1/2';
+                  tailClass = 'absolute right-full top-1/2 -translate-y-1/2 -mr-1 h-2 w-2 rotate-45 border-b border-l border-primary/40 bg-violetSoft';
+                } else if (index === 3) {
+                  labelPositionClass = 'absolute top-full mt-3 left-1/2 -translate-x-1/2';
+                  tailClass = 'absolute bottom-full left-1/2 -translate-x-1/2 -mb-1 h-2 w-2 rotate-45 border-l border-t border-primary/40 bg-violetSoft';
+                } else {
+                  labelPositionClass = 'absolute right-full mr-3 top-1/2 -translate-y-1/2';
+                  tailClass = 'absolute left-full top-1/2 -translate-y-1/2 -ml-1 h-2 w-2 rotate-45 border-r border-t border-primary/40 bg-violetSoft';
+                }
+
+                return (
+                  <foreignObject x={x - 145} y={y - 105} width={290} height={210} className="overflow-visible">
+                    <div className="relative h-full w-full overflow-visible pointer-events-none">
+                      <div className="absolute left-[145px] top-[105px] flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center pointer-events-auto">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedKey(skill.key)}
+                          className={`flex h-7 w-7 items-center justify-center rounded-full border bg-white shadow-sm transition ${active ? 'scale-110 border-primary bg-violetSoft text-primary' : 'border-slate-200 text-slate-400 hover:border-primary hover:text-primary'}`}
+                        >
+                          <Icon size={13} />
+                        </button>
+                        <div className={`${labelPositionClass} pointer-events-auto`}>
+                          {active ? (
+                            <div className="relative">
+                              <button type="button" onClick={() => setSelectedKey(skill.key)} className="min-w-[132px] rounded-xl border border-primary/40 bg-violetSoft px-4 py-2 text-center text-primary shadow-sm">
+                                {labelLines.map((line) => <div key={line} className="whitespace-nowrap text-sm font-black leading-snug">{line}</div>)}
+                                <div className="mt-1 text-base font-black">{skill.score}%</div>
+                              </button>
+                              <div className={tailClass} />
+                            </div>
+                          ) : (
+                            <button type="button" onClick={() => setSelectedKey(skill.key)} className="text-center text-[#080a2f] transition hover:text-primary">
+                              {labelLines.map((line) => <div key={line} className="whitespace-nowrap text-xs font-bold leading-snug">{line}</div>)}
+                              <div className="mt-1 text-base font-black">{skill.score}%</div>
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </foreignObject>
+                );
+              }}
+            />
+            <PolarRadiusAxis angle={90} domain={[0, 100]} tick={{ fill: '#7b86a8', fontSize: 10 }} />
+            <Radar dataKey="value" stroke="#5f33e1" fill="#5f33e1" fillOpacity={0.22} strokeWidth={2} dot={{ r: 4, fill: '#5f33e1', stroke: '#fff', strokeWidth: 1.5 }} />
+          </RadarChart>
+        </ResponsiveContainer>
+      </div>
+
+      <div className="mt-3 flex flex-wrap justify-center gap-x-7 gap-y-3 rounded-xl border border-slate-200 bg-white p-3 text-xs font-semibold text-[#405082]">
+        <LegendDot color="#5f33e1" label="Strong (75-100%)" />
+        <LegendDot color="#2563eb" label="Moderate (50-74%)" ring />
+        <LegendDot color="#f97316" label="Developing (25-49%)" ring />
+        <LegendDot color="#e11d48" label="Needs Focus (0-24%)" ring />
+      </div>
+    </Card>
+  );
+}
+
+function LegendDot({ color, label, ring = false }) {
+  return (
+    <span className="flex items-center gap-2">
+      <span className={`h-3 w-3 rounded-full ${ring ? 'border-2 bg-white' : ''}`} style={{ backgroundColor: ring ? '#fff' : color, borderColor: color }} />
+      {label}
+    </span>
+  );
+}
+
+function EvidencePanel({ selected }) {
+  return (
+    <Card className="rounded-2xl">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h2 className="flex items-center gap-3 text-xl font-black text-ink">
+          <span className="h-4 w-4 rounded-full bg-violet-400" />
+          Skill Evidence: <span className="text-primary">{selected.name}</span>
+        </h2>
+        <div className="flex items-center gap-3 text-xl font-black text-primary">
+          <span>{selected.score}%</span>
+          <span className="text-sm">{selected.badge}</span>
+        </div>
+      </div>
+
+      <div className="mt-5 rounded-lg bg-violetSoft p-4 text-sm leading-6 text-[#14245a]">
+        <b>AI Summary:</b> {selected.summary}
+      </div>
+
+      <div className="mt-5 flex items-center justify-between gap-4">
+        <h3 className="text-base font-black text-ink">Evidence that supports this skill</h3>
+        <span className="flex items-center gap-2 text-sm font-black text-emerald-600">
+          <span className="h-2 w-2 rounded-full bg-emerald-600" />
+          Confidence: High
+        </span>
+      </div>
+
+      <div className="mt-4 space-y-4">
+        {selected.evidence.map((item, index) => (
+          <div key={item.title} className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div className={`hidden h-24 w-32 shrink-0 rounded-lg p-3 sm:block ${evidenceThumbs[index % evidenceThumbs.length]}`}>
+              <div className="mb-3 h-2 w-20 rounded bg-cyan-400" />
+              {Array.from({ length: 5 }).map((_, line) => <div key={line} className="mt-2 h-1.5 rounded bg-white/20" />)}
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-start justify-between gap-4">
+                <h4 className="text-lg font-black text-ink">{item.title}</h4>
+                <Badge tone={item.impact === 'High' ? 'green' : 'orange'} className="shrink-0">{item.impact}</Badge>
+              </div>
+              <p className="mt-2 text-sm leading-6 text-[#405082]">{item.description}</p>
+              <div className="mt-3 flex flex-wrap gap-2">{item.tags.map((tag) => <Badge key={tag} tone="gray" className="text-xs">{tag}</Badge>)}</div>
+            </div>
+            <ChevronRight className="text-primary" />
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4">
+        <h3 className="flex items-center justify-between text-base font-black text-ink">
+          What's missing?
+          <AlertTriangle className="text-amber-500" size={18} />
+        </h3>
+        <ul className="mt-2 space-y-1 text-sm font-medium text-[#405082]">
+          {selected.missing.map((item) => <li key={item}>- {item}</li>)}
+        </ul>
+      </div>
+    </Card>
+  );
+}
+
+function ActionsPanel({ onShortlist, onInvite, onExport }) {
+  return (
+    <Card className="rounded-2xl">
+      <h2 className="text-lg font-black text-ink">Actions</h2>
+      <div className="mt-4 space-y-3">
+        <Button className="w-full justify-center rounded-lg py-3" onClick={onShortlist}><Bookmark size={16} />Shortlist</Button>
+        <Button variant="outline" className="w-full justify-center rounded-lg py-3" onClick={onInvite}><Send size={16} />Invite to Apply</Button>
+        <Button variant="outline" className="w-full justify-center rounded-lg py-3"><UserPlus size={16} />Add to Talent Pool</Button>
+        <Button variant="outline" className="w-full justify-center rounded-lg py-3">Schedule Interview</Button>
+        <Button variant="outline" className="w-full justify-center rounded-lg py-3" onClick={onExport}>More Actions <ChevronDown size={16} /></Button>
+      </div>
+    </Card>
+  );
+}
+
+function QuickSummary({ candidate }) {
+  return (
+    <Card className="rounded-2xl">
+      <h2 className="text-lg font-black text-ink">Quick Summary</h2>
+      <div className="mt-4 text-sm font-black text-[#24366f]">Top Skills</div>
+      <div className="mt-2 flex flex-wrap gap-2">{candidate.tags.slice(0, 5).map((tag) => <Badge key={tag} tone="gray">{tag}</Badge>)}</div>
+
+      <div className="mt-5 text-sm font-black text-[#24366f]">Key Strengths</div>
+      <div className="mt-3 space-y-2 text-sm font-medium text-[#405082]">
+        {candidate.strengths.slice(0, 4).map((item) => (
+          <div key={item} className="flex gap-2"><Check size={16} className="mt-0.5 text-emerald-600" />{item}</div>
+        ))}
+      </div>
+
+      <div className="mt-5 text-sm font-black text-[#24366f]">Potential Gaps</div>
+      <div className="mt-3 space-y-2 text-sm font-medium text-[#405082]">
+        {['Cloud deployment depth', 'Testing / CI-CD experience', 'AI model evaluation & monitoring'].map((item) => (
+          <div key={item} className="flex gap-2"><AlertTriangle size={15} className="mt-0.5 text-orange-500" />{item}</div>
+        ))}
+      </div>
+    </Card>
+  );
+}
+
+function GrowthSnapshot() {
+  return (
+    <Card className="rounded-2xl">
+      <h2 className="flex items-center gap-2 text-lg font-black text-ink"><Sparkles size={18} className="text-primary" />Growth Trajectory Snapshot</h2>
+      <div className="mt-4 text-sm font-medium text-[#405082]">You are transitioning from:</div>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <Badge>Full-stack Developer</Badge>
+        <ArrowRight size={16} className="text-primary" />
+        <Badge>AI Application Developer</Badge>
+      </div>
+      <div className="mt-6 space-y-4">
+        {[
+          ['Trajectory Strength', 'Strong', 86],
+          ['Direction Clarity', 'High', 90],
+          ['AI Confidence', '86%', 86],
+        ].map(([label, text, value]) => (
+          <div key={label}>
+            <div className="flex items-center justify-between text-sm">
+              <span className="font-medium text-[#405082]">{label}</span>
+              <span className="font-black text-primary">{text}</span>
+            </div>
+            <ProgressBar value={value} tone="green" />
+          </div>
+        ))}
+      </div>
+      <div className="mt-5 rounded-xl bg-violetSoft/65 p-4">
+        <div className="text-sm font-black text-ink">Next Focus Areas</div>
+        <ul className="mt-2 space-y-1 text-sm font-medium text-[#405082]">
+          <li>- Cloud Deployment</li>
+          <li>- AI Evaluation & Monitoring</li>
+        </ul>
+      </div>
+    </Card>
+  );
+}
+
+function InterviewFocus() {
+  return (
+    <Card className="rounded-2xl">
+      <h2 className="text-lg font-black text-ink">AI Interview Focus <span className="ml-2 text-sm font-medium text-[#405082]">Areas to explore in interviews based on gaps and role requirements.</span></h2>
+      <div className="mt-5 grid gap-5 lg:grid-cols-[0.7fr_1fr]">
+        <div>
+          <div className="text-sm font-black text-[#24366f]">Potential Gaps to Validate</div>
+          <ul className="mt-3 space-y-2 text-sm font-medium text-[#405082]">
+            {['Cloud deployment depth', 'Testing / CI-CD experience', 'AI model evaluation & monitoring'].map((item) => (
+              <li key={item} className="flex gap-2"><AlertTriangle size={15} className="text-orange-500" />{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="border-l border-slate-200 pl-5">
+          <div className="text-sm font-black text-[#24366f]">Suggested Interview Questions</div>
+          <ol className="mt-3 space-y-2 text-sm font-medium text-[#405082]">
+            <li>1. Can you explain how your RAG pipeline retrieves and ranks context?</li>
+            <li>2. How would you deploy your AI application for real users?</li>
+            <li>3. How do you evaluate whether an LLM response is reliable?</li>
+            <li>4. What challenges did you face when integrating LLMs with external data sources?</li>
+          </ol>
+          <button className="mt-4 inline-flex items-center gap-2 text-sm font-black text-primary">View more questions <ArrowRight size={15} /></button>
+        </div>
+      </div>
+    </Card>
   );
 }
 
@@ -96,7 +601,9 @@ export default function SmartTalentCandidateDetail() {
   const { candidateId } = useParams();
   const { setHeaderConfig, setHeaderMessage } = useOutletContext();
   const { applications, inviteCandidateToApply, shortlistCandidateForJob, smartMatchingJob, talent } = useEmployerPortal();
-  const [activeTab, setActiveTab] = useState('Overview');
+  const [profileView, setProfileView] = useState('programme');
+  const [selectedKey, setSelectedKey] = useState('fullstack');
+
   const candidate = useMemo(() => talent.find((item) => item.id === candidateId), [candidateId, talent]);
   const application = useMemo(
     () => applications.find((item) => item.jobId === smartMatchingJob?.id && item.candidate.id === candidateId),
@@ -110,12 +617,15 @@ export default function SmartTalentCandidateDetail() {
 
   if (!candidate) {
     return (
-      <Card className="rounded-[28px] text-center">
+      <Card className="rounded-2xl text-center">
         <div className="text-xl font-black text-ink">Candidate not found</div>
         <Link to="/employer/smart-matching" className="mt-3 inline-flex text-sm font-bold text-primary">Back to Smart Matching</Link>
       </Card>
     );
   }
+
+  const activeSkills = profileView === 'programme' ? skills : universalSkills;
+  const selectedSkill = activeSkills.find((skill) => skill.key === selectedKey) || activeSkills[0];
 
   function handleShortlist() {
     shortlistCandidateForJob(candidate.id, smartMatchingJob.id);
@@ -127,392 +637,45 @@ export default function SmartTalentCandidateDetail() {
     setHeaderMessage('Candidate added to Applicants with Invited status.');
   }
 
-  function renderMainContent() {
-    if (activeTab === 'Evidence') {
-      return (
-        <Card className="rounded-[28px]">
-          <h2 className="text-2xl font-black tracking-[-0.02em] text-ink">Evidence</h2>
-          <div className="mt-5 grid gap-4 xl:grid-cols-2">
-            {candidate.evidence.map((item) => (
-              <div key={item.title} className="rounded-[22px] border border-slate-200 bg-white p-4">
-                <div className="flex items-start gap-3">
-                  <div className="grid h-9 w-9 place-items-center rounded-xl bg-slate-50"><EvidenceIcon icon={item.icon} /></div>
-                  <div>
-                    <div className="font-black text-ink">{item.title}</div>
-                    <div className="mt-2 text-sm leading-6 text-muted">{item.description}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Card>
-      );
-    }
-
-    if (activeTab === 'Projects') {
-      return (
-        <Card className="rounded-[28px]">
-          <h2 className="text-2xl font-black tracking-[-0.02em] text-ink">Projects</h2>
-          <div className="mt-5 grid gap-4 xl:grid-cols-2">
-            {candidate.projects.map((project) => (
-              <div key={project.title} className="rounded-[22px] border border-slate-200 bg-white p-4">
-                <div className="font-black text-ink">{project.title}</div>
-                <div className="mt-2 text-sm leading-6 text-muted">{project.description}</div>
-              </div>
-            ))}
-          </div>
-        </Card>
-      );
-    }
-
-    if (activeTab === 'Experience') {
-      return (
-        <Card className="rounded-[28px]">
-          <h2 className="text-2xl font-black tracking-[-0.02em] text-ink">Experience</h2>
-          <div className="mt-5 space-y-4">
-            {candidate.experienceTimeline.map((item) => (
-              <div key={`${item.company}-${item.role}`} className="rounded-[22px] border border-slate-200 bg-white p-4">
-                <div className="font-black text-ink">{item.role}</div>
-                <div className="mt-1 text-sm text-muted">{item.company} • {item.timeline}</div>
-                <div className="mt-2 text-sm text-muted">{item.summary}</div>
-              </div>
-            ))}
-          </div>
-        </Card>
-      );
-    }
-
-    if (activeTab === 'Education') {
-      return (
-        <Card className="rounded-[28px]">
-          <h2 className="text-2xl font-black tracking-[-0.02em] text-ink">Education</h2>
-          <div className="mt-5 space-y-4">
-            {candidate.education.map((item) => (
-              <div key={item.school} className="rounded-[22px] border border-slate-200 bg-white p-4">
-                <div className="font-black text-ink">{item.school}</div>
-                <div className="mt-1 text-sm text-muted">{item.degree}</div>
-                <div className="mt-1 text-sm text-muted">{item.timeline}</div>
-              </div>
-            ))}
-          </div>
-        </Card>
-      );
-    }
-
-    if (activeTab === 'Skills') {
-      return (
-        <Card className="rounded-[28px]">
-          <h2 className="text-2xl font-black tracking-[-0.02em] text-ink">Skills</h2>
-          <div className="mt-5 space-y-4">
-            {candidate.skillsOverview.map(([label, value]) => (
-              <div key={label}>
-                <div className="mb-2 flex items-center justify-between text-sm">
-                  <span className="font-medium text-ink">{label}</span>
-                  <span className="font-black text-ink">{value}%</span>
-                </div>
-                <ProgressBar value={value} tone="green" />
-              </div>
-            ))}
-          </div>
-        </Card>
-      );
-    }
-
-    if (activeTab === 'Achievements') {
-      return (
-        <Card className="rounded-[28px]">
-          <h2 className="text-2xl font-black tracking-[-0.02em] text-ink">Achievements</h2>
-          <div className="mt-5 grid gap-4">
-            {candidate.achievements.map((item) => (
-              <div key={item} className="rounded-[22px] border border-slate-200 bg-white p-4 text-sm font-medium text-ink">{item}</div>
-            ))}
-          </div>
-        </Card>
-      );
-    }
-
-    if (activeTab === 'Activity') {
-      return (
-        <Card className="rounded-[28px]">
-          <h2 className="text-2xl font-black tracking-[-0.02em] text-ink">Activity</h2>
-          <div className="mt-5 space-y-4">
-            {candidate.activity.map((item) => (
-              <div key={item} className="flex gap-3 rounded-[22px] border border-slate-200 bg-white p-4 text-sm text-muted">
-                <CircleDot size={16} className="mt-0.5 text-primary" />
-                <span>{item}</span>
-              </div>
-            ))}
-          </div>
-        </Card>
-      );
-    }
-
-    return (
-      <>
-        <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
-          <Card className="rounded-[28px]">
-            <h2 className="flex items-center gap-2 text-2xl font-black tracking-[-0.02em] text-ink"><span className="text-primary">✦</span>Candidate Summary</h2>
-            <p className="mt-5 text-sm leading-8 text-muted">{candidate.candidateSummary}</p>
-            <div className="mt-6 grid gap-4 rounded-[22px] border border-slate-200 bg-white p-4 sm:grid-cols-4">
-              <div>
-                <div className="text-xs font-bold text-muted">GPA</div>
-                <div className="mt-3 text-[1.5rem] font-black text-ink">{candidate.gpa}</div>
-              </div>
-              <div>
-                <div className="text-xs font-bold text-muted">Languages</div>
-                <div className="mt-3 text-sm font-bold leading-7 text-ink">{candidate.languages.join(', ')}</div>
-              </div>
-              <div>
-                <div className="text-xs font-bold text-muted">Work Preferences</div>
-                <div className="mt-3 text-sm font-bold leading-7 text-ink">{candidate.workPreferences.join(', ')}</div>
-              </div>
-              <div>
-                <div className="text-xs font-bold text-muted">Notice Period</div>
-                <div className="mt-3 text-[1.5rem] font-black text-ink">{candidate.noticePeriod}</div>
-              </div>
-            </div>
-          </Card>
-
-          <Card className="rounded-[28px]">
-            <h2 className="text-2xl font-black tracking-[-0.02em] text-ink">Readiness Breakdown</h2>
-            <div className="mt-4 flex items-center justify-center">
-              <ReadinessPolygon items={candidate.readiness} />
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {candidate.readiness.map(([label, value]) => (
-                <div key={label} className="text-sm">
-                  <div className="font-bold text-ink">{label}</div>
-                  <div className="mt-1 text-[1.5rem] font-black text-ink">{value}%</div>
-                </div>
-              ))}
-            </div>
-          </Card>
-        </div>
-
-        <Card className="rounded-[28px]">
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="text-2xl font-black tracking-[-0.02em] text-ink">Top Evidence Highlights</h2>
-            <button type="button" className="inline-flex items-center gap-2 text-sm font-bold text-primary">
-              View All Evidence
-              <ArrowRight size={15} />
-            </button>
-          </div>
-          <div className="mt-5 grid gap-4 xl:grid-cols-4">
-            {candidate.evidence.map((item) => (
-              <div key={item.title} className="rounded-[22px] border border-slate-200 bg-white p-4">
-                <div className="flex items-start gap-3">
-                  <div className="grid h-9 w-9 place-items-center rounded-xl bg-slate-50"><EvidenceIcon icon={item.icon} /></div>
-                  <div className="min-w-0">
-                    <div className="font-black text-ink">{item.title}</div>
-                    <div className="mt-2 text-sm leading-6 text-muted">{item.description}</div>
-                  </div>
-                </div>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {item.tags.map((tag) => <Badge key={tag} tone="gray">{tag}</Badge>)}
-                </div>
-                <div className="mt-4 inline-flex rounded-full px-3 py-1 text-xs font-bold text-emerald-700 bg-emerald-50">{item.impact}</div>
-                <div className="mt-4 flex items-center justify-between text-xs text-muted">
-                  <span>{item.stats[0]}</span>
-                  <span>{item.stats[1]}</span>
-                  <span>{item.date}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Card>
-
-        <Card className="rounded-[28px]">
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="text-2xl font-black tracking-[-0.02em] text-ink">Projects ({candidate.projects.length})</h2>
-            <button type="button" className="inline-flex items-center gap-2 text-sm font-bold text-primary">
-              View All Projects
-              <ArrowRight size={15} />
-            </button>
-          </div>
-          <div className="mt-5 grid gap-4 xl:grid-cols-4">
-            {candidate.projects.map((project) => (
-              <div key={project.title} className="rounded-[22px] border border-slate-200 bg-white p-4">
-                <div className="h-16 rounded-2xl bg-gradient-to-br from-slate-100 via-violetSoft to-white" />
-                <div className="mt-4 font-black text-ink">{project.title}</div>
-                <div className="mt-2 text-sm leading-6 text-muted">{project.description}</div>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => <Badge key={tag} tone="gray">{tag}</Badge>)}
-                </div>
-                <div className="mt-4 flex items-center justify-between text-xs text-muted">
-                  <span>{project.stats[0]}</span>
-                  <span>{project.stats[1]}</span>
-                  <span>{project.date}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Card>
-      </>
-    );
+  function handleExport() {
+    setHeaderMessage('Candidate profile export queued.');
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between gap-4">
-        <button type="button" onClick={() => navigate('/employer/smart-matching')} className="inline-flex items-center gap-2 text-sm font-bold text-ink">
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <button type="button" onClick={() => navigate('/employer/smart-matching')} className="inline-flex items-center gap-2 text-sm font-black text-[#405082]">
           <ArrowLeft size={16} />
-          Back to Results
+          Back to Smart Matching
         </button>
         <div className="flex flex-wrap gap-3">
-          <Button variant="outline" className="rounded-xl px-5 py-2.5" onClick={handleShortlist}>
-            <Bookmark size={16} />
-            Add to Shortlist
-          </Button>
-          <Button className="rounded-xl px-5 py-2.5" onClick={handleInvite}>Invite to Apply</Button>
-          <Button variant="outline" className="rounded-xl px-5 py-2.5" onClick={() => setHeaderMessage('Candidate profile export queued.')}>
-            <Download size={16} />
-            Export Profile
-          </Button>
-          <button type="button" className="grid h-11 w-11 place-items-center rounded-xl border border-slate-200 bg-white text-muted"><MoreHorizontal size={18} /></button>
+          <Button variant="outline" className="rounded-lg px-5 py-2.5"><Eye size={16} />View as Student</Button>
+          <Button className="rounded-lg px-5 py-2.5" onClick={handleExport}><Download size={16} />Export Profile</Button>
         </div>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="space-y-6">
-          <Card className="rounded-[28px] p-0">
-            <div className="grid gap-6 p-6 xl:grid-cols-[minmax(0,1.2fr)_140px_220px_170px]">
-              <div className="flex gap-5">
-                <Avatar src={candidate.avatar} name={candidate.name} size="xl" className="h-24 w-24 ring-2 ring-white" />
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 text-[2rem] font-black tracking-[-0.03em] text-ink">
-                    {candidate.name}
-                    <span className="text-primary">✦</span>
-                  </div>
-                  <div className="mt-2 text-sm text-muted">{candidate.year} • Computer Science</div>
-                  <div className="mt-1 text-sm text-muted">{candidate.university}</div>
-                  <div className="mt-4 flex flex-wrap gap-4 text-sm text-muted">
-                    <span className="flex items-center gap-1"><MapPin size={14} />{candidate.location}</span>
-                    <span>{candidate.preference}</span>
-                  </div>
-                  <div className="mt-5 flex items-center gap-3">
-                    <Link2 size={20} />
-                    <BadgeCheck size={20} className="text-[#0a66c2]" />
-                    <Mail size={20} className="text-slate-500" />
-                    <Button variant="outline" className="rounded-xl px-4 py-2 text-sm">View Contact Info</Button>
-                  </div>
-                </div>
-              </div>
-
-              <div className="rounded-[22px] border border-slate-200 px-4 py-4 text-center">
-                <div className="text-sm font-bold text-muted">Match Score</div>
-                <div className={`mt-3 text-[3rem] font-black leading-none ${toneClass(candidate.matchTone)}`}>{candidate.matchScore}%</div>
-                <div className="mt-3 inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">{candidate.matchLabel}</div>
-                <div className="mt-4 text-xs leading-5 text-muted">Excellent alignment with your job requirements</div>
-              </div>
-
-              <div className="border-l border-slate-200 pl-5">
-                <div className="text-sm font-bold text-muted">Top Skills</div>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {candidate.tags.slice(0, 5).map((tag) => <Badge key={tag} tone="gray">{tag}</Badge>)}
-                  {candidate.extraTags ? <Badge tone="gray">+{candidate.extraTags} more</Badge> : null}
-                </div>
-              </div>
-
-              <div className="border-l border-slate-200 pl-5 text-sm">
-                <div className="text-sm font-bold text-muted">Availability</div>
-                <div className="mt-4 font-bold text-emerald-600">{candidate.availability}</div>
-                <div className="mt-5 text-xs font-bold text-muted">Preferred Work Type</div>
-                <div className="mt-2 font-bold text-ink">{candidate.preferredWorkType}</div>
-                {application ? <div className="mt-5"><StatusBadge status={application.stage} /></div> : null}
-              </div>
-            </div>
-
-            <div className="border-t border-slate-200 px-4">
-              <div className="flex overflow-x-auto custom-scroll">
-                {tabs.map((tab) => (
-                  <button
-                    key={tab}
-                    type="button"
-                    onClick={() => setActiveTab(tab)}
-                    className={`shrink-0 border-b-2 px-5 py-4 text-sm font-bold ${activeTab === tab ? 'border-primary text-primary' : 'border-transparent text-muted hover:text-primary'}`}
-                  >
-                    {tab}
-                    {tab === 'Evidence' ? <span className="ml-2 rounded-full bg-violetSoft px-2 py-0.5 text-xs text-primary">{candidate.evidence.length}</span> : null}
-                    {tab === 'Projects' ? <span className="ml-2 rounded-full bg-violetSoft px-2 py-0.5 text-xs text-primary">{candidate.projects.length}</span> : null}
-                    {tab === 'Experience' ? <span className="ml-2 rounded-full bg-violetSoft px-2 py-0.5 text-xs text-primary">{candidate.experienceTimeline.length}</span> : null}
-                    {tab === 'Achievements' ? <span className="ml-2 rounded-full bg-violetSoft px-2 py-0.5 text-xs text-primary">{candidate.achievements.length}</span> : null}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </Card>
-
-          {renderMainContent()}
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="min-w-0 space-y-5">
+          <ProfileHero candidate={candidate} job={smartMatchingJob} application={application} />
+          <RequirementTable />
+          <div className="grid gap-5 2xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+            <AbilityRadar
+              activeSkills={activeSkills}
+              selectedKey={selectedSkill.key}
+              setSelectedKey={setSelectedKey}
+              profileView={profileView}
+              setProfileView={setProfileView}
+            />
+            <EvidencePanel selected={selectedSkill} />
+          </div>
+          <InterviewFocus />
         </div>
 
-        <div className="space-y-5 xl:sticky xl:top-28 xl:self-start">
-          <Card className="rounded-[28px]">
-            <h2 className="text-2xl font-black tracking-[-0.02em] text-ink">Match Summary</h2>
-            <div className="mt-5 flex items-center gap-5">
-              <RadialMatch score={candidate.matchScore} />
-              <div className="space-y-3 text-sm">
-                {candidate.matchSummary.map(([label, value]) => (
-                  <div key={label} className="flex items-center justify-between gap-6">
-                    <span className="flex items-center gap-2 text-muted"><CircleDot size={14} className="text-primary" />{label}</span>
-                    <span className="font-black text-ink">{value}%</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="mt-6 rounded-[22px] border border-emerald-200 bg-emerald-50 px-4 py-4 text-sm text-emerald-700">
-              <div><span className="font-black">Great match!</span> {candidate.name.split(' ')[0]} meets 15 out of 16 must-have requirements for this role.</div>
-              <button type="button" className="mt-4 inline-flex items-center gap-2 font-bold text-primary">View Match Details <ArrowRight size={14} /></button>
-            </div>
-          </Card>
-
-          <Card className="rounded-[28px]">
-            <h2 className="text-2xl font-black tracking-[-0.02em] text-ink">Key Strengths</h2>
-            <div className="mt-5 space-y-4">
-              {candidate.strengths.map((item) => (
-                <div key={item} className="flex gap-3 text-sm text-muted">
-                  <CheckCircle2 size={18} className="mt-0.5 text-emerald-500" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-          </Card>
-
-          <Card className="rounded-[28px]">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-2xl font-black tracking-[-0.02em] text-ink">Skills Overview</h2>
-              <button type="button" className="inline-flex items-center gap-2 text-sm font-bold text-primary">View All Skills <ArrowRight size={14} /></button>
-            </div>
-            <div className="mt-5 space-y-4">
-              {candidate.skillsOverview.map(([label, value]) => (
-                <div key={label}>
-                  <div className="mb-2 flex items-center justify-between text-sm">
-                    <span className="font-medium text-ink">{label}</span>
-                    <span className="font-black text-ink">{value}%</span>
-                  </div>
-                  <ProgressBar value={value} tone="green" />
-                </div>
-              ))}
-            </div>
-          </Card>
-
-          <Card className="rounded-[28px]">
-            <h2 className="text-2xl font-black tracking-[-0.02em] text-ink">Education</h2>
-            <div className="mt-5 space-y-4">
-              {candidate.education.map((item) => (
-                <div key={item.school} className="flex gap-4">
-                  <div className="grid h-14 w-14 place-items-center rounded-2xl bg-violetSoft text-primary font-black">UTAR</div>
-                  <div>
-                    <div className="font-black text-ink">{item.school}</div>
-                    <div className="mt-1 text-sm text-muted">{item.degree}</div>
-                    <div className="mt-1 text-sm text-muted">{item.timeline}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Card>
-
-          <div className="px-1 text-sm text-muted">Last updated: 29 May 2026</div>
-        </div>
+        <aside className="space-y-5 xl:sticky xl:top-24 xl:self-start">
+          <ActionsPanel onShortlist={handleShortlist} onInvite={handleInvite} onExport={handleExport} />
+          <QuickSummary candidate={candidate} />
+          <GrowthSnapshot />
+        </aside>
       </div>
     </div>
   );
