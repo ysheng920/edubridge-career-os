@@ -45,9 +45,9 @@ const heatmapRows = [
   ['Database & SQL', 72, 44, 42, 14, 'Moderate'],
   ['AI / Data', 68, 40, 44, 16, 'Moderate'],
   ['Cloud & Deployment', 48, 18, 32, 50, 'High Gap'],
-  ['Testing & CI/CD', 42, 14, 28, 53, 'High Gap'],
+  ['Testing & CI/CD', 42, 14, 28, 58, 'High Gap'],
   ['Software Engineering', 55, 22, 44, 34, 'High Gap'],
-  ['Communication', 70, 45, 40, 18, 'Moderate'],
+  ['Communication', 70, 45, 40, 15, 'Moderate'],
   ['Career Readiness', 61, 28, 45, 27, 'Moderate'],
 ];
 
@@ -118,7 +118,7 @@ export default function StudentCohortAnalytics() {
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
         <Card>
           <h2 className="text-lg font-black text-ink">Readiness Distribution</h2>
-          <div className="mt-5 grid items-center gap-5 lg:grid-cols-[190px_1fr] xl:grid-cols-1 2xl:grid-cols-[190px_1fr]">
+          <div className="mt-5 grid items-center gap-8 lg:grid-cols-[190px_280px] xl:grid-cols-1 2xl:grid-cols-[190px_280px] justify-center">
             <div className="relative h-52">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
@@ -302,10 +302,10 @@ function CohortMeta({ icon: Icon, label, value, helper }) {
       <span className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-violetSoft text-primary">
         <Icon size={15} />
       </span>
-      <div>
-        <div className="text-xs font-black text-muted">{label}</div>
-        <div className="mt-1 text-sm font-black text-ink">{value}</div>
-        {helper && <div className="text-xs font-bold text-muted">{helper}</div>}
+      <div className="min-w-0">
+        <div className="text-xs font-black text-muted min-h-[32px] flex items-center leading-tight">{label}</div>
+        <div className="mt-1.5 text-sm font-black text-ink whitespace-nowrap">{value}</div>
+        {helper && <div className="text-xs font-bold text-muted whitespace-nowrap mt-0.5">{helper}</div>}
       </div>
     </div>
   );

@@ -496,10 +496,10 @@ function ProgrammeMeta({ icon: Icon, label, value, helper }) {
       <span className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-violetSoft text-primary">
         <Icon size={15} />
       </span>
-      <div>
-        <div className="text-xs font-black text-muted">{label}</div>
-        <div className="mt-1 text-sm font-black text-ink">{value}</div>
-        {helper && <div className="text-xs font-bold text-muted">{helper}</div>}
+      <div className="min-w-0">
+        <div className="text-xs font-black text-muted min-h-[32px] flex items-center leading-tight">{label}</div>
+        <div className="mt-1.5 text-sm font-black text-ink whitespace-nowrap">{value}</div>
+        {helper && <div className="text-xs font-bold text-muted whitespace-nowrap mt-0.5">{helper}</div>}
       </div>
     </div>
   );
