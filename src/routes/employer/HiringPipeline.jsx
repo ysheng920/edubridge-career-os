@@ -400,7 +400,9 @@ export default function HiringPipeline() {
     const nextIndex = Math.max(0, Math.min(index, stages.length - 1));
     setActiveStageIndex(nextIndex);
     if (!node) return;
-    node.scrollTo({ left: nextIndex * 336, behavior: 'smooth' });
+    const viewportWidth = node.clientWidth || 890;
+    const scrollLeft = (nextIndex * 336 + 216) - (viewportWidth / 2);
+    node.scrollTo({ left: scrollLeft, behavior: 'smooth' });
   };
   const scrollPipeline = (direction) => {
     scrollToStage(activeStageIndex + direction);
