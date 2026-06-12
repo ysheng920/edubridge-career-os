@@ -314,8 +314,8 @@ export default function FutureStateCurriculum() {
                 <tr className="border-b border-slate-100 text-sm font-black text-[#405082]">
                   <th className="pb-3">Course (Your Curriculum)</th>
                   <th className="pb-3">Market Demand</th>
-                  <th className="pb-3">Alignment</th>
-                  <th className="pb-3">Gap / Missing Skills</th>
+                  <th className="pb-3 pr-8">Alignment</th>
+                  <th className="pb-3 pl-4">Gap / Missing Skills</th>
                   <th className="pb-3 text-right">Action</th>
                 </tr>
               </thead>
@@ -348,7 +348,7 @@ export default function FutureStateCurriculum() {
                           {course.marketDemand}
                         </Badge>
                       </td>
-                      <td className="py-4">
+                      <td className="py-4 pr-8">
                         <div className="flex flex-col gap-1.5 justify-center">
                           <span className="text-sm font-black text-ink leading-none">{course.alignment}%</span>
                           <div className="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
@@ -365,7 +365,7 @@ export default function FutureStateCurriculum() {
                           </div>
                         </div>
                       </td>
-                      <td className="py-4">
+                      <td className="py-4 pl-4">
                         <div className="text-sm font-semibold text-[#24366f] leading-relaxed">
                           {course.gaps.join(', ')}
                         </div>
