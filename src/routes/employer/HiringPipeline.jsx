@@ -474,7 +474,13 @@ export default function HiringPipeline() {
                     cards={allCards.filter((card) => card.stage === stage.key)}
                     talentById={talentById}
                     selectedId={selectedCandidate?.id}
-                    onSelect={(candidate) => setSelectedCandidateId(candidate.id)}
+                    onSelect={(candidate) => {
+                      setSelectedCandidateId(candidate.id);
+                      const stageIndex = stages.findIndex((s) => s.key === stage.key);
+                      if (stageIndex !== -1) {
+                        scrollToStage(stageIndex);
+                      }
+                    }}
                   />
                 ))}
               </div>
