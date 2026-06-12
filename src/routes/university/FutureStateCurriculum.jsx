@@ -4,6 +4,7 @@ import {
   BarChart3,
   BookOpenCheck,
   CalendarDays,
+  ChevronDown,
   Cloud,
   Code2,
   Database,
@@ -12,8 +13,11 @@ import {
   RefreshCw,
   Sparkles,
   UsersRound,
+  X,
 } from 'lucide-react';
+import { useState } from 'react';
 import Badge from '../../components/Badge.jsx';
+import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
 
 const coverageRows = [
@@ -34,22 +38,158 @@ const priorityGaps = [
   ['Testing & QA', '65%', '35%', '30%', '+22% vs last year', Code2],
 ];
 
-const courseRecommendations = [
-  ['Server-Side Web Applications', 'Backend dev, MVC, database integration', 'Deployment, API testing, CI/CD workflow', 'Add Docker deployment, API testing, and GitHub Actions mini assignment.', 'High', 4],
-  ['Distributed Systems', 'System concepts, networked apps, distributed architecture', 'Cloud-native deployment and scalability', 'Add cloud service lab and scalability case study using AWS/Azure/Firebase.', 'High', 4],
-  ['Database Technology', 'Relational DB, SQL queries, normalization', 'NoSQL, vector database, modern retrieval systems', 'Add MongoDB or Chroma vector DB mini lab for AI applications.', 'Medium', 3],
-  ['AI / Data Science', 'AI concepts, basic model understanding', 'Applied LLM workflow, RAG, evaluation', 'Add RAG assistant mini project with retrieval, prompt design, evaluation.', 'High', 3],
-  ['Software Engineering', 'SDLC, documentation, project management', 'Automated testing, CI/CD, code review', 'Add unit testing, CI/CD pipeline, and code review checklist to rubric.', 'High', 3],
-];
-
-const aiActions = [
-  ['Add Cloud Deployment & DevOps Lab', 'High industry demand for deployment, CI/CD, and cloud-native applications.', 'High', Cloud],
-  ['Add RAG & Vector Database Mini Project', 'Applied AI skills are increasingly required in job postings.', 'High', Sparkles],
-  ['Update Final Year Project Rubric', 'Require deployment, testing evidence, documentation, and GitHub portfolio readiness.', 'Medium', BookOpenCheck],
-  ['Integrate Employer-Backed Case Studies', 'Increase real-world relevance and improve project quality and problem-solving.', 'Medium', UsersRound],
+const courseAlignmentData = [
+  {
+    id: 'course-1',
+    title: 'Distributed Computer Systems',
+    code: 'UCCD3113',
+    year: 'Year 3',
+    marketDemand: 'Very High',
+    alignment: 25,
+    gaps: ['Cloud', 'Microservices', 'Docker', 'Kubernetes', 'Real-time Systems'],
+    extraGapsCount: 2,
+    updates: [
+      'Add cloud-native architecture, microservices design, and containerization.',
+      'Include real-time system development using WebSocket / message queues.'
+    ],
+    assessments: [
+      'Build and deploy a microservices application using Docker & Kubernetes.',
+      'Implement real-time feature and monitor system performance.'
+    ],
+    skillsAddressed: ['Cloud', 'Microservices', 'Docker', 'Kubernetes', 'Real-time Systems', 'System Monitoring', 'Scalability'],
+    priority: 'Very High',
+    impact: 'High'
+  },
+  {
+    id: 'course-2',
+    title: 'Server-Side Web Applications Development',
+    code: 'UCCD3243',
+    year: 'Year 3',
+    marketDemand: 'Very High',
+    alignment: 30,
+    gaps: ['REST API', 'Authentication (JWT)', 'DevOps', 'CI/CD'],
+    extraGapsCount: 1,
+    updates: [
+      'Integrate RESTful API design standards and JWT token authentication.',
+      'Add basic CI/CD pipeline automation setups to assignments.'
+    ],
+    assessments: [
+      'Develop and deploy a secure backend API featuring token authentication.',
+      'Create automated GitHub Actions to test and lint application code.'
+    ],
+    skillsAddressed: ['REST API', 'Authentication', 'JWT', 'DevOps', 'CI/CD', 'Automated Testing'],
+    priority: 'Very High',
+    impact: 'High'
+  },
+  {
+    id: 'course-3',
+    title: 'Algorithms Analysis',
+    code: 'UCCC2063',
+    year: 'Year 2',
+    marketDemand: 'High',
+    alignment: 55,
+    gaps: ['LeetCode Style Problem Solving', 'System Design'],
+    extraGapsCount: 0,
+    updates: [
+      'Incorporate algorithmic problem-solving patterns (sliding window, two pointers).',
+      'Add foundational system design principles and trade-offs.'
+    ],
+    assessments: [
+      'Implement optimized algorithms for data-heavy structures.',
+      'Conduct code optimization exercises on complexity bounds.'
+    ],
+    skillsAddressed: ['LeetCode', 'Problem Solving', 'Algorithms', 'System Design', 'Optimization'],
+    priority: 'High',
+    impact: 'High'
+  },
+  {
+    id: 'course-4',
+    title: 'Database Technology',
+    code: 'UCCD2303',
+    year: 'Year 2',
+    marketDemand: 'High',
+    alignment: 60,
+    gaps: ['NoSQL', 'MongoDB', 'Redis', 'Data Modeling'],
+    extraGapsCount: 0,
+    updates: [
+      'Introduce NoSQL schema design alongside relational database paradigms.',
+      'Cover vector databases and memory caching concepts.'
+    ],
+    assessments: [
+      'Design a hybrid data model using both SQL and NoSQL database layers.',
+      'Implement query optimization and caching using Redis.'
+    ],
+    skillsAddressed: ['NoSQL', 'MongoDB', 'Redis', 'Data Modeling', 'SQL', 'Caching'],
+    priority: 'High',
+    impact: 'Medium'
+  },
+  {
+    id: 'course-5',
+    title: 'Cybersecurity',
+    code: 'UCCN1223',
+    year: 'Year 2',
+    marketDemand: 'High',
+    alignment: 70,
+    gaps: ['Ethical Hacking', 'Network Security', 'Cloud Security'],
+    extraGapsCount: 0,
+    updates: [
+      'Add cloud environment security controls and compliance practices.',
+      'Introduce penetration testing fundamentals and network firewall configs.'
+    ],
+    assessments: [
+      'Perform security vulnerability scanning and patch implementation.',
+      'Configure secure VPC networks and IAM policies in a lab simulation.'
+    ],
+    skillsAddressed: ['Ethical Hacking', 'Network Security', 'Cloud Security', 'IAM', 'Vulnerability'],
+    priority: 'Medium',
+    impact: 'High'
+  },
+  {
+    id: 'course-6',
+    title: 'Object-Oriented Programming',
+    code: 'UCCD2044',
+    year: 'Year 2',
+    marketDemand: 'Medium',
+    alignment: 80,
+    gaps: ['Clean Code', 'Design Patterns'],
+    extraGapsCount: 0,
+    updates: [
+      'Enforce SOLID principles and common structural/creational design patterns.',
+      'Incorporate refactoring techniques into weekly laboratory classes.'
+    ],
+    assessments: [
+      'Refactor legacy spaghetti code into extensible OOP code structures.',
+      'Design a UML diagram mapping appropriate architectural patterns.'
+    ],
+    skillsAddressed: ['Clean Code', 'Design Patterns', 'OOP', 'SOLID', 'Refactoring'],
+    priority: 'Medium',
+    impact: 'Medium'
+  },
+  {
+    id: 'course-7',
+    title: 'Programming Concepts & Practices',
+    code: 'UCCD1004',
+    year: 'Year 1',
+    marketDemand: 'Medium',
+    alignment: 90,
+    gaps: ['- No major missing skills'],
+    extraGapsCount: 0,
+    updates: [
+      'Provide introductory debugging techniques and git fundamentals.'
+    ],
+    assessments: [
+      'Demonstrate basic debugging skills and submit code via local Git repositories.'
+    ],
+    skillsAddressed: ['Programming', 'Debugging', 'Git', 'Clean Code'],
+    priority: 'Low',
+    impact: 'Low'
+  }
 ];
 
 export default function FutureStateCurriculum() {
+  const [selectedCourseId, setSelectedCourseId] = useState('course-1');
+  const selectedCourse = courseAlignmentData.find((c) => c.id === selectedCourseId);
+
   return (
     <div className="space-y-6">
       <Card className="p-0">
@@ -142,71 +282,194 @@ export default function FutureStateCurriculum() {
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1.28fr_0.82fr]">
-        <Card>
-          <h2 className="text-lg font-black text-ink">Course-Level Improvement Recommendations</h2>
-          <p className="mt-1 text-xs font-semibold text-muted">Actionable suggestions to update courses and close skill gaps.</p>
-          <div className="mt-5 overflow-x-auto">
-            <table className="w-full min-w-[920px] text-left text-sm">
+      <div className={`grid grid-cols-1 gap-5 ${selectedCourse ? 'xl:grid-cols-[minmax(0,1fr)_380px]' : 'xl:grid-cols-1'}`}>
+        <Card padded={false} className="p-6">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h2 className="flex items-center gap-2 text-lg font-black text-ink">
+                Course Alignment Comparison <Info size={14} className="text-muted" />
+              </h2>
+              <p className="mt-1 text-xs font-semibold text-muted">
+                Compare each course in your curriculum against current market demand.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-6 overflow-x-auto">
+            <table className="w-full min-w-[750px] text-left text-sm">
               <thead>
-                <tr className="bg-violetSoft/40 text-xs font-black text-[#405082]">
-                  <th className="px-3 py-3">Course</th>
-                  <th className="px-3 py-3">Current Coverage</th>
-                  <th className="px-3 py-3">Market Gap</th>
-                  <th className="px-3 py-3">Recommended Update</th>
-                  <th className="px-3 py-3 text-center">Priority</th>
-                  <th className="px-3 py-3 text-center">Impact</th>
-                  <th className="px-3 py-3" />
+                <tr className="border-b border-slate-100 text-xs font-black text-[#405082]">
+                  <th className="pb-3">Course (Your Curriculum)</th>
+                  <th className="pb-3">Market Demand</th>
+                  <th className="pb-3">Alignment</th>
+                  <th className="pb-3">Gap / Missing Skills</th>
+                  <th className="pb-3 text-right">Action</th>
                 </tr>
               </thead>
               <tbody>
-                {courseRecommendations.map(([course, current, gap, update, priority, impact]) => (
-                  <tr key={course} className="border-b border-slate-100 last:border-0">
-                    <td className="px-3 py-4 font-black text-ink">{course}</td>
-                    <td className="px-3 py-4 font-semibold text-[#24366f]">{current}</td>
-                    <td className="px-3 py-4 font-semibold text-[#24366f]">{gap}</td>
-                    <td className="px-3 py-4 font-semibold text-[#24366f]">{update}</td>
-                    <td className="px-3 py-4 text-center"><Badge tone={priority === 'High' ? 'red' : 'orange'}>{priority}</Badge></td>
-                    <td className="px-3 py-4">
-                      <div className="mx-auto flex w-16 gap-1">
-                        {Array.from({ length: 4 }).map((_, index) => (
-                          <span key={index} className={`h-2 flex-1 rounded-full ${index < impact ? 'bg-emerald-500' : 'bg-slate-100'}`} />
-                        ))}
-                      </div>
-                    </td>
-                    <td className="px-3 py-4 text-right"><ArrowRight size={16} className="text-primary" /></td>
-                  </tr>
-                ))}
+                {courseAlignmentData.map((course) => {
+                  const isSelected = selectedCourseId === course.id;
+                  return (
+                    <tr
+                      key={course.id}
+                      onClick={() => setSelectedCourseId(course.id)}
+                      className={`border-b border-slate-100 last:border-0 hover:bg-slate-50/50 cursor-pointer transition-colors ${
+                        isSelected ? 'bg-violetSoft/40' : ''
+                      }`}
+                    >
+                      <td className="py-4 pr-3">
+                        <div className="font-black text-ink leading-snug">{course.title}</div>
+                        <div className="mt-1 text-xs text-muted font-semibold">
+                          {course.code} • {course.year}
+                        </div>
+                      </td>
+                      <td className="py-4">
+                        <Badge
+                          tone={
+                            course.marketDemand === 'Very High'
+                              ? 'red'
+                              : 'orange'
+                          }
+                          className="font-bold"
+                        >
+                          {course.marketDemand}
+                        </Badge>
+                      </td>
+                      <td className="py-4">
+                        <div className="flex flex-col gap-1.5 justify-center">
+                          <span className="text-xs font-black text-ink leading-none">{course.alignment}%</span>
+                          <div className="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div
+                              className={`h-full ${
+                                course.alignment < 40
+                                  ? 'bg-rose-500'
+                                  : course.alignment < 70
+                                  ? 'bg-orange-500'
+                                  : 'bg-emerald-500'
+                              }`}
+                              style={{ width: `${course.alignment}%` }}
+                            />
+                          </div>
+                        </div>
+                      </td>
+                      <td className="py-4">
+                        <div className="text-xs font-bold text-[#24366f] leading-relaxed">
+                          {course.gaps.join(', ')}
+                        </div>
+                        {course.extraGapsCount > 0 && (
+                          <div className="text-[10px] font-bold text-primary mt-0.5">
+                            +{course.extraGapsCount} more
+                          </div>
+                        )}
+                      </td>
+                      <td className="py-4 text-right" onClick={(e) => e.stopPropagation()}>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedCourseId(course.id)}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-black text-[#24366f] hover:bg-slate-50 shadow-sm"
+                        >
+                          Review Update
+                          <ChevronDown size={13} />
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
-          <button className="mt-5 flex w-full items-center justify-center gap-2 text-sm font-black text-primary">
-            View All Courses <ArrowRight size={14} />
-          </button>
+
+          <div className="mt-5 border-t border-slate-100 pt-4 flex justify-center">
+            <button className="flex items-center gap-2 text-sm font-black text-primary hover:underline">
+              View All Courses (32) <ArrowRight size={14} />
+            </button>
+          </div>
         </Card>
 
-        <Card>
-          <h2 className="text-lg font-black text-ink">AI Recommended Curriculum Actions</h2>
-          <p className="mt-1 text-xs font-semibold text-muted">Top actions to future-proof the curriculum and improve graduate readiness.</p>
-          <div className="mt-5 overflow-hidden rounded-xl border border-slate-200">
-            {aiActions.map(([title, text, priority, Icon]) => (
-              <div key={title} className="flex items-center gap-4 border-b border-slate-100 px-4 py-4 last:border-0">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-violetSoft text-primary">
-                  <Icon size={22} />
+        {selectedCourse && (
+          <Card padded={false} className="overflow-hidden rounded-[24px] border border-slate-200 bg-white p-5 xl:sticky xl:top-28 xl:self-start shadow-sm">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex gap-3 items-center">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-violetSoft text-primary">
+                  <BookOpenCheck size={20} />
                 </span>
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-black text-ink">{title}</h3>
-                  <p className="mt-1 text-sm font-medium leading-5 text-[#405082]">{text}</p>
+                <div className="min-w-0">
+                  <h3 className="font-black text-ink text-sm leading-snug truncate w-48" title={selectedCourse.title}>
+                    {selectedCourse.title}
+                  </h3>
+                  <p className="text-[11px] font-semibold text-muted mt-0.5">
+                    {selectedCourse.code} • {selectedCourse.year}
+                  </p>
                 </div>
-                <Badge tone={priority === 'High' ? 'red' : 'orange'}>{priority}</Badge>
-                <ArrowRight size={16} className="text-primary" />
               </div>
-            ))}
-          </div>
-          <button className="mt-5 flex w-full items-center justify-center gap-2 text-sm font-black text-primary">
-            View Full Action Plan <ArrowRight size={14} />
-          </button>
-        </Card>
+              <button
+                type="button"
+                onClick={() => setSelectedCourseId(null)}
+                className="text-slate-400 hover:text-primary shrink-0"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="mt-5 space-y-5">
+              <div>
+                <h4 className="text-xs font-black text-ink uppercase tracking-wider">Recommended Syllabus Update</h4>
+                <ul className="mt-2.5 space-y-2">
+                  {selectedCourse.updates.map((update, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-[11px] font-semibold leading-relaxed text-[#24366f]">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                      {update}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="text-xs font-black text-ink uppercase tracking-wider">Suggested Assessment</h4>
+                <ul className="mt-2.5 space-y-2">
+                  {selectedCourse.assessments.map((assessment, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-[11px] font-semibold leading-relaxed text-[#24366f]">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                      {assessment}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="text-xs font-black text-ink uppercase tracking-wider">Market Skills Addressed</h4>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {selectedCourse.skillsAddressed.map((tag) => (
+                    <span key={tag} className="rounded-lg bg-slate-50 border border-slate-100 px-2 py-1 text-[10px] font-bold text-[#405082]">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+                <div>
+                  <div className="text-[10px] font-bold text-muted uppercase tracking-wider">Priority</div>
+                  <Badge tone={selectedCourse.priority === 'Very High' ? 'red' : 'orange'} className="mt-1.5 font-bold">
+                    {selectedCourse.priority}
+                  </Badge>
+                </div>
+                <div>
+                  <div className="text-[10px] font-bold text-muted uppercase tracking-wider">Impact on Graduates</div>
+                  <Badge tone={selectedCourse.impact === 'High' ? 'orange' : 'purple'} className="mt-1.5 font-bold">
+                    {selectedCourse.impact}
+                  </Badge>
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <Button className="w-full rounded-xl py-3 text-xs justify-center gap-2">
+                  View Full Improvement Plan <ArrowRight size={14} />
+                </Button>
+              </div>
+            </div>
+          </Card>
+        )}
       </div>
     </div>
   );
@@ -235,17 +498,25 @@ function SummaryMetric({ label, value, helper, tone, icon: Icon, progress = fals
   };
 
   return (
-    <div className="p-6">
-      <div className="text-xs font-black text-[#24366f]">{label}</div>
-      <div className={`mt-4 text-4xl font-black ${tone === 'green' ? 'text-emerald-600' : 'text-ink'}`}>{value}</div>
-      <div className="mt-2 text-sm font-bold text-[#24366f]">{helper}</div>
-      {progress ? (
-        <div className="mt-7 h-1.5 overflow-hidden rounded-full bg-slate-200">
-          <div className="h-full w-[68%] rounded-full bg-primary" />
-        </div>
-      ) : (
-        Icon && <span className={`mt-7 grid h-9 w-9 place-items-center rounded-lg ${iconClasses[tone]}`}><Icon size={18} /></span>
-      )}
+    <div className="p-6 flex flex-col justify-between h-full">
+      <div>
+        <div className="text-xs font-black text-[#24366f] min-h-[32px] flex items-center leading-tight">{label}</div>
+        <div className={`mt-4 text-4xl font-black ${tone === 'green' ? 'text-emerald-600' : 'text-ink'}`}>{value}</div>
+        <div className="mt-2 text-sm font-bold text-[#24366f]">{helper}</div>
+      </div>
+      <div>
+        {progress ? (
+          <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-slate-200 w-full">
+            <div className="h-full w-[68%] rounded-full bg-primary" />
+          </div>
+        ) : (
+          Icon ? (
+            <span className={`mt-4 grid h-9 w-9 place-items-center rounded-lg ${iconClasses[tone]}`}><Icon size={18} /></span>
+          ) : (
+            <div className="h-9" />
+          )
+        )}
+      </div>
     </div>
   );
 }

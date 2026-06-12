@@ -4,7 +4,6 @@ import {
   BarChart3,
   BookOpenCheck,
   CalendarDays,
-  ChevronDown,
   Cloud,
   Code2,
   GraduationCap,
@@ -15,15 +14,11 @@ import {
   UsersRound,
 } from 'lucide-react';
 import {
-  Area,
-  AreaChart,
   Cell,
   Pie,
   PieChart,
   ResponsiveContainer,
   Tooltip,
-  XAxis,
-  YAxis,
 } from 'recharts';
 import Badge from '../../components/Badge.jsx';
 import Button from '../../components/Button.jsx';
@@ -43,14 +38,7 @@ const careerPaths = [
   ['Cloud Engineer', 52],
 ];
 
-const trendData = [
-  { month: 'May 2024', score: 60 },
-  { month: 'Aug 2024', score: 62 },
-  { month: 'Nov 2024', score: 65 },
-  { month: 'Feb 2025', score: 67 },
-  { month: 'May 2025', score: 70 },
-  { month: 'May 2026', score: 72 },
-];
+
 
 const heatmapRows = [
   ['Programming Fundamentals', 78, 58, 35, 7, 'Good'],
@@ -127,7 +115,7 @@ export default function StudentCohortAnalytics() {
         </div>
       </Card>
 
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[0.9fr_0.9fr_1.25fr]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
         <Card>
           <h2 className="text-lg font-black text-ink">Readiness Distribution</h2>
           <div className="mt-5 grid items-center gap-5 lg:grid-cols-[190px_1fr] xl:grid-cols-1 2xl:grid-cols-[190px_1fr]">
@@ -178,32 +166,6 @@ export default function StudentCohortAnalytics() {
           </div>
           <div className="mt-7 grid grid-cols-5 text-center text-xs font-semibold text-muted">
             <span>0%</span><span>20%</span><span>40%</span><span>60%</span><span>80%</span>
-          </div>
-        </Card>
-
-        <Card>
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <h2 className="text-lg font-black text-ink">Readiness Trend</h2>
-              <p className="mt-1 text-xs font-semibold text-muted">Average cohort readiness score over time.</p>
-            </div>
-            <SelectBox value="Last 12 Months" compact />
-          </div>
-          <div className="mt-5 h-64">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={trendData} margin={{ top: 20, right: 18, left: -16, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="cohortTrendFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#5f33e1" stopOpacity={0.18} />
-                    <stop offset="100%" stopColor="#5f33e1" stopOpacity={0.02} />
-                  </linearGradient>
-                </defs>
-                <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: '#60709a', fontSize: 11, fontWeight: 700 }} />
-                <YAxis domain={[0, 100]} tickFormatter={(v) => `${v}%`} axisLine={false} tickLine={false} tick={{ fill: '#60709a', fontSize: 11 }} />
-                <Tooltip formatter={(value) => [`${value}%`, 'Readiness']} />
-                <Area type="monotone" dataKey="score" fill="url(#cohortTrendFill)" stroke="#5f33e1" strokeWidth={3} dot={{ r: 5, fill: '#ffffff', stroke: '#5f33e1', strokeWidth: 2 }} />
-              </AreaChart>
-            </ResponsiveContainer>
           </div>
         </Card>
       </div>
@@ -332,14 +294,7 @@ export default function StudentCohortAnalytics() {
   );
 }
 
-function SelectBox({ value, compact = false }) {
-  return (
-    <button className={`inline-flex items-center justify-between gap-5 rounded-lg border border-slate-200 bg-white font-bold text-[#24366f] shadow-sm ${compact ? 'h-10 px-4 text-xs' : 'h-11 min-w-[220px] px-5 text-sm'}`}>
-      {value}
-      <ChevronDown size={15} />
-    </button>
-  );
-}
+
 
 function CohortMeta({ icon: Icon, label, value, helper }) {
   return (
@@ -364,17 +319,25 @@ function OverviewMetric({ label, value, helper, tone, icon: Icon, progress = fal
   };
 
   return (
-    <div className="p-6">
-      <div className="text-xs font-black text-[#24366f]">{label}</div>
-      <div className={`mt-4 text-4xl font-black ${tone === 'green' ? 'text-emerald-600' : 'text-ink'}`}>{value}</div>
-      <div className="mt-2 text-sm font-bold text-[#24366f]">{helper}</div>
-      {progress ? (
-        <div className="mt-7 h-1.5 overflow-hidden rounded-full bg-slate-200">
-          <div className="h-full w-[72%] rounded-full bg-primary" />
-        </div>
-      ) : (
-        Icon && <span className={`mt-7 grid h-9 w-9 place-items-center rounded-lg ${iconClasses[tone]}`}><Icon size={18} /></span>
-      )}
+    <div className="p-6 flex flex-col justify-between h-full">
+      <div>
+        <div className="text-xs font-black text-[#24366f] min-h-[32px] flex items-center leading-tight">{label}</div>
+        <div className={`mt-4 text-4xl font-black ${tone === 'green' ? 'text-emerald-600' : 'text-ink'}`}>{value}</div>
+        <div className="mt-2 text-sm font-bold text-[#24366f]">{helper}</div>
+      </div>
+      <div>
+        {progress ? (
+          <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-slate-200 w-full">
+            <div className="h-full w-[72%] rounded-full bg-primary" />
+          </div>
+        ) : (
+          Icon ? (
+            <span className={`mt-4 grid h-9 w-9 place-items-center rounded-lg ${iconClasses[tone]}`}><Icon size={18} /></span>
+          ) : (
+            <div className="h-9" />
+          )
+        )}
+      </div>
     </div>
   );
 }
