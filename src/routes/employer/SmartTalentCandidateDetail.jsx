@@ -173,12 +173,12 @@ function skillIcon(key) {
 function ProfileHero({ candidate, job }) {
   return (
     <Card className="rounded-2xl p-0">
-      <div className="grid gap-0 lg:grid-cols-[minmax(0,1.25fr)_minmax(360px,0.9fr)_minmax(340px,0.8fr)]">
+      <div className="grid gap-0 lg:grid-cols-[minmax(380px,1.25fr)_minmax(320px,1fr)_minmax(280px,0.82fr)]">
         <div className="flex gap-6 border-b border-slate-100 p-6 lg:border-b-0 lg:border-r">
-          <Avatar src={candidate.avatar} name={candidate.name} className="h-28 w-28 ring-4 ring-white" />
+          <Avatar src={candidate.avatar} name={candidate.name} className="h-24 w-24 ring-4 ring-white" />
           <div className="min-w-0">
-            <h1 className="text-4xl font-black tracking-[-0.03em] text-ink">{candidate.name}</h1>
-            <p className="mt-2 text-sm font-black text-[#24366f]">{candidate.year} - Computer Science</p>
+            <h1 className="whitespace-nowrap text-3xl font-black tracking-[-0.03em] text-ink">{candidate.name}</h1>
+            <p className="mt-2 whitespace-nowrap text-sm font-black text-[#24366f]">{candidate.year} - Computer Science</p>
             <p className="mt-1 text-sm font-bold text-[#24366f]">{candidate.university}</p>
             <div className="mt-4 flex flex-wrap gap-4 text-sm font-medium text-[#405082]">
               <span className="inline-flex items-center gap-1"><MapPin size={15} />{candidate.location}</span>
@@ -186,8 +186,17 @@ function ProfileHero({ candidate, job }) {
               <span>Available June 2026</span>
             </div>
             <div className="mt-6 flex items-center gap-5 text-[#0b1747]">
-              <span className="text-xl font-black">GH</span>
-              <span className="text-xl font-black text-[#0a66c2]">in</span>
+              <a href="#" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
+                  <path fill="#0b102f" d="M12 1.8A10.2 10.2 0 0 0 8.78 21.68c.51.09.7-.22.7-.49v-1.74c-2.85.62-3.45-1.22-3.45-1.22-.47-1.18-1.14-1.5-1.14-1.5-.93-.64.07-.62.07-.62 1.03.07 1.57 1.06 1.57 1.06.91 1.56 2.39 1.11 2.98.85.09-.66.36-1.11.65-1.36-2.28-.26-4.67-1.14-4.67-5.07 0-1.12.4-2.03 1.05-2.75-.11-.26-.46-1.31.1-2.71 0 0 .86-.28 2.8 1.05A9.7 9.7 0 0 1 12 6.84c.87 0 1.73.12 2.55.34 1.94-1.33 2.79-1.05 2.79-1.05.56 1.4.21 2.45.1 2.71.66.72 1.05 1.63 1.05 2.75 0 3.94-2.4 4.81-4.68 5.06.37.32.69.94.69 1.9v2.64c0 .27.19.59.71.49A10.2 10.2 0 0 0 12 1.8Z" />
+                </svg>
+              </a>
+              <a href="#" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="#0A66C2" />
+                  <path fill="#fff" d="M7.18 9.62h2.54v7.84H7.18V9.62Zm1.27-3.9a1.47 1.47 0 1 1 0 2.94 1.47 1.47 0 0 1 0-2.94Zm3.02 3.9h2.43v1.07h.03c.34-.64 1.17-1.32 2.4-1.32 2.57 0 3.05 1.69 3.05 3.9v4.19h-2.54v-3.72c0-.89-.02-2.03-1.24-2.03-1.24 0-1.43.97-1.43 1.97v3.78h-2.54V9.62Z" />
+                </svg>
+              </a>
               <Link2 size={22} />
             </div>
           </div>
@@ -334,9 +343,9 @@ function AbilityRadar({ activeSkills, selectedKey, setSelectedKey, profileView, 
       </div>
       <div className="mt-5"><ProfileTabs profileView={profileView} onChange={handleProfileViewChange} /></div>
 
-      <div className="relative mt-6 h-[420px] overflow-hidden">
+      <div className="relative mt-6 h-[420px] overflow-visible">
         <ResponsiveContainer>
-          <RadarChart data={radarData} outerRadius={122} className="overflow-visible" style={{ outline: 'none', overflow: 'visible' }}>
+          <RadarChart data={radarData} outerRadius={98} className="overflow-visible" style={{ outline: 'none', overflow: 'visible' }}>
             <PolarGrid stroke="#e3e6f3" />
             <PolarAngleAxis
               dataKey="subject"
@@ -366,7 +375,7 @@ function AbilityRadar({ activeSkills, selectedKey, setSelectedKey, profileView, 
                   labelPositionClass = 'absolute bottom-full mb-3 left-1/2 -translate-x-1/2';
                   tailClass = 'absolute top-full left-1/2 -translate-x-1/2 -mt-1 h-2 w-2 rotate-45 border-b border-r border-primary/40 bg-violetSoft';
                 } else if (index === 1 || index === 2) {
-                  labelPositionClass = 'absolute left-1/2 ml-9 top-1/2 -translate-y-1/2';
+                  labelPositionClass = 'absolute left-1/2 ml-6 top-1/2 -translate-y-1/2';
                   tailClass = 'absolute right-full top-1/2 -translate-y-1/2 -mr-1 h-2 w-2 rotate-45 border-b border-l border-primary/40 bg-violetSoft';
                 } else if (index === 3) {
                   labelPositionClass = 'absolute top-full mt-3 left-1/2 -translate-x-1/2';
@@ -377,9 +386,9 @@ function AbilityRadar({ activeSkills, selectedKey, setSelectedKey, profileView, 
                 }
 
                 return (
-                  <foreignObject x={x - 145} y={y - 105} width={290} height={210} className="overflow-visible">
+                  <foreignObject x={x - 125} y={y - 92} width={250} height={184} className="overflow-visible">
                     <div className="relative h-full w-full overflow-visible pointer-events-none">
-                      <div className="absolute left-[145px] top-[105px] flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center pointer-events-auto">
+                      <div className="absolute left-[125px] top-[92px] flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center pointer-events-auto">
                         <button
                           type="button"
                           onClick={() => setSelectedKey(skill.key)}
@@ -390,16 +399,16 @@ function AbilityRadar({ activeSkills, selectedKey, setSelectedKey, profileView, 
                         <div className={`${labelPositionClass} pointer-events-auto`}>
                           {active ? (
                             <div className="relative">
-                              <button type="button" onClick={() => setSelectedKey(skill.key)} className="min-w-[132px] rounded-xl border border-primary/40 bg-violetSoft px-4 py-2 text-center text-primary shadow-sm">
-                                {labelLines.map((line) => <div key={line} className="whitespace-nowrap text-sm font-black leading-snug">{line}</div>)}
-                                <div className="mt-1 text-base font-black">{skill.score}%</div>
+                              <button type="button" onClick={() => setSelectedKey(skill.key)} className="min-w-[112px] rounded-xl border border-primary/40 bg-violetSoft px-3 py-2 text-center text-primary shadow-sm">
+                                {labelLines.map((line) => <div key={line} className="whitespace-nowrap text-xs font-black leading-snug">{line}</div>)}
+                                <div className="mt-1 text-sm font-black">{skill.score}%</div>
                               </button>
                               <div className={tailClass} />
                             </div>
                           ) : (
                             <button type="button" onClick={() => setSelectedKey(skill.key)} className="text-center text-[#080a2f] transition hover:text-primary">
-                              {labelLines.map((line) => <div key={line} className="whitespace-nowrap text-xs font-bold leading-snug">{line}</div>)}
-                              <div className="mt-1 text-base font-black">{skill.score}%</div>
+                              {labelLines.map((line) => <div key={line} className="whitespace-nowrap text-[11px] font-bold leading-snug">{line}</div>)}
+                              <div className="mt-1 text-sm font-black">{skill.score}%</div>
                             </button>
                           )}
                         </div>

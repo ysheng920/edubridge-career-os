@@ -221,22 +221,22 @@ function FunnelCard() {
 function CampaignCard({ campaign, active }) {
   const Icon = campaign.icon;
   return (
-    <div className={`rounded-xl border bg-white p-5 shadow-sm ${active ? 'border-primary ring-1 ring-primary/20' : 'border-slate-200'}`}>
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_auto_auto]">
-        <div className="flex min-w-0 items-start gap-4">
-        <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-xl ${active ? 'bg-primary text-white shadow-primary/20 shadow-md' : toneClasses(campaign.tone)}`}>
-          <Icon size={24} />
-        </span>
-        <div className="min-w-0">
-          <Badge tone={campaign.status === 'Active' ? 'green' : 'blue'}>{campaign.status}</Badge>
-          <h3 className="mt-2 text-lg font-black leading-tight text-ink">{campaign.title}</h3>
-          <p className="mt-4 text-sm font-medium leading-6 text-[#405082]">{campaign.description}</p>
+    <div className={`flex h-full flex-col rounded-xl border bg-white p-5 shadow-sm ${active ? 'border-primary ring-1 ring-primary/20' : 'border-slate-200'}`}>
+      {/* Top section: icon + text left, donut + metrics right */}
+      <div className="flex flex-1 gap-4">
+        {/* Left: icon + text block */}
+        <div className="flex min-w-0 flex-1 items-start gap-3">
+          <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${active ? 'bg-primary text-white shadow-primary/20 shadow-md' : toneClasses(campaign.tone)}`}>
+            <Icon size={20} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h3 className="text-base font-black leading-tight text-ink">{campaign.title} <Badge tone={campaign.status === 'Active' ? 'green' : 'blue'} className="ml-1 align-middle">{campaign.status}</Badge></h3>
+            <p className="mt-2 text-[13px] font-medium leading-5 text-[#405082]">{campaign.description}</p>
+          </div>
         </div>
-        </div>
-        <div className="self-center">
+        {/* Right: donut + metrics */}
+        <div className="flex shrink-0 items-start gap-3 pt-4">
           <Donut value={campaign.chart} label={campaign.chartLabel} size="sm" />
-        </div>
-        <div className="self-center">
           <div className="space-y-1.5">
             {campaign.metrics.map(([label, count], index) => (
               <div key={label} className="flex min-w-[92px] items-center justify-between gap-3 text-[11px] font-bold text-[#405082]">
@@ -250,23 +250,28 @@ function CampaignCard({ campaign, active }) {
           </div>
         </div>
       </div>
+
+      {/* Event line (only for campaign 3) */}
       {campaign.event ? (
         <div className="mt-3 flex items-center gap-2 text-sm font-black text-primary">
           <CalendarDays size={15} />
           {campaign.event}
         </div>
       ) : null}
-      <div className="mt-4 flex items-center gap-2 text-sm font-black text-[#405082]">
+
+      {/* Candidates count */}
+      <div className="mt-3 flex items-center gap-2 text-sm font-black text-[#405082]">
         <Users size={15} />
         {campaign.candidates} Candidates
       </div>
 
-      <div className="mt-5 border-t border-slate-100 pt-4">
+      {/* Next Action footer — pushed to bottom */}
+      <div className="mt-5 border-t border-slate-100 pt-4" style={{ marginTop: 'auto' }}>
         <div className="text-xs font-bold text-[#405082]">Next Action</div>
         <div className="mt-2 flex items-center gap-3">
           <p className="min-w-0 flex-1 text-sm font-black leading-5 text-ink">{campaign.nextAction}</p>
           <Button variant="outline" className="h-10 shrink-0 rounded-lg px-4 py-0 text-sm">{campaign.action}</Button>
-          <button className="grid h-10 w-10 place-items-center rounded-lg bg-slate-50 text-[#405082]">
+          <button className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-slate-50 text-[#405082]">
             <MoreHorizontal size={18} />
           </button>
         </div>
@@ -317,7 +322,7 @@ function FollowUpQueue({ talentById }) {
                       <Avatar src={candidate?.avatar} name={name} size="sm" />
                       <div className="min-w-0">
                         <div className="truncate font-black text-ink">{name}</div>
-                        <div className="text-xs font-medium text-[#405082]" dangerouslySetInnerHTML={{ __html: meta.replace(' &bull; ', '<br class=\"sm:hidden\" /> &bull; ') }} />
+                        <div className="text-xs font-medium text-[#405082]" dangerouslySetInnerHTML={{ __html: meta.replace(' &bull; ', '<br class="sm:hidden" /> &bull; ') }} />
                       </div>
                     </div>
                   </td>
@@ -348,30 +353,6 @@ function FollowUpQueue({ talentById }) {
   );
 }
 
-function OutreachAssistant() {
-  return (
-    <Card className="rounded-2xl p-6">
-      <div className="flex items-center justify-between">
-        <h2 className="text-xl font-black text-ink">AI Outreach Assistant <Badge className="ml-2">New</Badge></h2>
-        <Button variant="outline" className="h-10 rounded-lg px-4 py-0 text-sm">
-          <Sparkles size={15} />
-          Generate Message
-        </Button>
-      </div>
-      <p className="mt-3 text-sm font-medium leading-6 text-[#405082]">Generate personalized messages or follow-ups in seconds with AI.</p>
-      <div className="mt-5 rounded-xl bg-white p-5 shadow-sm">
-        <p className="text-sm font-medium leading-7 text-[#405082]">
-          Hi Vianne, we noticed your interest in AI Application Development and your impressive RAG project...
-        </p>
-        <button className="mt-4 inline-flex items-center gap-2 text-sm font-black text-primary">
-          Use this message
-          <ArrowRight size={15} />
-        </button>
-      </div>
-    </Card>
-  );
-}
-
 export default function TalentLockIn() {
   const { talent } = useEmployerPortal();
   const talentById = Object.fromEntries(talent.map((candidate) => [candidate.id, candidate]));
@@ -396,10 +377,7 @@ export default function TalentLockIn() {
         </div>
       </Card>
 
-      <div className="grid gap-6 2xl:grid-cols-[minmax(0,1fr)_430px]">
-        <FollowUpQueue talentById={talentById} />
-        <OutreachAssistant />
-      </div>
+      <FollowUpQueue talentById={talentById} />
     </div>
   );
 }

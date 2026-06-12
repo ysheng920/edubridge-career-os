@@ -724,74 +724,41 @@ export default function TalentPool() {
 
   return (
     <div className="space-y-6">
-      <Card className="rounded-2xl p-5 border border-slate-200/80 shadow-sm bg-white w-full">
-        <div className="flex items-center gap-2 mb-4">
+      <Card className="rounded-2xl p-6">
+        <div className="flex items-center gap-3">
           <Sparkles size={18} className="text-primary" />
-          <h3 className="text-sm font-black text-ink">AI Engagement Insights</h3>
+          <h2 className="text-xl font-black text-ink">AI Engagement Insights</h2>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-3.5 flex items-start gap-3">
-            <div className="grid h-9 w-9 place-items-center rounded-lg bg-violetSoft text-primary shrink-0 animate-pulse">
-              <Users size={16} />
+        <p className="mt-3 text-sm font-medium text-[#405082]">AI-powered recommendations to maximize your talent pipeline engagement.</p>
+        <div className="mt-6 grid gap-5 lg:grid-cols-4">
+          {[
+            { icon: Users, tone: 'bg-violetSoft text-primary', bold: '12 candidates', rest: 'ready to move to pipeline', action: 'View now', pulse: true },
+            { icon: MessageSquare, tone: 'bg-emerald-50 text-emerald-600', bold: '8 high-potential', rest: 'candidates not contacted yet', action: 'Start engagement' },
+            { icon: Calendar, tone: 'bg-orange-50 text-orange-500', bold: '5 follow-ups due', rest: 'this week', action: 'Review now' },
+            { icon: Rocket, tone: 'bg-blue-50 text-blue-500', bold: '"AI Internship Early Access"', rest: 'AI suggests launching', action: 'View campaign' },
+          ].map(({ icon: Icon, tone, bold, rest, action, pulse }, index) => (
+            <div key={bold} className={`flex gap-4 ${index > 0 ? 'lg:border-l lg:border-slate-200 lg:pl-5' : ''}`}>
+              <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${tone} ${pulse ? 'animate-pulse' : ''}`}>
+                <Icon size={22} />
+              </span>
+              <div>
+                <div className="text-sm font-bold text-ink">
+                  <span className="font-black">{bold}</span> {rest}
+                </div>
+                <button className="mt-4 inline-flex items-center gap-2 text-sm font-black text-primary">
+                  {action}
+                  <ArrowRight size={14} />
+                </button>
+              </div>
             </div>
-            <div className="min-w-0 leading-tight">
-              <p className="text-xs font-bold text-ink">
-                <span className="font-black">12 candidates</span> ready to move to pipeline
-              </p>
-              <button className="mt-2 text-[10px] font-black text-primary hover:underline flex items-center gap-0.5">
-                View now <ArrowRight size={10} />
-              </button>
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-3.5 flex items-start gap-3">
-            <div className="grid h-9 w-9 place-items-center rounded-lg bg-emerald-50 text-emerald-600 shrink-0">
-              <MessageSquare size={16} />
-            </div>
-            <div className="min-w-0 leading-tight">
-              <p className="text-xs font-bold text-ink">
-                <span className="font-black">8 high-potential</span> candidates not contacted yet
-              </p>
-              <button className="mt-2 text-[10px] font-black text-primary hover:underline flex items-center gap-0.5">
-                Start engagement <ArrowRight size={10} />
-              </button>
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-3.5 flex items-start gap-3">
-            <div className="grid h-9 w-9 place-items-center rounded-lg bg-orange-50 text-orange-500 shrink-0">
-              <Calendar size={16} />
-            </div>
-            <div className="min-w-0 leading-tight">
-              <p className="text-xs font-bold text-ink">
-                <span className="font-black">5 follow-ups due</span> this week
-              </p>
-              <button className="mt-2 text-[10px] font-black text-primary hover:underline flex items-center gap-0.5">
-                Review now <ArrowRight size={10} />
-              </button>
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-3.5 flex items-start gap-3">
-            <div className="grid h-9 w-9 place-items-center rounded-lg bg-blue-50 text-blue-500 shrink-0">
-              <Rocket size={16} />
-            </div>
-            <div className="min-w-0 leading-tight">
-              <p className="text-xs font-bold text-ink">
-                AI suggests launching <span className="font-black">"AI Internship Early Access"</span>
-              </p>
-              <button className="mt-2 text-[10px] font-black text-primary hover:underline flex items-center gap-0.5">
-                View campaign <ArrowRight size={10} />
-              </button>
-            </div>
-          </div>
+          ))}
         </div>
       </Card>
 
       <div className="grid gap-6 xl:grid-cols-[1fr_420px] 2xl:grid-cols-[1fr_450px]">
         <div className="min-w-0 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-transparent">
-            <div className="flex gap-6 overflow-x-auto custom-scroll pb-0">
+          <div className="relative border-b border-slate-200 bg-transparent">
+            <div className="flex gap-6 overflow-x-auto custom-scroll pb-0 pr-8" style={{ scrollbarWidth: 'none' }}>
               {[
                 ['All Talent', 348],
                 ['High Potential', 92],
@@ -822,40 +789,41 @@ export default function TalentPool() {
                 );
               })}
             </div>
+            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#efeaf8] to-transparent" />
           </div>
 
-          <div className="flex flex-wrap gap-2 items-center justify-between bg-white/50 p-2 rounded-2xl border border-slate-100/80 shadow-xs">
-            <div className="flex flex-wrap gap-2 items-center flex-1 min-w-0">
-              <label className="flex h-9 w-[220px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs text-muted shadow-sm focus-within:border-primary/50 transition shrink-0">
-                <Search size={14} />
-                <input
-                  value={search}
-                  onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Search by name, skills, university..."
-                  className="w-full border-0 bg-transparent outline-none text-slate-800"
-                />
-              </label>
+          <div className="flex gap-2 items-center bg-white/50 p-2 rounded-2xl border border-slate-100/80 shadow-xs">
+            <label className="flex h-9 min-w-[180px] flex-1 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs text-muted shadow-sm focus-within:border-primary/50 transition">
+              <Search size={14} className="shrink-0" />
+              <input
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Search by name, skills, university..."
+                className="w-full border-0 bg-transparent outline-none text-slate-800"
+              />
+            </label>
 
-              <button className="focus-ring inline-flex h-9 items-center justify-between rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50 gap-1 hover:text-primary transition shrink-0">
-                Career Interest <ChevronDown size={13} className="text-slate-400" />
-              </button>
+            <button className="focus-ring inline-flex h-9 items-center rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50 gap-1 hover:text-primary transition shrink-0 whitespace-nowrap">
+              Career Interest <ChevronDown size={13} className="text-slate-400" />
+            </button>
 
-              <button className="focus-ring inline-flex h-9 items-center justify-between rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50 gap-1 hover:text-primary transition shrink-0">
-                Availability <ChevronDown size={13} className="text-slate-400" />
-              </button>
+            <button className="focus-ring inline-flex h-9 items-center rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50 gap-1 hover:text-primary transition shrink-0 whitespace-nowrap">
+              Availability <ChevronDown size={13} className="text-slate-400" />
+            </button>
 
-              <button className="focus-ring inline-flex h-9 items-center justify-between rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50 gap-1 hover:text-primary transition shrink-0">
-                Engagement Owner <ChevronDown size={13} className="text-slate-400" />
-              </button>
+            <button className="focus-ring inline-flex h-9 items-center rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50 gap-1 hover:text-primary transition shrink-0 whitespace-nowrap">
+              Engagement Owner <ChevronDown size={13} className="text-slate-400" />
+            </button>
 
-              <button className="focus-ring inline-flex h-9 items-center justify-between rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50 gap-1 hover:text-primary transition shrink-0">
-                <SlidersHorizontal size={13} className="text-slate-400" /> More Filters
+            <button className="focus-ring inline-flex h-9 items-center rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50 gap-1 hover:text-primary transition shrink-0 whitespace-nowrap">
+              <SlidersHorizontal size={13} className="text-slate-400" /> More Filters
+            </button>
+
+            <div className="ml-auto shrink-0">
+              <button className="focus-ring inline-flex h-9 items-center rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50 gap-1 hover:text-primary transition whitespace-nowrap">
+                Sort: Last Added <ChevronDown size={13} className="text-slate-400" />
               </button>
             </div>
-
-            <button className="focus-ring inline-flex h-9 items-center justify-between rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50 gap-1 hover:text-primary transition shrink-0">
-              Sort: Last Added <ChevronDown size={13} className="text-slate-400" />
-            </button>
           </div>
 
           <div className="space-y-3.5">
