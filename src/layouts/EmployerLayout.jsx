@@ -53,7 +53,7 @@ const routeInfo = {
   },
   '/employer/talent-pool': {
     title: 'Talent Pool',
-    subtitle: 'Build and manage your pipeline of potential talent for current and future hiring needs.',
+    subtitle: 'Discover high-potential talent and build relationships early.',
   },
   '/employer/applicants': {
     title: 'Applicants',
