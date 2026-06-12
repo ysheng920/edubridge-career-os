@@ -11,10 +11,6 @@ import {
   Sparkles,
   Users,
   X,
-  Megaphone,
-  Calendar,
-  MessageSquare,
-  LineChart,
 } from 'lucide-react';
 import Button from '../components/Button.jsx';
 import Sidebar from '../components/Sidebar.jsx';
@@ -32,15 +28,6 @@ const sections = [
       ['Talent Pool', Users, '/employer/talent-pool'],
       ['Talent Lock-In', LockIcon, '/employer/early-engagement', 'New'],
     ].map(([label, icon, to, badge]) => ({ label, icon, to, badge })),
-  },
-  {
-    label: 'Engagement',
-    items: [
-      ['Campaigns', Megaphone, '/employer/campaigns'],
-      ['Events', Calendar, '/employer/events'],
-      ['Communication', MessageSquare, '/employer/communication'],
-      ['Analytics', LineChart, '/employer/analytics'],
-    ].map(([label, icon, to]) => ({ label, icon, to })),
   },
   {
     label: 'Account',
