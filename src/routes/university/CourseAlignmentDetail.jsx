@@ -752,147 +752,149 @@ export default function CourseAlignmentDetail() {
           </div>
         </div>
 
-        {/* Right Sidebar Components */}
-        <aside className="space-y-6">
-          
-          {/* Course Snapshot */}
-          <Card className="rounded-[24px] bg-white border border-slate-200 p-5 shadow-sm hover:shadow transition-shadow">
-            <h3 className="text-xs font-black text-[#454d66] uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-100 pb-3">
-              <BookOpenCheck size={15} className="text-primary" />
-              Course Snapshot
-            </h3>
+        {/* Right Sidebar Components - Combined into a single sticky card */}
+        <aside className="xl:sticky xl:top-28 xl:self-start">
+          <Card className="rounded-[24px] bg-white border border-slate-200 p-5 shadow-sm space-y-6">
             
-            <div className="mt-4 bg-slate-50 border border-slate-150 rounded-xl p-4 text-center">
-              <div className="text-[10px] font-bold text-[#405082]">{activeCourse.code} &bull; {activeCourse.year}</div>
-              <div className="text-sm font-black text-ink mt-1">{activeCourse.title}</div>
-            </div>
-
-            <div className="mt-5 space-y-4">
-              <div>
-                <div className="flex items-center justify-between text-xs font-black text-[#24366f] mb-1.5">
-                  <span>Alignment Score</span>
-                  <span className="text-rose-500 font-bold">{activeCourse.alignment}%</span>
-                </div>
-                <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
-                  <div 
-                    className={`h-full ${activeCourse.alignment < 40 ? 'bg-rose-500' : activeCourse.alignment < 70 ? 'bg-orange-500' : 'bg-emerald-500'}`} 
-                    style={{ width: `${activeCourse.alignment}%` }} 
-                  />
-                </div>
-                <div className="flex justify-between text-[8px] font-bold text-muted mt-1">
-                  <span>0%</span>
-                  <span>50%</span>
-                  <span>100%</span>
-                </div>
+            {/* Course Snapshot */}
+            <div>
+              <h3 className="text-xs font-black text-[#454d66] uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-100 pb-3">
+                <BookOpenCheck size={15} className="text-primary" />
+                Course Snapshot
+              </h3>
+              
+              <div className="mt-4 bg-slate-50 border border-slate-150 rounded-xl p-4 text-center">
+                <div className="text-[10px] font-bold text-[#405082]">{activeCourse.code} &bull; {activeCourse.year}</div>
+                <div className="text-sm font-black text-ink mt-1">{activeCourse.title}</div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 pt-3 border-t border-slate-100 text-xs">
+              <div className="mt-5 space-y-4">
                 <div>
-                  <div className="text-[9px] font-bold text-muted uppercase tracking-wider">Market Demand</div>
-                  <div className={`mt-1 font-black ${activeCourse.marketDemand === 'Very High' ? 'text-rose-600' : 'text-orange-500'}`}>{activeCourse.marketDemand}</div>
+                  <div className="flex items-center justify-between text-xs font-black text-[#24366f] mb-1.5">
+                    <span>Alignment Score</span>
+                    <span className="text-rose-500 font-bold">{activeCourse.alignment}%</span>
+                  </div>
+                  <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div 
+                      className={`h-full ${activeCourse.alignment < 40 ? 'bg-rose-500' : activeCourse.alignment < 70 ? 'bg-orange-500' : 'bg-emerald-500'}`} 
+                      style={{ width: `${activeCourse.alignment}%` }} 
+                    />
+                  </div>
+                  <div className="flex justify-between text-[8px] font-bold text-muted mt-1">
+                    <span>0%</span>
+                    <span>50%</span>
+                    <span>100%</span>
+                  </div>
                 </div>
-                <div>
-                  <div className="text-[9px] font-bold text-muted uppercase tracking-wider">Priority Level</div>
-                  <div className="mt-1 font-black text-primary">{activeCourse.priority}</div>
+
+                <div className="grid grid-cols-2 gap-4 pt-3 border-t border-slate-100 text-xs">
+                  <div>
+                    <div className="text-[9px] font-bold text-muted uppercase tracking-wider">Market Demand</div>
+                    <div className={`mt-1 font-black ${activeCourse.marketDemand === 'Very High' ? 'text-rose-600' : 'text-orange-500'}`}>{activeCourse.marketDemand}</div>
+                  </div>
+                  <div>
+                    <div className="text-[9px] font-bold text-muted uppercase tracking-wider">Priority Level</div>
+                    <div className="mt-1 font-black text-primary">{activeCourse.priority}</div>
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-slate-100">
+                  <div className="text-[9px] font-bold text-muted uppercase tracking-wider">Gap Severity</div>
+                  <div className="mt-1.5 flex items-center gap-1.5 text-xs font-black text-rose-600">
+                    <AlertTriangle size={14} className="text-rose-500 shrink-0" />
+                    <span>{activeCourse.gapSeverity}</span>
+                  </div>
                 </div>
               </div>
+            </div>
 
-              <div className="pt-3 border-t border-slate-100">
-                <div className="text-[9px] font-bold text-muted uppercase tracking-wider">Gap Severity</div>
-                <div className="mt-1.5 flex items-center gap-1.5 text-xs font-black text-rose-600">
-                  <AlertTriangle size={14} className="text-rose-500 shrink-0" />
-                  <span>{activeCourse.gapSeverity}</span>
+            {/* Top Missing Skills */}
+            <div className="border-t border-slate-100 pt-5">
+              <h3 className="text-xs font-black text-[#454d66] uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-100 pb-3">
+                <Sparkles size={15} className="text-primary" />
+                Top Missing Skills
+              </h3>
+              
+              <div className="mt-4 flex flex-wrap gap-2">
+                {activeCourse.missingSkills.slice(0, 6).map((tag, idx) => (
+                  <span key={idx} className="bg-rose-50 text-rose-700 border border-rose-100/50 rounded-xl px-3 py-1.5 text-xs font-bold flex items-center gap-1">
+                    <span className="h-1.5 w-1.5 rounded-full bg-rose-500 shrink-0" />
+                    {tag.split(' ')[0]}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Expected Impact on Graduates */}
+            <div className="border-t border-slate-100 pt-5">
+              <h3 className="text-xs font-black text-[#454d66] uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-100 pb-3">
+                <UsersRound size={15} className="text-primary" />
+                Expected Impact
+              </h3>
+              
+              <ul className="mt-4 space-y-3">
+                <li className="flex items-start gap-2.5 text-xs font-semibold text-[#24366f] leading-normal">
+                  <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
+                  <span>Stronger cloud/deployment evidence</span>
+                </li>
+                <li className="flex items-start gap-2.5 text-xs font-semibold text-[#24366f] leading-normal">
+                  <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
+                  <span>Better readiness for high-demand roles</span>
+                </li>
+                <li className="flex items-start gap-2.5 text-xs font-semibold text-[#24366f] leading-normal">
+                  <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
+                  <span>Improve cohort Cloud & DevOps readiness</span>
+                </li>
+                <li className="flex items-start gap-2.5 text-xs font-semibold text-[#24366f] leading-normal">
+                  <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
+                  <span>Higher employability in tech industry</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Action Center */}
+            <div className="border-t border-slate-100 pt-5">
+              <h3 className="text-xs font-black text-[#454d66] uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-100 pb-3">
+                <PlayCircle size={15} className="text-primary" />
+                Action Center
+              </h3>
+              
+              <div className="mt-4 space-y-3">
+                <Button className="w-full rounded-xl py-3 text-xs justify-center gap-2" onClick={() => handleActionClick('Generate Syllabus Draft')}>
+                  <FileText size={14} />
+                  Generate Syllabus Draft
+                </Button>
+                <Button variant="outline" className="w-full rounded-xl py-3 text-xs justify-center gap-2 border-slate-200 hover:border-slate-350" onClick={() => handleActionClick('Export Improvement Plan')}>
+                  <Download size={14} />
+                  Export Improvement Plan
+                </Button>
+                <Button variant="outline" className="w-full rounded-xl py-3 text-xs justify-center gap-2 border-slate-200 hover:border-slate-350" onClick={() => handleActionClick('Send to Curriculum Committee')}>
+                  <Send size={14} />
+                  Send to Curriculum Committee
+                </Button>
+                <Button variant="outline" className="w-full rounded-xl py-3 text-xs justify-center gap-2 border-slate-200 hover:border-slate-350" onClick={handleMarkPlanned}>
+                  <Bookmark size={14} fill={isMarkedPlanned ? 'currentColor' : 'none'} />
+                  {isMarkedPlanned ? 'Marked as Implementation Plan' : 'Mark as Implementation Plan'}
+                </Button>
+              </div>
+
+              <div className="mt-5 pt-4 border-t border-slate-100 space-y-3 text-xs font-bold text-[#24366f]">
+                <div className="flex justify-between items-center">
+                  <span className="text-muted font-semibold">Implementation Effort</span>
+                  <span className="text-orange-500 bg-orange-50 border border-orange-100/40 rounded-lg px-2 py-0.5 text-[10px] font-black uppercase">
+                    {activeCourse.effort}
+                  </span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-muted font-semibold">Suggested Rollout</span>
+                  <span className="text-emerald-600 bg-emerald-50 border border-emerald-100/40 rounded-lg px-2 py-0.5 text-[10px] font-black uppercase">
+                    {activeCourse.rollout}
+                  </span>
                 </div>
               </div>
             </div>
-          </Card>
 
-          {/* Top Missing Skills */}
-          <Card className="rounded-[24px] bg-white border border-slate-200 p-5 shadow-sm hover:shadow transition-shadow">
-            <h3 className="text-xs font-black text-[#454d66] uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-100 pb-3">
-              <Sparkles size={15} className="text-primary" />
-              Top Missing Skills
-            </h3>
-            
-            <div className="mt-4 flex flex-wrap gap-2">
-              {activeCourse.missingSkills.slice(0, 6).map((tag, idx) => (
-                <span key={idx} className="bg-rose-50 text-rose-700 border border-rose-100/50 rounded-xl px-3 py-1.5 text-xs font-bold flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-rose-500 shrink-0" />
-                  {tag.split(' ')[0]}
-                </span>
-              ))}
-            </div>
           </Card>
-
-          {/* Expected Impact on Graduates */}
-          <Card className="rounded-[24px] bg-white border border-slate-200 p-5 shadow-sm hover:shadow transition-shadow">
-            <h3 className="text-xs font-black text-[#454d66] uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-100 pb-3">
-              <UsersRound size={15} className="text-primary" />
-              Expected Impact
-            </h3>
-            
-            <ul className="mt-4 space-y-3">
-              <li className="flex items-start gap-2.5 text-xs font-semibold text-[#24366f] leading-normal">
-                <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
-                <span>Stronger cloud/deployment evidence</span>
-              </li>
-              <li className="flex items-start gap-2.5 text-xs font-semibold text-[#24366f] leading-normal">
-                <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
-                <span>Better readiness for high-demand roles</span>
-              </li>
-              <li className="flex items-start gap-2.5 text-xs font-semibold text-[#24366f] leading-normal">
-                <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
-                <span>Improve cohort Cloud & DevOps readiness</span>
-              </li>
-              <li className="flex items-start gap-2.5 text-xs font-semibold text-[#24366f] leading-normal">
-                <Check size={16} className="text-emerald-500 shrink-0 mt-0.5" />
-                <span>Higher employability in tech industry</span>
-              </li>
-            </ul>
-          </Card>
-
-          {/* Action Center */}
-          <Card className="rounded-[24px] bg-white border border-slate-200 p-5 shadow-sm hover:shadow transition-shadow">
-            <h3 className="text-xs font-black text-[#454d66] uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-100 pb-3">
-              <PlayCircle size={15} className="text-primary" />
-              Action Center
-            </h3>
-            
-            <div className="mt-4 space-y-3">
-              <Button className="w-full rounded-xl py-3 text-xs justify-center gap-2" onClick={() => handleActionClick('Generate Syllabus Draft')}>
-                <FileText size={14} />
-                Generate Syllabus Draft
-              </Button>
-              <Button variant="outline" className="w-full rounded-xl py-3 text-xs justify-center gap-2 border-slate-200 hover:border-slate-350" onClick={() => handleActionClick('Export Improvement Plan')}>
-                <Download size={14} />
-                Export Improvement Plan
-              </Button>
-              <Button variant="outline" className="w-full rounded-xl py-3 text-xs justify-center gap-2 border-slate-200 hover:border-slate-350" onClick={() => handleActionClick('Send to Curriculum Committee')}>
-                <Send size={14} />
-                Send to Curriculum Committee
-              </Button>
-              <Button variant="outline" className="w-full rounded-xl py-3 text-xs justify-center gap-2 border-slate-200 hover:border-slate-350" onClick={handleMarkPlanned}>
-                <Bookmark size={14} fill={isMarkedPlanned ? 'currentColor' : 'none'} />
-                {isMarkedPlanned ? 'Marked as Implementation Plan' : 'Mark as Implementation Plan'}
-              </Button>
-            </div>
-
-            <div className="mt-5 pt-4 border-t border-slate-100 space-y-3 text-xs font-bold text-[#24366f]">
-              <div className="flex justify-between items-center">
-                <span className="text-muted font-semibold">Implementation Effort</span>
-                <span className="text-orange-500 bg-orange-50 border border-orange-100/40 rounded-lg px-2 py-0.5 text-[10px] font-black uppercase">
-                  {activeCourse.effort}
-                </span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-muted font-semibold">Suggested Rollout</span>
-                <span className="text-emerald-600 bg-emerald-50 border border-emerald-100/40 rounded-lg px-2 py-0.5 text-[10px] font-black uppercase">
-                  {activeCourse.rollout}
-                </span>
-              </div>
-            </div>
-          </Card>
-          
         </aside>
       </div>
     </div>
