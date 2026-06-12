@@ -216,16 +216,22 @@ export default function StudentCohortAnalytics() {
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1.05fr_1.08fr_0.82fr]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1.35fr_0.85fr]">
         <Card>
           <h2 className="text-lg font-black text-ink">Cohort Skill Gap Heatmap</h2>
           <p className="mt-1 text-xs font-semibold text-muted">Average readiness score across key skill areas.</p>
           <div className="mt-5 overflow-x-auto">
-            <table className="w-full min-w-[670px] text-left text-sm">
+            <table className="w-full table-fixed text-left text-sm">
+              <colgroup>
+                <col className="w-[36%]" />
+                <col className="w-[14%]" />
+                <col className="w-[34%]" />
+                <col className="w-[16%]" />
+              </colgroup>
               <thead>
                 <tr className="border-b border-slate-100 text-xs font-black text-[#405082]">
                   <th className="pb-3">Skill Area</th>
-                  <th className="pb-3 text-center">Average Score</th>
+                  <th className="pb-3 text-left">Average Score</th>
                   <th className="pb-3">
                     <span className="mr-2 inline-block h-2 w-2 rounded-full bg-emerald-500" />High
                   </th>
@@ -236,7 +242,7 @@ export default function StudentCohortAnalytics() {
                 {heatmapRows.map(([area, average, high, medium, low, severity]) => (
                   <tr key={area} className="border-b border-slate-100 last:border-0">
                     <td className="py-3 font-bold text-[#24366f]">{area}</td>
-                    <td className="py-3 text-center text-base font-black text-ink">{average}%</td>
+                    <td className="py-3 text-left text-base font-black text-ink">{average}%</td>
                     <td className="py-3">
                       <StackedBar high={high} medium={medium} low={low} />
                     </td>
@@ -256,6 +262,34 @@ export default function StudentCohortAnalytics() {
         </Card>
 
         <Card>
+          <h2 className="text-lg font-black text-ink">AI Intervention Recommendations</h2>
+          <p className="mt-1 text-xs font-semibold text-muted">Top actions to improve cohort readiness.</p>
+          <div className="mt-5 divide-y divide-slate-100">
+            {recommendations.map(([title, text, priority, Icon]) => (
+              <div key={title} className="flex gap-4 py-4 first:pt-0 last:pb-0">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-violetSoft text-primary">
+                  <Icon size={22} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="font-black leading-snug text-ink">{title}</h3>
+                    <Badge tone={priority === 'High' ? 'red' : 'orange'}>{priority}</Badge>
+                  </div>
+                  <p className="mt-2 text-sm font-medium leading-6 text-[#405082]">{text}</p>
+                  <button className="mt-2 inline-flex items-center gap-2 text-sm font-black text-primary">
+                    Create Action Plan <ArrowRight size={14} />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+          <button className="mt-5 flex w-full items-center justify-end gap-2 text-sm font-black text-primary">
+            View All Recommendations <ArrowRight size={14} />
+          </button>
+        </Card>
+      </div>
+
+      <Card>
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="text-lg font-black text-ink">Students Needing Support</h2>
@@ -264,7 +298,7 @@ export default function StudentCohortAnalytics() {
             <button className="inline-flex items-center gap-2 text-sm font-black text-primary">View All (31) <ArrowRight size={14} /></button>
           </div>
           <div className="mt-5 overflow-x-auto">
-            <table className="w-full min-w-[760px] text-left text-sm">
+            <table className="w-full min-w-[920px] text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-100 text-xs font-black text-[#405082]">
                   <th className="pb-3">Student</th>
@@ -297,35 +331,7 @@ export default function StudentCohortAnalytics() {
               </tbody>
             </table>
           </div>
-        </Card>
-
-        <Card>
-          <h2 className="text-lg font-black text-ink">AI Intervention Recommendations</h2>
-          <p className="mt-1 text-xs font-semibold text-muted">Top actions to improve cohort readiness.</p>
-          <div className="mt-5 divide-y divide-slate-100">
-            {recommendations.map(([title, text, priority, Icon]) => (
-              <div key={title} className="flex gap-4 py-4 first:pt-0 last:pb-0">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-violetSoft text-primary">
-                  <Icon size={22} />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-black leading-snug text-ink">{title}</h3>
-                    <Badge tone={priority === 'High' ? 'red' : 'orange'}>{priority}</Badge>
-                  </div>
-                  <p className="mt-2 text-sm font-medium leading-6 text-[#405082]">{text}</p>
-                  <button className="mt-2 inline-flex items-center gap-2 text-sm font-black text-primary">
-                    Create Action Plan <ArrowRight size={14} />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-          <button className="mt-5 flex w-full items-center justify-end gap-2 text-sm font-black text-primary">
-            View All Recommendations <ArrowRight size={14} />
-          </button>
-        </Card>
-      </div>
+      </Card>
     </div>
   );
 }
