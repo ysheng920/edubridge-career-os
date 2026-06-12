@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useParams, useNavigate, Link, useOutletContext } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -325,10 +325,12 @@ export default function CourseAlignmentDetail() {
     ? JSON.parse(localStorage.getItem('course-detail-state'))[courseId]
     : null;
     
-  const activeCourse = detailedCourseData[courseId] || (() => {
-    const rawMeta = courseAlignmentData.find(c => c.id === courseId) || courseAlignmentData[0];
-    return getFallbackCourseData(rawMeta.id, rawMeta.title, rawMeta.code, rawMeta.year, rawMeta.marketDemand, rawMeta.alignment, rawMeta.priority, rawMeta.impact);
-  })();
+  const activeCourse = useMemo(() => {
+    return detailedCourseData[courseId] || (() => {
+      const rawMeta = courseAlignmentData.find(c => c.id === courseId) || courseAlignmentData[0];
+      return getFallbackCourseData(rawMeta.id, rawMeta.title, rawMeta.code, rawMeta.year, rawMeta.marketDemand, rawMeta.alignment, rawMeta.priority, rawMeta.impact);
+    })();
+  }, [courseId]);
 
   const [isMarkedPlanned, setIsMarkedPlanned] = useState(
     localStorage.getItem(`course-planned-${courseId}`) === 'true'

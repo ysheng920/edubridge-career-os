@@ -318,10 +318,10 @@ function OverviewMetric({ label, value, helper, tone, icon: Icon, progress = fal
 
 function StackedBar({ high, medium, low }) {
   return (
-    <div className="flex h-7 overflow-hidden rounded bg-slate-100 text-[10px] font-black leading-7 text-white">
-      <span className="bg-emerald-400 text-emerald-900" style={{ width: `${high}%` }}>{high}%</span>
-      <span className="bg-amber-200 text-orange-700" style={{ width: `${medium}%` }}>{medium}%</span>
-      <span className="bg-rose-300 text-rose-700" style={{ width: `${low}%` }}>{low}%</span>
+    <div className="flex h-7 overflow-hidden rounded bg-slate-100 text-[10px] font-black text-white">
+      <span className="flex items-center justify-center bg-emerald-400 text-emerald-900" style={{ width: `${high}%` }}>{high}%</span>
+      <span className="flex items-center justify-center bg-amber-200 text-orange-700" style={{ width: `${medium}%` }}>{medium}%</span>
+      <span className="flex items-center justify-center bg-rose-300 text-rose-700" style={{ width: `${low}%` }}>{low}%</span>
     </div>
   );
 }
