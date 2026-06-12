@@ -316,7 +316,6 @@ export default function FutureStateCurriculum() {
                   <th className="pb-3">Market Demand</th>
                   <th className="pb-3 pr-8">Alignment</th>
                   <th className="pb-3 pl-4">Gap / Missing Skills</th>
-                  <th className="pb-3 text-right">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -374,16 +373,6 @@ export default function FutureStateCurriculum() {
                             +{course.extraGapsCount} more
                           </div>
                         )}
-                      </td>
-                      <td className="py-4 text-right" onClick={(e) => e.stopPropagation()}>
-                        <button
-                          type="button"
-                          onClick={() => setSelectedCourseId(course.id)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-black text-[#24366f] hover:bg-slate-50 shadow-sm"
-                        >
-                          Review Update
-                          <ChevronDown size={13} />
-                        </button>
                       </td>
                     </tr>
                   );
