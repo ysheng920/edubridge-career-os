@@ -4,11 +4,9 @@ import {
   BarChart3,
   BookOpenCheck,
   CalendarDays,
-  ChevronDown,
   Cloud,
   Code2,
   Database,
-  Download,
   GraduationCap,
   Info,
   RefreshCw,
@@ -55,13 +53,6 @@ const aiActions = [
 export default function FutureStateCurriculum() {
   return (
     <div className="space-y-6">
-      <div className="flex justify-end gap-3">
-        <SelectBox value="2025/2026 Academic Year" />
-        <Button variant="outline" className="h-11 border-primary/30 bg-white px-5 text-primary shadow-sm">
-          <Download size={15} /> Export Report
-        </Button>
-      </div>
-
       <Card className="p-0">
         <div className="grid grid-cols-1 overflow-hidden xl:grid-cols-[1.06fr_0.78fr_1.3fr]">
           <div className="p-7">
@@ -231,15 +222,6 @@ export default function FutureStateCurriculum() {
         </Card>
       </div>
     </div>
-  );
-}
-
-function SelectBox({ value }) {
-  return (
-    <button className="inline-flex h-11 min-w-[220px] items-center justify-between gap-5 rounded-lg border border-slate-200 bg-white px-5 text-sm font-bold text-[#24366f] shadow-sm">
-      {value}
-      <ChevronDown size={15} />
-    </button>
   );
 }
 

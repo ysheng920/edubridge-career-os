@@ -7,7 +7,6 @@ import {
   ChevronDown,
   Cloud,
   Code2,
-  Download,
   GraduationCap,
   Info,
   MoreVertical,
@@ -82,13 +81,6 @@ const recommendations = [
 export default function StudentCohortAnalytics() {
   return (
     <div className="space-y-6">
-      <div className="flex justify-end gap-3">
-        <SelectBox value="2025/2026 Academic Year" />
-        <Button variant="outline" className="h-11 border-primary/30 bg-white px-5 text-primary shadow-sm">
-          <Download size={15} /> Export Report
-        </Button>
-      </div>
-
       <Card className="p-0">
         <div className="grid grid-cols-1 overflow-hidden xl:grid-cols-[1.02fr_0.72fr_1.34fr]">
           <div className="p-7">
@@ -233,7 +225,11 @@ export default function StudentCohortAnalytics() {
                   <th className="pb-3">Skill Area</th>
                   <th className="pb-3 text-left">Average Score</th>
                   <th className="pb-3">
-                    <span className="mr-2 inline-block h-2 w-2 rounded-full bg-emerald-500" />High
+                    <div className="flex items-center gap-4">
+                      <LegendDot color="#10b981" label="High" />
+                      <LegendDot color="#f59e0b" label="Moderate" />
+                      <LegendDot color="#ef255f" label="Low" />
+                    </div>
                   </th>
                   <th className="pb-3 text-center">Gap Severity</th>
                 </tr>
