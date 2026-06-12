@@ -8,7 +8,6 @@ import EvidenceHub from './routes/student/EvidenceHub.jsx';
 import GrowthTrajectory from './routes/student/GrowthTrajectory.jsx';
 import Opportunities from './routes/student/Opportunities.jsx';
 import SkillGapsPlan from './routes/student/SkillGapsPlan.jsx';
-import Applicants from './routes/employer/Applicants.jsx';
 import Dashboard from './routes/employer/Dashboard.jsx';
 import HiringPipeline from './routes/employer/HiringPipeline.jsx';
 import JobsManagement from './routes/employer/JobsManagement.jsx';
@@ -50,7 +49,6 @@ export default function App() {
         <Route path="smart-matching/candidate/:candidateId" element={<SmartTalentCandidateDetail />} />
         <Route path="talent-pool" element={<TalentPool />} />
         <Route path="early-engagement" element={<TalentLockIn />} />
-        <Route path="applicants" element={<Applicants />} />
         <Route path="hiring-pipeline" element={<HiringPipeline />} />
         <Route path="shortlisted" element={<Navigate to="/employer/hiring-pipeline" replace />} />
         <Route path="interviews" element={<Navigate to="/employer/hiring-pipeline" replace />} />

@@ -61,10 +61,6 @@ const routeInfo = {
     title: 'Talent Pool',
     subtitle: 'Discover high-potential talent and build relationships early.',
   },
-  '/employer/applicants': {
-    title: 'Applicants',
-    subtitle: 'Review incoming active candidate applications and resumes.',
-  },
   '/employer/hiring-pipeline': {
     title: 'Hiring Pipeline',
     subtitle: 'Manage candidates across all stages of your hiring workflow.',

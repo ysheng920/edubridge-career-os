@@ -109,9 +109,11 @@ Users select their role from a central **Role Selection Page** after login, whic
 - **Evidence verification** — View and verify all supporting evidence (projects, certifications, internship records).
 - **Side-by-side comparison** — Compare candidate capabilities against job requirements.
 
-### Talent Search (`/employer/talent-search`)
-- **Advanced search** — Multi-criteria search across the entire talent pool by skills, university, readiness score, location, and availability.
-- **Search filters and sorting** — Dynamic filter panels with real-time result updates.
+### My Job Roles (`/employer/talent-search`)
+- **Job role catalog** — View and manage all created job roles with status (Active/Draft/Closed), department, and key pipeline metrics.
+- **Role detail cards** — Each role shows candidate count, shortlisted count, interviews scheduled, offers sent, and AI match score.
+- **Role metadata** — Job type (Internship/Full-time), experience level, work mode (Hybrid/Remote/On-site), location, and posting date.
+- **Search and filter** — Filter roles by status, department, and job type.
 
 ### Talent Pool (`/employer/talent-pool`)
 - **Curated talent database** — Browse and manage saved/bookmarked candidates across multiple job openings.
@@ -128,11 +130,6 @@ Users select their role from a central **Role Selection Page** after login, whic
 - **Stage management** — Move candidates between stages with drag-and-drop or action buttons.
 - **Interview scheduling** — Schedule and manage interview sessions with calendar integration.
 - **Offer management** — Generate, send, and track offer letters and acceptance status.
-
-### Applicants (`/employer/applicants`)
-- **Applicant review queue** — Review incoming applications with AI match scores and quick-action buttons.
-- **Bulk screening** — Filter and sort applicants by match score, experience, and readiness level.
-
 ---
 
 ## 🏫 University Portal
@@ -206,11 +203,10 @@ Users select their role from a central **Role Selection Page** after login, whic
 | `/employer/jobs` | Jobs Management |
 | `/employer/smart-matching` | Smart Talent Matching |
 | `/employer/smart-matching/candidate/:id` | Candidate Detail |
-| `/employer/talent-search` | Talent Search |
+| `/employer/talent-search` | My Job Roles |
 | `/employer/talent-pool` | Talent Pool |
 | `/employer/early-engagement` | Early Talent Engagement |
 | `/employer/hiring-pipeline` | Hiring Pipeline |
-| `/employer/applicants` | Applicant Review |
 | `/university/cohort-analytics` | Student Cohort Analytics |
 | `/university/future-state-curriculum` | Future-State Curriculum Dashboard |
 | `/university/future-state-curriculum/:courseId` | Course Alignment Detail |
