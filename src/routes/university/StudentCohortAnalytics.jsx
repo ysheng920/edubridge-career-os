@@ -1,23 +1,24 @@
 import {
+  AlertTriangle,
+  ArrowRight,
   BarChart3,
   BookOpenCheck,
+  CalendarDays,
   ChevronDown,
-  Code2,
   Cloud,
+  Code2,
   Download,
+  GraduationCap,
   Info,
-  RefreshCw,
+  MoreVertical,
   ShieldCheck,
   Sparkles,
-  Star,
-  TrendingDown,
   UsersRound,
-  Zap,
 } from 'lucide-react';
 import {
+  Area,
+  AreaChart,
   Cell,
-  Line,
-  LineChart,
   Pie,
   PieChart,
   ResponsiveContainer,
@@ -25,337 +26,372 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import Avatar from '../../components/Avatar.jsx';
 import Badge from '../../components/Badge.jsx';
 import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
 import ProgressBar from '../../components/ProgressBar.jsx';
 
 const readinessDistribution = [
-  { name: 'High (>= 75%)', value: 78, percent: 32, color: '#22c55e' },
-  { name: 'Medium (50-74%)', value: 123, percent: 51, color: '#4f83f7' },
-  { name: 'Low (< 50%)', value: 42, percent: 17, color: '#ff414d' },
-];
-
-const trendData = [
-  { month: 'Dec 2025', score: 54 },
-  { month: 'Jan 2026', score: 58 },
-  { month: 'Feb 2026', score: 61 },
-  { month: 'Mar 2026', score: 63 },
-  { month: 'Apr 2026', score: 66 },
-  { month: 'May 2026', score: 68 },
+  { name: 'High Readiness (75-100%)', value: 48, percent: 26, color: '#5f33e1' },
+  { name: 'Moderate Readiness (50-74%)', value: 107, percent: 57, color: '#f59e0b' },
+  { name: 'Need Support (0-49%)', value: 31, percent: 17, color: '#ef255f' },
 ];
 
 const careerPaths = [
-  ['AI / Data Engineer', 72],
-  ['Software Engineer', 68],
-  ['Full-stack Developer', 66],
-  ['Cloud Engineer', 62],
-  ['Data Analyst', 58],
+  ['Full-stack Developer', 76],
+  ['Data / AI Analyst', 70],
+  ['AI Application Developer', 64],
+  ['Cloud Engineer', 52],
+];
+
+const trendData = [
+  { month: 'May 2024', score: 60 },
+  { month: 'Aug 2024', score: 62 },
+  { month: 'Nov 2024', score: 65 },
+  { month: 'Feb 2025', score: 67 },
+  { month: 'May 2025', score: 70 },
+  { month: 'May 2026', score: 72 },
 ];
 
 const heatmapRows = [
-  { icon: Code2, area: 'Programming Fundamentals', high: 68, medium: 26, low: 6, average: 82, status: 'Strong' },
-  { icon: ShieldCheck, area: 'Software Engineering', high: 41, medium: 43, low: 16, average: 64, status: 'Moderate' },
-  { icon: Sparkles, area: 'AI / Data', high: 36, medium: 40, low: 24, average: 60, status: 'Moderate' },
-  { icon: BarChart3, area: 'Full-stack Development', high: 33, medium: 45, low: 22, average: 58, status: 'Moderate' },
-  { icon: Cloud, area: 'Cloud & Deployment', high: 18, medium: 44, low: 38, average: 38, status: 'Needs Support' },
-  { icon: UsersRound, area: 'Communication & Leadership', high: 55, medium: 35, low: 10, average: 70, status: 'Strong' },
+  ['Programming Fundamentals', 78, 58, 35, 7, 'Good'],
+  ['Database & SQL', 72, 44, 42, 14, 'Moderate'],
+  ['AI / Data', 68, 40, 44, 16, 'Moderate'],
+  ['Cloud & Deployment', 48, 18, 32, 50, 'High Gap'],
+  ['Testing & CI/CD', 42, 14, 28, 53, 'High Gap'],
+  ['Software Engineering', 55, 22, 44, 34, 'High Gap'],
+  ['Communication', 70, 45, 40, 18, 'Moderate'],
+  ['Career Readiness', 61, 28, 45, 27, 'Moderate'],
 ];
 
 const supportStudents = [
-  ['Tan Wei Ming', '19ACB12345', 28, 'Cloud, DevOps, Testing', 'Recommend Cloud Workshop', 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80'],
-  ['Nur Aina Binti', '19ACB12367', 32, 'AI/Data, Math, Projects', 'Assign Project Mentorship', 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=120&q=80'],
-  ['Lim Jun Jie', '19ACB12389', 34, 'System Design, Algorithms', 'Join Problem Solving Clinic', 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=120&q=80'],
-  ['Chong Wei Xuan', '19ACB12401', 36, 'Full-stack, Deployment', 'Portfolio Building Support', 'https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=120&q=80'],
-  ['Muhammad Irfan', '19ACB12423', 38, 'Communication, Leadership', 'Mock Interview Session', 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80'],
-  ['Ong Zhi Yi', '19ACB12445', 40, 'Testing, Code Quality', 'Join Testing Bootcamp', 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80'],
-  ['Wong Kai Sheng', '19ACB12467', 42, 'Databases, API Design', 'Database Lab Support', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80'],
-  ['Lee Jia Ning', '19ACB12489', 44, 'AI Tools, Prompt Engineering', 'AI Tools Workshop', 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=120&q=80'],
+  ['AF', 'Aiman Farhan', 'ID: 21ACB1234', 46, 'Cloud & Deployment', 'Cloud Bootcamp', 'High'],
+  ['NM', 'Nur Izzati', 'ID: 21ACB1287', 49, 'Interview Readiness', 'Mock Interview Program', 'High'],
+  ['TY', 'Tan Yi Xuan', 'ID: 21ACE1350', 52, 'Project Evidence', 'GitHub Portfolio Clinic', 'Medium'],
+  ['JL', 'Jason Lee', 'ID: 21ACB1102', 54, 'Testing & CI/CD', 'Testing Workshop', 'Medium'],
+  ['SR', 'Sarah Raj', 'ID: 21ACB1401', 56, 'AI / Data Skills', 'AI Mini Project Challenge', 'Medium'],
 ];
 
-const insights = [
-  {
-    icon: UsersRound,
-    title: 'Strengthen Cloud & DevOps Skills',
-    text: '38% of students are weak in Cloud & Deployment. Consider a hands-on AWS/GCP + Docker lab series.',
-    impact: 'High Impact',
-    tone: 'green',
-  },
-  {
-    icon: BookOpenCheck,
-    title: 'Increase Real-world Projects',
-    text: 'Students with 2+ real-world projects have 26% higher readiness score.',
-    impact: 'Medium Impact',
-    tone: 'blue',
-  },
-  {
-    icon: Zap,
-    title: 'Improve AI / Data Competency',
-    text: '24% of students are weak in AI/Data. Introduce RAG, ML and data analytics mini-projects.',
-    impact: 'Medium Impact',
-    tone: 'orange',
-  },
-  {
-    icon: Star,
-    title: 'Communication & Leadership',
-    text: 'Leadership skills correlate with 18% higher job match success.',
-    impact: 'Low Impact',
-    tone: 'purple',
-  },
+const recommendations = [
+  ['Run Cloud Deployment Workshop', '62% of students have weak cloud/deployment evidence.', 'High', Cloud],
+  ['Launch GitHub Portfolio Clinic', '44% of students have projects but lack documentation or visibility.', 'High', Code2],
+  ['Organize Mock Interview Week', '31 students show low career readiness and interview confidence.', 'Medium', UsersRound],
+  ['Add AI/RAG Mini Project Challenge', 'Increase applied AI skills and build industry-relevant portfolio.', 'Medium', Sparkles],
 ];
 
 export default function StudentCohortAnalytics() {
   return (
-    <div className="space-y-7">
-      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-        <div className="lg:hidden">
-          <h1 className="text-3xl font-black text-ink">Student Cohort Analytics</h1>
-          <p className="mt-2 text-muted">Monitor overall readiness of the cohort, identify strengths, gaps, and students who need support.</p>
+    <div className="space-y-6">
+      <div className="flex justify-end gap-3">
+        <SelectBox value="2025/2026 Academic Year" />
+        <Button variant="outline" className="h-11 border-primary/30 bg-white px-5 text-primary shadow-sm">
+          <Download size={15} /> Export Report
+        </Button>
+      </div>
+
+      <Card className="p-0">
+        <div className="grid grid-cols-1 overflow-hidden xl:grid-cols-[1.02fr_0.72fr_1.34fr]">
+          <div className="p-7">
+            <div className="flex items-start gap-5">
+              <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#5f33e1] to-[#8b5cf6] text-white shadow-lg shadow-primary/20">
+                <GraduationCap size={32} />
+              </span>
+              <div className="min-w-0">
+                <div className="text-sm font-black text-[#24366f]">UTAR - Faculty of Information & Communication Technology</div>
+                <h2 className="mt-1 text-2xl font-black text-ink">Bachelor of Computer Science</h2>
+                <div className="mt-2 flex items-center gap-2">
+                  <Badge tone="purple">Final Year Cohort</Badge>
+                  <Sparkles size={14} className="text-primary" />
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 grid grid-cols-2 gap-5 lg:grid-cols-4">
+              <CohortMeta icon={UsersRound} label="Cohort Size" value="186" helper="Students" />
+              <CohortMeta icon={CalendarDays} label="Course Duration" value="3 Years" />
+              <CohortMeta icon={GraduationCap} label="Year of Study" value="Final Year" />
+              <CohortMeta icon={CalendarDays} label="Data as of" value="30 May 2026" />
+            </div>
+          </div>
+
+          <div className="border-y border-slate-100 p-7 xl:border-x xl:border-y-0">
+            <div className="flex items-center gap-2 text-sm font-black text-primary">
+              <Sparkles size={16} /> AI Insight
+            </div>
+            <p className="mt-4 text-sm font-medium leading-6 text-[#24366f]">
+              This cohort shows strong programming and project evidence, but weaker cloud deployment, testing, and interview readiness.
+            </p>
+            <Button variant="outline" className="mt-6 h-11 rounded-lg border-primary/35 px-6 text-primary">
+              View Full Insight
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-2 divide-x divide-y divide-slate-100 p-0 lg:grid-cols-4 lg:divide-y-0">
+            <OverviewMetric label="Average Readiness Score" value="72%" helper="+6% vs last year" tone="green" progress />
+            <OverviewMetric label="High Readiness" value="48" helper="Students (26%)" tone="green" icon={UsersRound} />
+            <OverviewMetric label="Moderate Readiness" value="107" helper="Students (57%)" tone="orange" icon={AlertTriangle} />
+            <OverviewMetric label="Need Support" value="31" helper="Students (17%)" tone="red" icon={BarChart3} />
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-3 xl:ml-auto">
-          <SelectBox label="Programme" value="Bachelor of Computer Science" />
-          <SelectBox label="Cohort" value="Final Year (Graduating May 2026)" />
-          <Button variant="outline" className="h-14 border-slate-200 bg-white px-5 text-primary shadow-sm">
-            <Download size={16} /> Export Report
-          </Button>
-        </div>
-      </div>
+      </Card>
 
-      <div className="flex items-center justify-end gap-2 text-xs font-semibold text-muted">
-        <span>Last updated: 30 May 2026, 2:30 PM</span>
-        <RefreshCw size={14} className="text-primary" />
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-5">
-        <MetricCard icon={<UsersRound />} label="Total Students" value="243" helper="100% of cohort" tone="purple" />
-        <MetricCard icon={<ShieldCheck />} label="Average Readiness Score" value="68%" helper="+8% vs last review" tone="green" badge="Moderate" />
-        <MetricCard icon={<BarChart3 />} label="High Readiness (>= 75%)" value="78" helper="32% of cohort" tone="blue" />
-        <MetricCard icon={<UsersRound />} label="Need Support (< 50%)" value="42" helper="17% of cohort" tone="orange" danger />
-        <MetricCard icon={<Star />} label="Strongest Area" value="Programming & Foundations" helper="82% average" tone="purple" compact />
-        <MetricCard icon={<TrendingDown />} label="Widest Gap Area" value="Cloud & Deployment" helper="38% average" tone="red" compact />
-      </div>
-
-      <div className="grid grid-cols-1 xl:grid-cols-[1fr_1fr_1.08fr] gap-6">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[0.9fr_0.9fr_1.25fr]">
         <Card>
           <h2 className="text-lg font-black text-ink">Readiness Distribution</h2>
-          <div className="mt-5 grid grid-cols-[220px_1fr] items-center gap-5">
-            <div className="relative h-56">
+          <div className="mt-5 grid items-center gap-5 lg:grid-cols-[190px_1fr] xl:grid-cols-1 2xl:grid-cols-[190px_1fr]">
+            <div className="relative h-52">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
-                  <Pie data={readinessDistribution} dataKey="value" innerRadius={72} outerRadius={105} startAngle={90} endAngle={-270}>
+                  <Pie data={readinessDistribution} dataKey="value" innerRadius={58} outerRadius={92} startAngle={90} endAngle={-270}>
                     {readinessDistribution.map((entry) => <Cell key={entry.name} fill={entry.color} />)}
                   </Pie>
                 </PieChart>
               </ResponsiveContainer>
               <div className="absolute inset-0 grid place-items-center text-center">
                 <div>
-                  <div className="text-3xl font-black text-ink">243</div>
+                  <div className="text-3xl font-black text-ink">186</div>
                   <div className="text-xs font-bold text-muted">Students</div>
                 </div>
               </div>
             </div>
-            <div className="space-y-5">
+            <div className="space-y-4">
               {readinessDistribution.map((item) => (
-                <div key={item.name} className="flex items-center justify-between gap-4 text-sm font-bold">
-                  <span className="flex items-center gap-3"><span className="h-3 w-3 rounded-full" style={{ backgroundColor: item.color }} />{item.name}</span>
-                  <span>{item.percent}% ({item.value})</span>
+                <div key={item.name} className="flex items-center justify-between gap-3 text-sm font-bold text-[#24366f]">
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: item.color }} />
+                    <span className="truncate">{item.name}</span>
+                  </span>
+                  <span className="shrink-0 text-ink">{item.value} ({item.percent}%)</span>
                 </div>
               ))}
-              <div className="rounded-lg bg-violetSoft p-3 text-xs font-bold leading-5 text-primary">17% of students need immediate support to improve their career readiness.</div>
             </div>
           </div>
+          <div className="mt-4 rounded-lg bg-violetSoft px-4 py-3 text-sm font-bold leading-6 text-[#24366f]">
+            <b>26%</b> of students are job-ready for their target roles.<br />
+            <b>17%</b> need targeted support to improve readiness.
+          </div>
         </Card>
 
         <Card>
-          <h2 className="text-lg font-black text-ink">Cohort Readiness Trend</h2>
-          <div className="mt-6 h-64">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={trendData} margin={{ top: 18, right: 18, left: -18, bottom: 0 }}>
-                <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: '#60709a', fontSize: 11, fontWeight: 600 }} />
-                <YAxis domain={[0, 100]} axisLine={false} tickLine={false} tickFormatter={(v) => `${v}%`} tick={{ fill: '#60709a', fontSize: 11 }} />
-                <Tooltip formatter={(value) => [`${value}%`, 'Average Readiness']} />
-                <Line
-                  type="monotone"
-                  dataKey="score"
-                  stroke="#5f33e1"
-                  strokeWidth={3}
-                  dot={{ r: 5, fill: '#5f33e1', stroke: '#ffffff', strokeWidth: 2 }}
-                  label={({ x, y, value }) => <text x={x} y={y - 13} textAnchor="middle" fill="#080a2f" fontSize={12} fontWeight={800}>{value}%</text>}
-                  isAnimationActive={false}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-          <div className="mt-2 text-center text-xs font-bold text-muted">Average Readiness Score</div>
-        </Card>
-
-        <Card>
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-black text-ink">Readiness by Career Path (Top 5)</h2>
-            <button className="text-sm font-black text-primary">View all</button>
-          </div>
-          <div className="mt-7 space-y-6">
+          <h2 className="text-lg font-black text-ink">Career Path Readiness</h2>
+          <p className="mt-1 text-xs font-semibold text-muted">Average readiness of students for their targeted career paths.</p>
+          <div className="mt-8 space-y-7">
             {careerPaths.map(([name, value]) => (
-              <div key={name} className="grid grid-cols-[170px_1fr_44px] items-center gap-4">
-                <div className="text-sm font-bold text-ink">{name}</div>
+              <div key={name} className="grid grid-cols-[150px_1fr_42px] items-center gap-4">
+                <div className="text-sm font-bold text-[#24366f]">{name}</div>
                 <ProgressBar value={value} className="h-2.5" />
                 <div className="text-right text-sm font-black text-ink">{value}%</div>
               </div>
             ))}
           </div>
-        </Card>
-      </div>
-
-      <div className="grid grid-cols-1 xl:grid-cols-[1fr_1.28fr] gap-6">
-        <Card className="overflow-hidden">
-          <h2 className="flex items-center gap-2 text-lg font-black text-ink">Cohort Skill Heatmap <Info size={14} className="text-muted" /></h2>
-          <p className="mt-1 text-xs text-muted">Average proficiency score across key ability areas</p>
-          <div className="mt-6 overflow-x-auto">
-            <table className="w-full min-w-[640px] text-left text-sm">
-              <thead>
-                <tr className="border-b border-slate-100 text-xs font-black text-muted">
-                  <th className="pb-3">Ability Area</th>
-                  <th className="pb-3 text-center">High (&gt;=75%)</th>
-                  <th className="pb-3 text-center">Medium (50-74%)</th>
-                  <th className="pb-3 text-center">Low (&lt;50%)</th>
-                  <th className="pb-3 text-center">Average Score</th>
-                </tr>
-              </thead>
-              <tbody>
-                {heatmapRows.map((row) => {
-                  const Icon = row.icon;
-                  return (
-                    <tr key={row.area} className="border-b border-slate-100 last:border-0">
-                      <td className="py-3.5">
-                        <div className="flex items-center gap-3 font-black">
-                          <span className="grid h-8 w-8 place-items-center rounded-lg bg-violetSoft text-primary"><Icon size={15} /></span>
-                          {row.area}
-                        </div>
-                      </td>
-                      <HeatCell value={row.high} tone="green" />
-                      <HeatCell value={row.medium} tone="orange" />
-                      <HeatCell value={row.low} tone="red" />
-                      <td className={`py-3.5 text-center font-black ${row.status === 'Needs Support' ? 'text-rose-600' : row.status === 'Strong' ? 'text-emerald-700' : 'text-emerald-600'}`}>
-                        <div>{row.average}%</div>
-                        <div className="text-xs font-bold">{row.status}</div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+          <div className="mt-7 grid grid-cols-5 text-center text-xs font-semibold text-muted">
+            <span>0%</span><span>20%</span><span>40%</span><span>60%</span><span>80%</span>
           </div>
         </Card>
 
-        <Card className="overflow-hidden">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-black text-ink">Students Needing Support (Top 8)</h2>
-            <button className="text-sm font-black text-primary">View all</button>
+        <Card>
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-black text-ink">Readiness Trend</h2>
+              <p className="mt-1 text-xs font-semibold text-muted">Average cohort readiness score over time.</p>
+            </div>
+            <SelectBox value="Last 12 Months" compact />
+          </div>
+          <div className="mt-5 h-64">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={trendData} margin={{ top: 20, right: 18, left: -16, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="cohortTrendFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#5f33e1" stopOpacity={0.18} />
+                    <stop offset="100%" stopColor="#5f33e1" stopOpacity={0.02} />
+                  </linearGradient>
+                </defs>
+                <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: '#60709a', fontSize: 11, fontWeight: 700 }} />
+                <YAxis domain={[0, 100]} tickFormatter={(v) => `${v}%`} axisLine={false} tickLine={false} tick={{ fill: '#60709a', fontSize: 11 }} />
+                <Tooltip formatter={(value) => [`${value}%`, 'Readiness']} />
+                <Area type="monotone" dataKey="score" fill="url(#cohortTrendFill)" stroke="#5f33e1" strokeWidth={3} dot={{ r: 5, fill: '#ffffff', stroke: '#5f33e1', strokeWidth: 2 }} />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        </Card>
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1.05fr_1.08fr_0.82fr]">
+        <Card>
+          <h2 className="text-lg font-black text-ink">Cohort Skill Gap Heatmap</h2>
+          <p className="mt-1 text-xs font-semibold text-muted">Average readiness score across key skill areas.</p>
+          <div className="mt-5 overflow-x-auto">
+            <table className="w-full min-w-[670px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-100 text-xs font-black text-[#405082]">
+                  <th className="pb-3">Skill Area</th>
+                  <th className="pb-3 text-center">Average Score</th>
+                  <th className="pb-3">
+                    <span className="mr-2 inline-block h-2 w-2 rounded-full bg-emerald-500" />High
+                  </th>
+                  <th className="pb-3 text-center">Gap Severity</th>
+                </tr>
+              </thead>
+              <tbody>
+                {heatmapRows.map(([area, average, high, medium, low, severity]) => (
+                  <tr key={area} className="border-b border-slate-100 last:border-0">
+                    <td className="py-3 font-bold text-[#24366f]">{area}</td>
+                    <td className="py-3 text-center text-base font-black text-ink">{average}%</td>
+                    <td className="py-3">
+                      <StackedBar high={high} medium={medium} low={low} />
+                    </td>
+                    <td className="py-3 text-center">
+                      <Badge tone={severity === 'Good' ? 'green' : severity === 'High Gap' ? 'red' : 'orange'}>{severity}</Badge>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-5 text-xs font-bold text-[#405082]">
+            <LegendDot color="#10b981" label="Good (>=75%)" />
+            <LegendDot color="#f59e0b" label="Moderate (50-74%)" />
+            <LegendDot color="#ef255f" label="High Gap (<50%)" />
+          </div>
+        </Card>
+
+        <Card>
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-black text-ink">Students Needing Support</h2>
+              <p className="mt-1 text-xs font-semibold text-muted">Students who may benefit from targeted interventions.</p>
+            </div>
+            <button className="inline-flex items-center gap-2 text-sm font-black text-primary">View All (31) <ArrowRight size={14} /></button>
           </div>
           <div className="mt-5 overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-100 text-xs font-black text-muted">
-                  <th className="pb-3">Student Name</th>
+                <tr className="border-b border-slate-100 text-xs font-black text-[#405082]">
+                  <th className="pb-3">Student</th>
                   <th className="pb-3 text-center">Readiness Score</th>
-                  <th className="pb-3">Needs Support In</th>
-                  <th className="pb-3 text-center">Suggested Action</th>
+                  <th className="pb-3">Main Gap</th>
+                  <th className="pb-3">Recommended Support</th>
+                  <th className="pb-3 text-center">Risk Level</th>
+                  <th className="pb-3" />
                 </tr>
               </thead>
               <tbody>
-                {supportStudents.map(([name, id, score, needs, action, avatar]) => (
+                {supportStudents.map(([initials, name, id, score, gap, support, risk]) => (
                   <tr key={id} className="border-b border-slate-100 last:border-0">
-                    <td className="py-2.5">
+                    <td className="py-3">
                       <div className="flex items-center gap-3">
-                        <Avatar src={avatar} name={name} size="sm" />
+                        <span className="grid h-9 w-9 place-items-center rounded-full bg-violetSoft text-sm font-black text-primary">{initials}</span>
                         <div>
                           <div className="font-black text-ink">{name}</div>
                           <div className="text-xs font-semibold text-muted">{id}</div>
                         </div>
                       </div>
                     </td>
-                    <td className="py-2.5 text-center"><Badge tone="red" className="min-w-16 justify-center text-sm">{score}%</Badge></td>
-                    <td className="py-2.5"><Badge tone="red" className="text-xs">{needs}</Badge></td>
-                    <td className="py-2.5 text-center"><Button variant="subtle" className="px-4 py-2 text-xs">{action}</Button></td>
+                    <td className="py-3 text-center"><Badge tone="red" className="min-w-16 justify-center">{score}%</Badge></td>
+                    <td className="py-3 font-semibold text-[#24366f]">{gap}</td>
+                    <td className="py-3 font-semibold text-[#24366f]">{support}</td>
+                    <td className="py-3 text-center"><Badge tone={risk === 'High' ? 'red' : 'orange'}>{risk}</Badge></td>
+                    <td className="py-3 text-right text-muted"><MoreVertical size={16} /></td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         </Card>
-      </div>
 
-      <Card padded={false} className="overflow-hidden">
-        <div className="border-b border-slate-100 px-6 py-4">
-          <h2 className="flex items-center gap-2 text-lg font-black text-ink">AI Insights & Intervention Suggestions <Info size={14} className="text-muted" /></h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 p-5">
-          {insights.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div key={item.title} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                <div className="flex gap-4">
-                  <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-full ${item.tone === 'green' ? 'bg-emerald-50 text-emerald-600' : item.tone === 'blue' ? 'bg-blue-50 text-blue-600' : item.tone === 'orange' ? 'bg-orange-50 text-orange-500' : 'bg-violetSoft text-primary'}`}><Icon size={23} /></span>
-                  <div>
-                    <h3 className="font-black text-ink">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-muted">{item.text}</p>
-                    <Badge tone={item.tone} className="mt-4">{item.impact}</Badge>
+        <Card>
+          <h2 className="text-lg font-black text-ink">AI Intervention Recommendations</h2>
+          <p className="mt-1 text-xs font-semibold text-muted">Top actions to improve cohort readiness.</p>
+          <div className="mt-5 divide-y divide-slate-100">
+            {recommendations.map(([title, text, priority, Icon]) => (
+              <div key={title} className="flex gap-4 py-4 first:pt-0 last:pb-0">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-violetSoft text-primary">
+                  <Icon size={22} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="font-black leading-snug text-ink">{title}</h3>
+                    <Badge tone={priority === 'High' ? 'red' : 'orange'}>{priority}</Badge>
                   </div>
+                  <p className="mt-2 text-sm font-medium leading-6 text-[#405082]">{text}</p>
+                  <button className="mt-2 inline-flex items-center gap-2 text-sm font-black text-primary">
+                    Create Action Plan <ArrowRight size={14} />
+                  </button>
                 </div>
               </div>
-            );
-          })}
-        </div>
-      </Card>
+            ))}
+          </div>
+          <button className="mt-5 flex w-full items-center justify-end gap-2 text-sm font-black text-primary">
+            View All Recommendations <ArrowRight size={14} />
+          </button>
+        </Card>
+      </div>
     </div>
   );
 }
 
-function SelectBox({ label, value }) {
+function SelectBox({ value, compact = false }) {
   return (
-    <div className="flex h-16 min-w-[260px] items-center justify-between rounded-lg border border-slate-200 bg-white px-5 shadow-sm">
+    <button className={`inline-flex items-center justify-between gap-5 rounded-lg border border-slate-200 bg-white font-bold text-[#24366f] shadow-sm ${compact ? 'h-10 px-4 text-xs' : 'h-11 min-w-[220px] px-5 text-sm'}`}>
+      {value}
+      <ChevronDown size={15} />
+    </button>
+  );
+}
+
+function CohortMeta({ icon: Icon, label, value, helper }) {
+  return (
+    <div className="flex gap-3">
+      <span className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-violetSoft text-primary">
+        <Icon size={15} />
+      </span>
       <div>
-        <div className="text-xs font-bold text-muted">{label}</div>
+        <div className="text-xs font-black text-muted">{label}</div>
         <div className="mt-1 text-sm font-black text-ink">{value}</div>
+        {helper && <div className="text-xs font-bold text-muted">{helper}</div>}
       </div>
-      <ChevronDown size={16} className="text-ink" />
     </div>
   );
 }
 
-function MetricCard({ icon, label, value, helper, tone, badge, danger = false, compact = false }) {
-  const toneClasses = {
-    purple: 'bg-violetSoft text-primary',
+function OverviewMetric({ label, value, helper, tone, icon: Icon, progress = false }) {
+  const iconClasses = {
     green: 'bg-emerald-50 text-emerald-600',
-    blue: 'bg-blue-50 text-blue-600',
-    orange: 'bg-orange-50 text-orange-600',
-    red: 'bg-rose-50 text-rose-600',
+    orange: 'bg-orange-50 text-orange-500',
+    red: 'bg-rose-50 text-rose-500',
   };
 
   return (
-    <Card className="flex items-center gap-4 p-5">
-      <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-full ${toneClasses[tone]}`}>{icon}</span>
-      <div className="min-w-0">
-        <div className="text-xs font-black uppercase tracking-wide text-muted">{label}</div>
-        <div className={`${compact ? 'text-base leading-snug' : 'text-3xl'} mt-2 font-black text-ink`}>{value}</div>
-        <div className={`mt-2 text-xs font-bold ${danger ? 'text-rose-600' : tone === 'green' ? 'text-emerald-600' : tone === 'red' ? 'text-rose-600' : 'text-primary'}`}>{helper}</div>
-        {badge && <Badge tone="orange" className="mt-2">{badge}</Badge>}
-      </div>
-    </Card>
+    <div className="p-6">
+      <div className="text-xs font-black text-[#24366f]">{label}</div>
+      <div className={`mt-4 text-4xl font-black ${tone === 'green' ? 'text-emerald-600' : 'text-ink'}`}>{value}</div>
+      <div className="mt-2 text-sm font-bold text-[#24366f]">{helper}</div>
+      {progress ? (
+        <div className="mt-7 h-1.5 overflow-hidden rounded-full bg-slate-200">
+          <div className="h-full w-[72%] rounded-full bg-primary" />
+        </div>
+      ) : (
+        Icon && <span className={`mt-7 grid h-9 w-9 place-items-center rounded-lg ${iconClasses[tone]}`}><Icon size={18} /></span>
+      )}
+    </div>
   );
 }
 
-function HeatCell({ value, tone }) {
-  const classes = {
-    green: 'bg-emerald-50 text-emerald-700',
-    orange: 'bg-orange-50 text-orange-600',
-    red: 'bg-rose-50 text-rose-600',
-  };
-
+function StackedBar({ high, medium, low }) {
   return (
-    <td className="py-3.5 text-center">
-      <div className={`mx-auto max-w-32 rounded-md px-4 py-2 font-black ${classes[tone]}`}>{value}%</div>
-    </td>
+    <div className="flex h-7 overflow-hidden rounded bg-slate-100 text-[10px] font-black leading-7 text-white">
+      <span className="bg-emerald-400 text-emerald-900" style={{ width: `${high}%` }}>{high}%</span>
+      <span className="bg-amber-200 text-orange-700" style={{ width: `${medium}%` }}>{medium}%</span>
+      <span className="bg-rose-300 text-rose-700" style={{ width: `${low}%` }}>{low}%</span>
+    </div>
+  );
+}
+
+function LegendDot({ color, label }) {
+  return (
+    <span className="inline-flex items-center gap-2">
+      <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: color }} />
+      {label}
+    </span>
   );
 }
